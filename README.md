@@ -2,7 +2,6 @@
 [![Website](https://img.shields.io/website-up-down-green-red/https/navi.euarne.com.svg)][website]
 [![License](https://img.shields.io/github/license/chengmengerlai/navi.svg)][license]
 [![Last Commit](https://img.shields.io/github/last-commit/chengmengerlai/navi.svg)][commit]
-[![Donate](https://img.shields.io/badge/Donate-Coffee-A5673F.svg)][donate]
 
 # Euarne-Navi
 A Light-Weight and Configurable Navigation [Website][website] Framework
@@ -75,11 +74,7 @@ Jekyll generates your static site to the `_site` directory by default. You can t
 
 ## :hearts: Share the Love
 I&rsquo;ve put a lot of time and effort into making **Euarne-Navi** awesome.
-If you love it, you can buy me a coffee.
-Every cup helps!
-I promise it will be a good investment.
-
-Donate [here][donate].
+If you love it, feel free to give it a star on GitHub.
 
 ## :rocket: Powered by
 - [Fomantic UI][fomantic]
@@ -105,7 +100,6 @@ Donate [here][donate].
 [website]: https://navi.euarne.com/ "Website"
 [license]: https://github.com/chengmengerlai/navi/blob/master/LICENSE "License"
 [commit]: https://github.com/chengmengerlai/navi/commits/master "Last Commit"
-[donate]: https://navi.euarne.com/donate/ "Donate"
 
 [fomantic]: https://fomantic-ui.com/ "Fomantic UI"
 [fomantic-doc]: https://fomantic-ui.com/introduction/getting-started.html "Fomantic UI Docs"
