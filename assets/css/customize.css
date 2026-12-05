@@ -16,8 +16,37 @@
     font-size: 1.2em;
 }
 
+/* customization editor ---------------------------------------------------- */
+.navi-services > .ui.header,
+.navi-links > .ui.header {
+    margin: 0 0 1em;
+}
+
+.ui.button.navi-add-button {
+    margin-bottom: 1.5em;
+}
+
+.navi-category + .navi-category {
+    margin-top: 2.5em;
+}
+
+.ui.header.navi-category-title {
+    margin: 0 0 0.6em;
+}
+
+.navi-category-actions {
+    margin: 0 0 0.9em;
+}
+
+.navi-category-actions > .ui.button {
+    margin-left: 0.5em;
+}
+
 @media only screen and (max-width: 767px) {
     .ui.masthead.segment {
         min-height: 160px;
+    }
+    .navi-category + .navi-category {
+        margin-top: 1.75em;
     }
 }

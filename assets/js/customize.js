@@ -182,7 +182,7 @@
     function servicesSection() {
         var $section = $('<section class="navi-services">');
         $section.append($('<h2 class="ui header">').text(t('services', '搜索引擎')));
-        $section.append($('<button type="button" class="ui small labeled icon button">')
+        $section.append($('<button type="button" class="ui small labeled icon button navi-add-button">')
             .append($('<i class="plus icon">'))
             .append(document.createTextNode(t('add_service', '添加搜索引擎')))
             .on('click', addService));
@@ -274,22 +274,26 @@
 
     function categoryBlock(section, category, categoryIndex) {
         var $block = $('<div class="navi-category">');
-        var $header = $('<h3 class="ui header">');
-        $header.append($('<span>').text(displayName(category) || t('empty', '暂无内容')));
+
+        var $title = $('<h3 class="ui header navi-category-title">');
+        $title.append($('<span>').text(displayName(category) || t('empty', '暂无内容')));
         if (currentLang() !== 'en' && category.name_en) {
-            $header.append($('<small class="ui grey text">').text(' / ' + category.name_en));
+            $title.append($('<small class="ui grey text">').text(' / ' + category.name_en));
         }
-        $header.append(actionButtons(categoryIndex, section.categories,
+        $block.append($title);
+
+        var $actions = $('<div class="navi-category-actions">');
+        $actions.append(actionButtons(categoryIndex, section.categories,
             button('pencil alternate', t('edit', '编辑'), function () { editCategory(category); })
                 .add(button('trash', t('delete', '删除'), function () {
                     if (!window.confirm(t('delete_confirm', '确定删除？'))) return;
                     section.categories.splice(categoryIndex, 1);
                     persist();
                 }))));
-        $header.append($('<button type="button" class="ui mini button">')
+        $actions.append($('<button type="button" class="ui mini button">')
             .text(t('add_link', '添加链接'))
             .on('click', function () { addLink(category); }));
-        $block.append($header);
+        $block.append($actions);
 
         var $table = $('<table class="ui celled compact table">');
         $table.append($('<thead>').append($('<tr>')
@@ -340,7 +344,7 @@
         $section.append($('<h2 class="ui header">').text(t('links', '导航网站')));
         config.sections.forEach(function (section) {
             var $block = $('<div class="ui segment">');
-            $block.append($('<button type="button" class="ui small labeled icon button">')
+            $block.append($('<button type="button" class="ui small labeled icon button navi-add-button">')
                 .append($('<i class="plus icon">'))
                 .append(document.createTextNode(t('add_category', '添加分类')))
                 .on('click', function () { addCategory(section); }));
