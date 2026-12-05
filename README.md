@@ -199,7 +199,7 @@ the header (dropdown), in the fixed menu and in the mobile sidebar.
 
 | Language | URL | `lang` |
 | --- | --- | --- |
-| 简体中文 | `/zh-CN/` | `zh` (default) |
+| 简体中文 | `/zh-CN/` | `zh` |
 | 繁體中文 | `/zh-TW/` | `zh-TW` |
 | English | `/en/` | `en` |
 | 日本語 | `/ja/` | `ja` |
@@ -224,12 +224,22 @@ the header (dropdown), in the fixed menu and in the mobile sidebar.
 - Every language has a prefix, including the default one, so `/` is not a page: the
   files `index.html`, `customize/index.html` and `analytics/index.html` are redirect
   pages (`layout: null`, `sitemap: false`) rendered by
-  [`_includes/language_redirect.html`](_includes/language_redirect.html). They read
-  `navigator.languages` and forward to the matching `/zh-CN/`, `/zh-TW/`, `/en/`,
-  `/ja/`, `/ko/`, `/fr/`, `/de/`, `/ru/` or `/el/` page (any `zh-*` tag with
-  `Hant`/`TW`/`HK`/`MO` counts as Traditional). Anything else, and any browser without
-  JavaScript (the `<noscript>` meta refresh), lands on English. A new page that exists
-  only under a prefix needs such a stub only if it used to live at the root.
+  [`_includes/language_redirect.html`](_includes/language_redirect.html). They pick a
+  language in this order:
+  1. the `euarne_navi_lang` cookie — the language of the last page the visitor opened
+     ([`common.js`](assets/js/common.js) refreshes it on every page load, and the
+     redirect page rewrites it when the stored code no longer exists, so a language
+     added to or removed from `_data/languages.yml` is picked up automatically);
+  2. `navigator.languages`, mapping `zh*` to `/zh-CN/` (any tag with `Hant`, `TW`,
+     `HK` or `MO` counts as Traditional) and `en`/`ja`/`ko`/`fr`/`de`/`ru`/`el` with
+     any region to that language;
+  3. English, when nothing matches.
+
+  A new page that exists only under a prefix needs such a stub only if it used to live
+  at the root. The redirect is client-side and deliberately has **no**
+  `<meta http-equiv="refresh">`: some browsers fire it before the script runs, which
+  pinned every visitor to the fallback. Browsers without JavaScript get a list of all
+  languages instead of a forced jump.
 - The switcher strips the current prefix from `page.url` and appends the target one, so
   new pages translate themselves as long as they follow the folder convention.
 - The layout emits one `hreflang` alternate per language plus `x-default` (the English

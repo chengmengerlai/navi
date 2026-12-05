@@ -2,14 +2,20 @@
   Language-aware redirect page.
 
   Used for the paths that predate the language prefixes ("/", "/customize/",
-  "/analytics/"): the visitor's browser language decides where they land, and a
-  language the site does not ship falls back to English.
+  "/analytics/"). The language is chosen in this order:
+
+    1. the "euarne_navi_lang" cookie, written by every page on load, so the
+       visitor keeps the language they opened last time;
+    2. the browser language (navigator.languages);
+    3. English, when neither matches a language the site ships.
 
   A page using it declares the path to keep in its front matter:
 
       redirect_path: /customize/
 
-  Without JavaScript the <noscript> meta refresh still forwards to English.
+  There is deliberately no <meta http-equiv="refresh"> here: some browsers fire
+  it before this script runs, which pinned every visitor to the fallback.
+  Without JavaScript the visitor gets a list of links instead of a forced jump.
 {%- endcomment -%}
 {%- assign target_path = page.redirect_path | default: '/' -%}
 {%- assign fallback_lang = site.data.languages | where: 'code', 'en' | first -%}
@@ -20,9 +26,9 @@
     <meta charset="utf-8">
     <title>Euarne-Navi</title>
     <meta name="robots" content="noindex, follow">
-    <noscript><meta http-equiv="refresh" content="0; url={{ fallback_url }}"></noscript>
     <script>
         (function () {
+            var COOKIE = 'euarne_navi_lang';
             var routes = {
                 {%- for item in site.data.languages %}
                 {{ item.code | downcase | jsonify }}: {{ item.prefix | append: target_path | relative_url | jsonify }}{% unless forloop.last %},{% endunless %}
@@ -30,26 +36,76 @@
             };
             var fallback = {{ fallback_url | jsonify }};
 
+            function readPreference() {
+                try {
+                    var parts = document.cookie.split(';');
+                    for (var i = 0; i < parts.length; i++) {
+                        var entry = parts[i].replace(/^\s+/, '');
+                        if (entry.indexOf(COOKIE + '=') === 0) {
+                            return decodeURIComponent(entry.slice(COOKIE.length + 1));
+                        }
+                    }
+                } catch (error) {
+                    /* no cookie access: fall through to the browser language */
+                }
+                return '';
+            }
+
+            function isTraditional(tag) {
+                return tag.indexOf('hant') !== -1
+                    || tag.indexOf('tw') !== -1
+                    || tag.indexOf('hk') !== -1
+                    || tag.indexOf('mo') !== -1;
+            }
+
             // "zh-Hant", "zh-TW", "zh-HK" and "zh-MO" are Traditional Chinese;
             // every other zh tag is Simplified.
             function resolve(tag) {
                 tag = String(tag || '').toLowerCase();
                 if (!tag) return '';
                 if (tag.indexOf('zh') === 0) {
-                    return routes[/hant|tw|hk|mo/.test(tag) ? 'zh-tw' : 'zh'] || '';
+                    return (isTraditional(tag) ? routes['zh-tw'] : routes['zh']) || '';
                 }
                 return routes[tag] || routes[tag.split('-')[0]] || '';
             }
 
-            try {
-                var preferred = (navigator.languages && navigator.languages.length)
-                    ? navigator.languages
-                    : [navigator.language || ''];
-                var target = '';
-                for (var i = 0; i < preferred.length && !target; i++) {
-                    target = resolve(preferred[i]);
+            function storePreference(target) {
+                var code = '';
+                for (var key in routes) {
+                    if (routes[key] === target) {
+                        code = key;
+                        break;
+                    }
                 }
-                location.replace((target || fallback) + location.search + location.hash);
+                if (!code) return;
+                try {
+                    document.cookie = COOKIE + '=' + encodeURIComponent(code)
+                        + '; Max-Age=31536000; path=/; SameSite=Lax'
+                        + (location.protocol === 'https:' ? '; Secure' : '');
+                } catch (error) {
+                    /* the cookie is a convenience, never a requirement */
+                }
+            }
+
+            var target = '';
+            try {
+                target = resolve(readPreference());
+                if (!target) {
+                    var preferred = (navigator.languages && navigator.languages.length)
+                        ? navigator.languages
+                        : [navigator.language || ''];
+                    for (var i = 0; i < preferred.length && !target; i++) {
+                        target = resolve(preferred[i]);
+                    }
+                }
+                if (!target) {
+                    target = fallback;
+                }
+                storePreference(target);
+                if (target === location.pathname) {
+                    return; // never bounce onto ourselves; the body lists the languages
+                }
+                location.replace(target + location.search + location.hash);
             } catch (error) {
                 location.replace(fallback);
             }
@@ -58,5 +114,12 @@
 </head>
 <body>
     <p><a href="{{ fallback_url }}">Euarne-Navi</a></p>
+    <noscript>
+        <ul>
+            {%- for item in site.data.languages %}
+            <li><a href="{{ item.prefix | append: target_path | relative_url }}">{{ item.label }}</a></li>
+            {%- endfor %}
+        </ul>
+    </noscript>
 </body>
 </html>
