@@ -14,14 +14,6 @@
     style: black
     show: true
 
-- id: baidumap
-  name: 百度地图
-  url: https://api.map.baidu.com/geocoder?address={query}&output=html
-  shortcut:
-    icon: map marked alternate yellow inverted
-    style: black
-    show: true
-
 - id: kuaidi100
   name: 快递查询
   url: https://www.kuaidi100.com/?nu={query}
@@ -37,14 +29,6 @@
     icon: shipping fast orange inverted
     style: black
     show: false
-
-- id: baidunews
-  name: 百度资讯
-  url: https://www.baidu.com/s?rtt=1&bsst=1&cl=2&tn=news&word={query}
-  shortcut:
-    icon: newspaper blue inverted
-    style: black
-    show: true
 
 - id: wikipedia
   name: 维基百科
@@ -93,38 +77,6 @@
     icon: weibo red inverted
     style: black
     show: true
-
-- id: weixinmp
-  name: 微信公众号
-  url: https://weixin.sogou.com/weixin?type=1&query={query}&ie=utf8
-  shortcut:
-    icon: weixin green inverted
-    style: black
-    show: false
-
-- id: weixinarticle
-  name: 微信文章
-  url: https://weixin.sogou.com/weixin?type=2&query={query}&ie=utf8
-  shortcut:
-    icon: weixin green inverted
-    style: black
-    show: true
-
-- id: minapp
-  name: 微信小程序
-  url: https://minapp.com/miniapp/search/?query={query}
-  shortcut:
-    icon: weixin green inverted
-    style: black
-    show: false
-
-- id: baiduxueshu
-  name: 百度学术
-  url: https://xueshu.baidu.com/s?wd={query}
-  shortcut:
-    icon: graduation cap orange inverted
-    style: black
-    show: false
 
 - id: googlescholar
   name: 谷歌学术
