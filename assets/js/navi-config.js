@@ -9,9 +9,12 @@
 //   {
 //     version: 1,
 //     updatedAt: "...",
-//     sections: [ { categories: [ { name, name_en, links: [ { name, name_en, url, icon, style, show } ] } ] } ],
+//     sections: [ { categories: [ { name, name_en, names, links: [ { name, name_en, names, url, icon, style, show } ] } ] } ],
 //     services: [ { id, name, name_en, url, icon, style, show, transcode } ]
 //   }
+//
+// "names" is an optional map of localized labels ({"en": "...", "zh-TW": "..."})
+// used for the built-in entries; user-edited entries simply drop it.
 
 (function (root, factory) {
     var api = factory(root);
@@ -53,6 +56,24 @@
         var from = str(value.from, 40);
         var to = str(value.to, 40);
         return from ? { from: from, to: to } : null;
+    }
+
+    // Localized display names, keyed by language code ("en", "zh-TW", "ja", ...).
+    // Only the codes used by _data/languages.yml are accepted.
+    var NAME_LANGS = ['zh-TW', 'en', 'ja', 'ko', 'fr', 'de', 'ru', 'el'];
+
+    function sanitizeNames(value) {
+        if (!value || typeof value !== 'object') return null;
+        var out = {};
+        var used = 0;
+        NAME_LANGS.forEach(function (code) {
+            var text = str(value[code], 60);
+            if (text) {
+                out[code] = text;
+                used++;
+            }
+        });
+        return used ? out : null;
     }
 
     function getStore() {
@@ -136,6 +157,7 @@
                     links.push({
                         name: str(link.name, 60),
                         name_en: str(link.name_en, 60),
+                        names: sanitizeNames(link.names),
                         url: url,
                         icon: str(link.icon, 60),
                         style: str(link.style, 60) || 'basic',
@@ -145,6 +167,7 @@
                 out.categories.push({
                     name: str(category.name, 60),
                     name_en: str(category.name_en, 60),
+                    names: sanitizeNames(category.names),
                     links: links,
                 });
             });
@@ -191,10 +214,12 @@
                 out.categories.push({
                     name: category.name || '',
                     name_en: category.name_en || '',
+                    names: category.names || null,
                     links: (Array.isArray(category.links) ? category.links : []).map(function (link) {
                         return {
                             name: link.name || '',
                             name_en: link.name_en || '',
+                            names: link.names || null,
                             url: link.url || '',
                             icon: link.icon || '',
                             style: link.style || 'basic',

@@ -11,7 +11,14 @@
             {% include menu_items.html %}
             <div class="right menu">
                 {%- unless page.lang_switch == false -%}
-                <a class="item" href="{{ alternate_url | relative_url }}"><i class="globe icon"></i>{{ t.switch_label }}</a>
+                <div class="ui dropdown item language-switch">
+                    <i class="globe icon"></i><span class="text">{{ lang_meta.label }}</span><i class="dropdown icon"></i>
+                    <div class="menu">
+                        {%- for item in site.data.languages %}
+                        <a class="item{% if item.code == lang %} active{% endif %}" href="{{ item.prefix | append: page_path | relative_url }}">{{ item.label }}</a>
+                        {%- endfor %}
+                    </div>
+                </div>
                 {%- endunless -%}
                 <a class="item" href="{{ site.repository_url }}" target="_blank"><i class="github icon"></i>GitHub</a>
             </div>
@@ -29,7 +36,7 @@
             {%- endfor -%}
             <h1 class="ui inverted header">{% if page_icon %}<i class="{{ page_icon }} icon"></i>{% elsif page.icon %}<i class="{{ page.icon }} icon"></i>{% endif %}{{ page.title }}</h1>
             {%- if page.active_key == 'customize' -%}
-                <div class="ui mini orange label"><i class="tag icon"></i>Beta Feature</div>
+                <div class="ui mini orange label"><i class="tag icon"></i>{{ t.customize.beta | default: 'Beta' }}</div>
             {%- elsif page.active_key == 'analytics' -%}
                 <div id="established-at" class="ui mini black labels"></div>
                 <div class="ui mini black label"><i class="history icon"></i><span id="total-actions">0</span><div class="detail">PV</div></div>

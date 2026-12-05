@@ -45,6 +45,25 @@
     margin-left: 0.5em;
 }
 
+/* tables ------------------------------------------------------------------ */
+/* Every table sits in a scroll container so long URLs never widen the page.
+   On touch devices the table can be dragged sideways to read a full link. */
+.navi-table-wrap {
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+}
+
+.navi-table-wrap > .ui.table {
+    margin: 0;
+}
+
+.navi-table-wrap code {
+    white-space: nowrap;
+}
+
 @media only screen and (max-width: 767px) {
     .ui.masthead.segment {
         min-height: 160px;
@@ -54,5 +73,21 @@
     }
     .navi-links > .ui.header {
         margin-top: 1.75em;
+    }
+    /* keep the editor inside the viewport: the table grows to its content
+       width and scrolls inside .navi-table-wrap instead of widening the page */
+    .navi-table-wrap > .ui.table {
+        width: auto;
+        min-width: 100%;
+    }
+    .navi-table-wrap th,
+    .navi-table-wrap td {
+        padding: 0.55em 0.6em;
+        white-space: nowrap;
+    }
+    /* the English name column is display-only and wastes scarce width */
+    .navi-services .navi-table-wrap th:nth-child(3),
+    .navi-services .navi-table-wrap td:nth-child(3) {
+        display: none;
     }
 }

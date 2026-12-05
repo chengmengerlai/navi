@@ -1,0 +1,63 @@
+# Every language the site is built in. This file is the single source of truth
+# for the URL prefix, the <html lang> value and the language switcher.
+#
+#   code      key into _data/i18n.yml (and into the "names:" maps in _data/links.yml)
+#   html_lang value of <html lang> and the hreflang data
+#   label     name of the language written in that language
+#   prefix    URL prefix; empty string for the default language (zh)
+#   dayjs     locale file name under //unpkg.com/dayjs/locale/
+#
+# Order matters: it is the order of the switcher.
+- code: zh
+  html_lang: zh-CN
+  label: 简体中文
+  prefix: ''
+  dayjs: zh-cn
+
+- code: zh-TW
+  html_lang: zh-TW
+  label: 繁體中文
+  prefix: /zh-TW
+  dayjs: zh-tw
+
+- code: en
+  html_lang: en
+  label: English
+  prefix: /en
+  dayjs: en
+
+- code: ja
+  html_lang: ja
+  label: 日本語
+  prefix: /ja
+  dayjs: ja
+
+- code: ko
+  html_lang: ko
+  label: 한국어
+  prefix: /ko
+  dayjs: ko
+
+- code: fr
+  html_lang: fr
+  label: Français
+  prefix: /fr
+  dayjs: fr
+
+- code: de
+  html_lang: de
+  label: Deutsch
+  prefix: /de
+  dayjs: de
+
+- code: ru
+  html_lang: ru
+  label: Русский
+  prefix: /ru
+  dayjs: ru
+
+- code: el
+  html_lang: el
+  label: Ελληνικά
+  prefix: /el
+  dayjs: el

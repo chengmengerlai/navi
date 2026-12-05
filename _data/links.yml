@@ -1,16 +1,43 @@
 - categories:
   - name: 购物
     name_en: Shopping
+    names:
+      en: Shopping
+      zh-TW: 購物
+      ja: ショッピング
+      ko: 쇼핑
+      ru: Покупки
+      fr: Achats
+      de: Einkaufen
+      el: Αγορές
     links:
     - name: 淘宝
+      names:
+        en: Taobao
+        zh-TW: 淘寶
+        ja: タオバオ
+        ko: 타오바오
+        ru: Taobao
       style: orange
       url: https://www.taobao.com/
 
     - name: 天猫
+      names:
+        en: Tmall
+        zh-TW: 天貓
+        ja: タンマオ
+        ko: 티몰
+        ru: Tmall
       style: red
       url: https://www.tmall.com/
 
     - name: 京东
+      names:
+        en: JD.com
+        zh-TW: 京東
+        ja: 京東
+        ko: 징둥
+        ru: JD.com
       style: basic
       url: https://www.jd.com/
 
@@ -25,10 +52,16 @@
       url: https://www.apple.com/
 
     - name: 一号店
+      names:
+        en: YHD
+        zh-TW: 一號店
       style: basic
       url: https://www.yhd.com/
 
     - name: 当当
+      names:
+        en: Dangdang
+        zh-TW: 當當
       style: basic
       url: https://www.dangdang.com/
 
@@ -53,27 +86,51 @@
       url: https://www.decathlon.com.cn/
 
     - name: 造作
+      names:
+        en: Zaozuo
+        zh-TW: 造作
       style: basic
       url: https://www.zaozuo.com/
 
     - name: 惠普
+      names:
+        en: HP
+        zh-TW: 惠普
       style: basic
       url: https://www.hp.com/
 
     - name: 大疆
+      names:
+        en: DJI
+        zh-TW: 大疆
       style: black
       url: https://www.dji.com/
 
     - name: 小米
+      names:
+        en: Xiaomi
+        zh-TW: 小米
       style: orange
       url: https://www.mi.com/
 
     - name: 有品
+      names:
+        en: Youpin
+        zh-TW: 有品
       style: brown
       url: https://xiaomiyoupin.com/
 
   - name: 工具
     name_en: Tools
+    names:
+      en: Tools
+      zh-TW: 工具
+      ja: ツール
+      ko: 도구
+      ru: Инструменты
+      fr: Outils
+      de: Werkzeuge
+      el: Εργαλεία
     links:
     - name: '12306'
       icon: train red
@@ -81,11 +138,23 @@
       url: https://www.12306.cn/
 
     - name: 快递查询
+      names:
+        en: Parcel Tracking
+        zh-TW: 快遞查詢
+        ja: 荷物追跡
+        ko: 택배 조회
+        ru: Отслеживание посылок
       icon: truck olive
       style: basic
       url: https://www.kuaidi100.com/
 
     - name: 大众点评
+      names:
+        en: Dianping
+        zh-TW: 大眾點評
+        ja: 大衆点評
+        ko: 다중뎬핑
+        ru: Dianping
       icon: utensils orange
       style: basic
       url: https://www.dianping.com/
@@ -96,11 +165,17 @@
     #   url: https://email.163.com/
 
     - name: QQ邮箱
+      names:
+        en: QQ Mail
+        zh-TW: QQ信箱
       icon: qq black
       style: basic
       url: https://mail.qq.com/
 
     - name: 新浪邮箱
+      names:
+        en: Sina Mail
+        zh-TW: 新浪信箱
       icon: envelope red
       style: basic
       url: https://mail.sina.com.cn/
@@ -111,30 +186,57 @@
       url: https://mail.google.com/
 
     - name: 谷歌翻译
+      names:
+        en: Google Translate
+        zh-TW: Google 翻譯
+        ja: Google 翻訳
+        ko: Google 번역
+        ru: Google Переводчик
       icon: language blue
       style: basic
       url: https://translate.google.com/
 
     - name: 百度翻译
+      names:
+        en: Baidu Translate
+        zh-TW: 百度翻譯
+        ja: 百度翻訳
+        ko: 바이두 번역
+        ru: Baidu Translate
       icon: paw blue
       style: basic
       url: https://fanyi.baidu.com/
 
     - name: 维基百科
+      names:
+        en: Wikipedia
+        zh-TW: 維基百科
+        ja: ウィキペディア
+        ko: 위키백과
+        ru: Википедия
       icon: wikipedia w black
       style: basic
       url: https://www.wikipedia.org/
 
     - name: 彩云天气
+      names:
+        en: Caiyun Weather
+        zh-TW: 彩雲天氣
       icon: cloud olive
       style: basic
       url: http://caiyunapp.com/map
 
     - name: 天眼查
+      names:
+        en: Tianyancha
+        zh-TW: 天眼查
       style: basic
       url: https://www.tianyancha.com/
 
     - name: 稿定设计
+      names:
+        en: Gaoding Design
+        zh-TW: 稿定設計
       style: basic
       url: https://www.gaoding.com/
 
@@ -144,23 +246,56 @@
 
   - name: 社交
     name_en: Social
+    names:
+      en: Social
+      zh-TW: 社交
+      ja: ソーシャル
+      ko: 소셜
+      ru: Соцсети
+      fr: Réseaux sociaux
+      de: Soziales
+      el: Κοινωνικά
     links:
     - name: 微博
+      names:
+        en: Weibo
+        zh-TW: 微博
+        ja: Weibo
+        ko: 웨이보
+        ru: Weibo
       icon: weibo red
       style: basic
       url: https://weibo.com/
 
     - name: 微信网页版
+      names:
+        en: WeChat Web
+        zh-TW: 微信網頁版
+        ja: WeChat Web
+        ko: 웨이챗 웹
+        ru: WeChat Web
       icon: weixin green
       style: basic
       url: https://wx.qq.com/
 
     - name: 百度贴吧
+      names:
+        en: Baidu Tieba
+        zh-TW: 百度貼吧
+        ja: 百度貼吧
+        ko: 바이두 티에바
+        ru: Baidu Tieba
       icon: paw blue
       style: basic
       url: https://tieba.baidu.com/
 
     - name: 知乎
+      names:
+        en: Zhihu
+        zh-TW: 知乎
+        ja: 知乎
+        ko: 지후
+        ru: Чжиху
       icon: zhihu blue
       style: basic
       url: https://www.zhihu.com/
@@ -207,6 +342,15 @@
 
   - name: 学习
     name_en: Learning
+    names:
+      en: Learning
+      zh-TW: 學習
+      ja: 学習
+      ko: 학습
+      ru: Обучение
+      fr: Apprentissage
+      de: Lernen
+      el: Μάθηση
     links:
     - name: Coursera
       style: basic
@@ -217,6 +361,12 @@
       url: https://www.mooc.org/
 
     - name: 网易公开课
+      names:
+        en: NetEase Open Course
+        zh-TW: 網易公開課
+        ja: 網易公開講座
+        ko: 넷이즈 공개강좌
+        ru: Открытые курсы NetEase
       style: basic
       url: https://open.163.com/
 
@@ -247,21 +397,45 @@
       url: https://www.edx.org/
 
     - name: 学堂在线
+      names:
+        en: XuetangX
+        zh-TW: 學堂線上
       style: basic
       url: https://next.xuetangx.com/
 
     - name: 优达学城
+      names:
+        en: Udacity
+        zh-TW: 優達學城
       style: basic
       url: https://cn.udacity.com/
 
     - name: 云英语
+      names:
+        en: Y-English
+        zh-TW: 雲英語
       style: black
       url: https://www.y-english.org/
 
   - name: 娱乐
     name_en: Entertainment
+    names:
+      en: Entertainment
+      zh-TW: 娛樂
+      ja: エンタメ
+      ko: 엔터테인먼트
+      ru: Развлечения
+      fr: Divertissement
+      de: Unterhaltung
+      el: Ψυχαγωγία
     links:
     - name: 优酷
+      names:
+        en: Youku
+        zh-TW: 優酷
+        ja: 優酷
+        ko: 유쿠
+        ru: Youku
       style: basic
       url: https://youku.com/
 
@@ -275,18 +449,42 @@
       url: https://youtube.com/
 
     - name: 爱奇艺
+      names:
+        en: iQIYI
+        zh-TW: 愛奇藝
+        ja: 愛奇芸
+        ko: 아이치이
+        ru: iQIYI
       style: green
       url: https://www.iqiyi.com/
 
     - name: 芒果
+      names:
+        en: Mango TV
+        zh-TW: 芒果TV
+        ja: マンゴーTV
+        ko: 망고TV
+        ru: Mango TV
       style: orange
       url: https://www.mgtv.com/
 
     - name: 腾讯视频
+      names:
+        en: Tencent Video
+        zh-TW: 騰訊視頻
+        ja: テンセントビデオ
+        ko: 텐센트 비디오
+        ru: Tencent Video
       style: basic
       url: https://v.qq.com/
 
     - name: 哔哩哔哩
+      names:
+        en: Bilibili
+        zh-TW: 嗶哩嗶哩
+        ja: ビリビリ
+        ko: 비리비리
+        ru: Билибили
       style: pink
       url: https://www.bilibili.com/
 
@@ -295,6 +493,9 @@
       url: https://www.acfun.cn/
 
     - name: 腾讯动漫
+      names:
+        en: Tencent Animation
+        zh-TW: 騰訊動漫
       style: basic
       url: https://ac.qq.com/
 
@@ -303,11 +504,20 @@
     #   url: https://xiami.com/
 
     - name: 豆瓣电影
+      names:
+        en: Douban Movie
+        zh-TW: 豆瓣電影
+        ja: 豆瓣映画
+        ko: 더우반 영화
+        ru: Douban Movie
       icon: film blue
       style: basic
       url: https://movie.douban.com/
 
     - name: 人人影视
+      names:
+        en: YYeTs
+        zh-TW: 人人影視
       style: blue
       url: https://www.yyets.com/
 
@@ -316,10 +526,16 @@
       url: https://newzmz.com/tvslist.html
 
     - name: 弯弯
+      names:
+        en: Wanwan Subs
+        zh-TW: 彎彎
       style: blue
       url: http://wanwansub.com/node/139
 
     - name: 樱花动漫
+      names:
+        en: Sakura Anime
+        zh-TW: 櫻花動漫
       style: red
       url: https://www.yhdmp.net/
 
@@ -328,6 +544,9 @@
     #   url: http://dbfansub.com/
 
     - name: 猪猪
+      names:
+        en: Zhuzhu
+        zh-TW: 豬豬
       style: purple
       url: http://www.zzrbl.com/
 
@@ -336,6 +555,9 @@
       url: https://www.tokyonothot.com/
 
     - name: 追新番
+      names:
+        en: ZhuiXinFan
+        zh-TW: 追新番
       style: yellow
       url: http://www.zhuixinfan.com/
 
@@ -344,12 +566,27 @@
     #   url: http://www.hysub.net/
 
     - name: 斗鱼
+      names:
+        en: Douyu
+        zh-TW: 鬥魚
+        ja: 斗魚
+        ko: 도우위
+        ru: Douyu
       style: orange
       url: https://douyu.com/
 
 - categories:
   - name: 实用软件
     name_en: Utilities
+    names:
+      en: Utilities
+      zh-TW: 實用軟體
+      ja: ユーティリティ
+      ko: 유틸리티
+      ru: Утилиты
+      fr: Utilitaires
+      de: Dienstprogramme
+      el: Βοηθήματα
     links:
     - name: VLC
       style: basic
@@ -409,8 +646,20 @@
 
   - name: 发现世界
     name_en: Discover
+    names:
+      en: Discover
+      zh-TW: 發現世界
+      ja: 世界を発見
+      ko: 세상 둘러보기
+      ru: Открытия
+      fr: Découvrir
+      de: Entdecken
+      el: Ανακαλύψτε
     links:
     - name: 少数派
+      names:
+        en: SSPAI
+        zh-TW: 少數派
       style: basic
       url: https://sspai.com/
     - name: Google News
@@ -418,34 +667,58 @@
       url: https://news.google.com/
 
     - name: 小鸡词典 
+      names:
+        en: Jikipedia
+        zh-TW: 小雞詞典
       style: basic
       url: https://jikipedia.com/
     
     - name: 萌娘百科
+      names:
+        en: Moegirlpedia
+        zh-TW: 萌娘百科
       style: basic
       url: https://www.moegirl.org/
 
     - name: 知微事见
+      names:
+        en: Zhiwei
+        zh-TW: 知微事見
       style: basic
       url: https://ef.zhiweidata.com/
 
     - name: 思谋学术
+      names:
+        en: Scmor
+        zh-TW: 思謀學術
       style: basic
       url: https://ac.scmor.com/
 
     - name: 有趣网址
+      names:
+        en: Youqu
+        zh-TW: 有趣網址
       style: basic
       url: https://youquhome.com/
 
     - name: 十万个为什么
+      names:
+        en: 10why
+        zh-TW: 十萬個為什麼
       style: basic
       url: https://10why.net/
 
     - name: 华尔街见闻
+      names:
+        en: Wallstreetcn
+        zh-TW: 華爾街見聞
       style: basic
       url: https://wallstreetcn.com/
 
     - name: 钛媒体
+      names:
+        en: TMTPost
+        zh-TW: 鈦媒體
       style: basic
       url: https://www.tmtpost.com/
 
@@ -454,23 +727,44 @@
       url: https://www.engadget.com/
 
     - name: 雷锋网
+      names:
+        en: Leiphone
+        zh-TW: 雷鋒網
       style: basic
       url: https://www.leiphone.com/
 
     - name: 镁客网
+      names:
+        en: iM2Maker
+        zh-TW: 鎂客網
       style: basic
       url: https://www.im2maker.com/
 
     - name: 时代在线
+      names:
+        en: Time Weekly
+        zh-TW: 時代在線
       style: basic
       url: https://www.time-weekly.com/
 
     - name: 神奇宝贝百科
+      names:
+        en: Pokémon Wiki
+        zh-TW: 神奇寶貝百科
       style: basic
       url: https://wiki.52poke.com/
 
   - name: 网站建设
     name_en: Web Dev
+    names:
+      en: Web Dev
+      zh-TW: 網站建置
+      ja: サイト構築
+      ko: 웹사이트 제작
+      ru: Веб-разработка
+      fr: Création de sites
+      de: Webentwicklung
+      el: Κατασκευή ιστοτόπων
     links:
     - name: NameSilo
       style: blue

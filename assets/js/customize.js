@@ -12,12 +12,22 @@
         return I18N[key] || fallback;
     }
 
-    function currentLang() {
-        return (document.documentElement.lang || 'zh').indexOf('en') === 0 ? 'en' : 'zh';
+    // Language of the current page, e.g. "zh" (default), "zh-TW", "en", "ja", ...
+    var LANG = (window.SITE_LANG && window.SITE_LANG.code) || 'zh';
+
+    // Built-in entries carry a "names" map of translations; "name" itself is
+    // Simplified Chinese, so zh never consults the map.
+    function displayName(item) {
+        if (!item) return '';
+        var names = item.names || {};
+        if (LANG === 'zh') return item.name || names.en || '';
+        return names[LANG] || names.en || item.name || '';
     }
 
-    function displayName(item) {
-        return currentLang() === 'en' ? (item.name_en || item.name) : item.name;
+    function displayService(service) {
+        var map = (window.SITE_I18N && window.SITE_I18N.services) || {};
+        if (LANG === 'zh') return service.name || '';
+        return map[service.id] || service.name_en || service.name || '';
     }
 
     var $root = $('#navi-customize');
@@ -55,6 +65,12 @@
             .attr('aria-label', title)
             .append($('<i>').addClass(icon + ' icon'))
             .on('click', handler);
+    }
+
+    // Tables are wrapped in a scroll container so long URLs stay readable on
+    // narrow screens without widening the page.
+    function tableWrapper(table) {
+        return $('<div class="navi-table-wrap">').append(table);
     }
 
     function actionButtons(index, list, extra) {
@@ -138,11 +154,36 @@
     }
 
     // -------------------------------------------------------------- services
+    // The label prompts show what the visitor sees. Renaming an entry replaces
+    // its built-in translations, while leaving the name alone keeps them.
+    function askLabels(item) {
+        var shown = displayName(item);
+        var name = window.prompt(t('prompt_name', '名称'), shown);
+        if (name === null) return null;
+        var currentEn = item.name_en || (item.names && item.names.en) || '';
+        var nameEn = window.prompt(t('prompt_name_en', '英文名（可留空）'), currentEn);
+        if (nameEn === null) return null;
+        return {
+            shown: shown,
+            name: name.trim().slice(0, 60),
+            nameEn: nameEn.trim().slice(0, 60)
+        };
+    }
+
+    function applyLabels(item, labels) {
+        if (labels.name !== labels.shown) {
+            item.name = labels.name;
+            item.name_en = labels.nameEn;
+            delete item.names;
+        } else if (labels.nameEn !== (item.name_en || '')) {
+            item.name_en = labels.nameEn;
+            if (item.names && labels.nameEn) item.names.en = labels.nameEn;
+        }
+    }
+
     function editService(service) {
-        var name = window.prompt(t('prompt_name', '名称'), service.name);
-        if (name === null) return;
-        var nameEn = window.prompt(t('prompt_name_en', '英文名（可留空）'), service.name_en || '');
-        if (nameEn === null) return;
+        var labels = askLabels(service);
+        if (!labels) return;
         var url = window.prompt(t('prompt_url', '链接地址（搜索链接可用 {query} 占位符）'), service.url);
         if (url === null) return;
         var clean = Navi.sanitizeUrl(url);
@@ -150,8 +191,7 @@
             notify(t('invalid_url', '链接必须以 http:// 或 https:// 开头'));
             return;
         }
-        service.name = name.trim().slice(0, 60);
-        service.name_en = nameEn.trim().slice(0, 60);
+        applyLabels(service, labels);
         service.url = clean;
         persist();
     }
@@ -205,7 +245,7 @@
                     service.show = this.checked;
                     persist();
                 })));
-            $tr.append($('<td>').text(displayName(service) || '(unnamed)'));
+            $tr.append($('<td>').text(displayService(service) || '(unnamed)'));
             $tr.append($('<td>').text(service.name_en || ''));
             $tr.append($('<td>').append($('<code>').text(service.url)));
             $tr.append($('<td>').append(actionButtons(index, config.services,
@@ -218,16 +258,14 @@
             $body.append($tr);
         });
         $table.append($body);
-        $section.append($table);
+        $section.append(tableWrapper($table));
         return $section;
     }
 
     // ----------------------------------------------------------------- links
     function editLink(link) {
-        var name = window.prompt(t('prompt_name', '名称'), link.name);
-        if (name === null) return;
-        var nameEn = window.prompt(t('prompt_name_en', '英文名（可留空）'), link.name_en || '');
-        if (nameEn === null) return;
+        var labels = askLabels(link);
+        if (!labels) return;
         var url = window.prompt(t('prompt_url', '链接地址'), link.url);
         if (url === null) return;
         var clean = Navi.sanitizeUrl(url);
@@ -235,19 +273,15 @@
             notify(t('invalid_url', '链接必须以 http:// 或 https:// 开头'));
             return;
         }
-        link.name = name.trim().slice(0, 60);
-        link.name_en = nameEn.trim().slice(0, 60);
+        applyLabels(link, labels);
         link.url = clean;
         persist();
     }
 
     function editCategory(category) {
-        var name = window.prompt(t('prompt_category', '分类名称'), category.name);
-        if (name === null) return;
-        var nameEn = window.prompt(t('prompt_category_en', '分类英文名（可留空）'), category.name_en || '');
-        if (nameEn === null) return;
-        category.name = name.trim().slice(0, 60);
-        category.name_en = nameEn.trim().slice(0, 60);
+        var labels = askLabels(category);
+        if (!labels) return;
+        applyLabels(category, labels);
         persist();
     }
 
@@ -276,9 +310,11 @@
         var $block = $('<div class="navi-category">');
 
         var $title = $('<h3 class="ui header navi-category-title">');
-        $title.append($('<span>').text(displayName(category) || t('empty', '暂无内容')));
-        if (currentLang() !== 'en' && category.name_en) {
-            $title.append($('<small class="ui grey text">').text(' / ' + category.name_en));
+        var categoryLabel = displayName(category) || t('empty', '暂无内容');
+        var categoryEn = (category.names && category.names.en) || category.name_en || '';
+        $title.append($('<span>').text(categoryLabel));
+        if (LANG !== 'en' && categoryEn && categoryEn !== categoryLabel) {
+            $title.append($('<small class="ui grey text">').text(' / ' + categoryEn));
         }
         $block.append($title);
 
@@ -322,7 +358,7 @@
             $body.append($tr);
         });
         $table.append($body);
-        $block.append($table);
+        $block.append(tableWrapper($table));
         return $block;
     }
 

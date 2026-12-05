@@ -1,9 +1,17 @@
+{%- comment -%}
+  Resolves the language of the current page and the strings that go with it.
+  Everything below is assigned in this include's scope, so page bodies that
+  need it must re-include it (Jekyll renders page and layout in separate
+  Liquid passes).
+{%- endcomment -%}
 {%- assign lang = page.lang | default: 'zh' -%}
 {%- assign t = site.data.i18n[lang] -%}
-{%- if lang == 'en' -%}
-  {%- assign lang_prefix = '/en' -%}
-  {%- assign alternate_url = page.url | remove_first: '/en' -%}
+{%- assign lang_meta = site.data.languages | where: 'code', lang | first -%}
+{%- assign lang_prefix = lang_meta.prefix -%}
+{%- if lang_prefix == nil -%}{%- assign lang_prefix = '' -%}{%- endif -%}
+{%- comment -%} URL of the current page without the language prefix. {%- endcomment -%}
+{%- if lang_prefix == '' -%}
+  {%- assign page_path = page.url -%}
 {%- else -%}
-  {%- assign lang_prefix = '' -%}
-  {%- assign alternate_url = '/en' | append: page.url -%}
+  {%- assign page_path = page.url | remove_first: lang_prefix -%}
 {%- endif -%}

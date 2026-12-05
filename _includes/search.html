@@ -9,12 +9,12 @@
     </h1>
     <h2 class="ui inverted header">{{ t.site_title }}</h2>
     <div id="search-shortcuts" class="ui mini labels">
-        {% for item in site.data.search_services %}{% if item.shortcut %}{% assign service_name = item.name %}{% if lang == 'en' %}{% assign service_name = t.services[item.id] | default: item.name %}{% endif %}<a class="ui {{ item.shortcut.style }} label{% unless item.shortcut.show %} hidden{% endunless %}" data-search-service-id="{{ item.id }}" data-tooltip="{{ service_name }}" data-variation="mini basic" data-position="top center" data-inverted=""><i class="{{ item.shortcut.icon }} fitted icon"></i></a>{% endif %}{% endfor %}
+        {% for item in site.data.search_services %}{% if item.shortcut %}{% assign service_name = item.name %}{% if lang != 'zh' %}{% assign service_name = t.services[item.id] | default: item.name %}{% endif %}<a class="ui {{ item.shortcut.style }} label{% unless item.shortcut.show %} hidden{% endunless %}" data-search-service-id="{{ item.id }}" data-tooltip="{{ service_name }}" data-variation="mini basic" data-position="top center" data-inverted=""><i class="{{ item.shortcut.icon }} fitted icon"></i></a>{% endif %}{% endfor %}
     </div>
     <div class="ui inverted fluid right action input" id="search-div">
         <input id="search-query" type="text" placeholder="{{ t.search.placeholder }}" autofocus="autofocus">
         <select id="search-services" class="ui compact selection dropdown">
-            {% for item in site.data.search_services %}{% assign service_name = item.name %}{% if lang == 'en' %}{% assign service_name = t.services[item.id] | default: item.name %}{% endif %}<option id="{{ item.id }}" value="{{ item.id }}" data-url="{{ item.url }}" {% if item.transcode %}data-transcode="true" data-transcode-from="{{ item.transcode.from }}" data-transcode-to="{{ item.transcode.to }}"{% else %}data-transcode="false"{% endif %}>{{ service_name }}</option>{% endfor %}
+            {% for item in site.data.search_services %}{% assign service_name = item.name %}{% if lang != 'zh' %}{% assign service_name = t.services[item.id] | default: item.name %}{% endif %}<option id="{{ item.id }}" value="{{ item.id }}" data-url="{{ item.url }}" {% if item.transcode %}data-transcode="true" data-transcode-from="{{ item.transcode.from }}" data-transcode-to="{{ item.transcode.to }}"{% else %}data-transcode="false"{% endif %}>{{ service_name }}</option>{% endfor %}
         </select>
         <div id="search-button" class="ui black icon button"><i class="search icon"></i></div>
     </div>
@@ -22,7 +22,7 @@
         <a id="github-watch" href="{{ site.repository_url }}/watchers" target="_blank"><img src="https://img.shields.io/github/watchers/{{ site.repository }}.svg?style=social&label=Watch" alt="GitHub Watchers"></a>
         <a id="github-star" href="{{ site.repository_url }}/stargazers" target="_blank"><img src="https://img.shields.io/github/stars/{{ site.repository }}.svg?style=social&label=Star" alt="GitHub Stargazers"></a>
         <a id="github-fork" href="{{ site.repository_url }}/network/members" target="_blank"><img src="https://img.shields.io/github/forks/{{ site.repository }}.svg?style=social&label=Fork" alt="GitHub Forks"></a>
-        <a id="version" href="{{ site.repository_url }}/commits" target="_blank"><img src="https://img.shields.io/badge/%E6%9B%B4%E6%96%B0%E4%BA%8E-loading-orange.svg" alt="Update Time"></a>
+        <a id="version" href="{{ site.repository_url }}/commits" target="_blank"><img src="https://img.shields.io/badge/{{ t.updated | url_encode }}-loading-orange.svg" alt="Update Time"></a>
         <a id="today-visitors" href="{{ lang_prefix | append: '/analytics/' | relative_url }}"><img src="https://img.shields.io/endpoint?url={{ badge_today }}" alt="Today Visitors"></a>
         <a id="live-visitors" href="{{ lang_prefix | append: '/analytics/' | relative_url }}"><img src="https://img.shields.io/endpoint?url={{ badge_online }}" alt="Live Visitors"></a>
     </div>

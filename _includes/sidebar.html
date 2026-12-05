@@ -7,7 +7,12 @@
     </a>
     {% include menu_items.html %}
     {%- unless page.lang_switch == false -%}
-    <a class="item" href="{{ alternate_url | relative_url }}"><i class="globe icon"></i>{{ t.switch_label }}</a>
+    <div class="item">
+        <div class="ui header"><i class="globe icon"></i>{{ lang_meta.label }}</div>
+    </div>
+    {%- for item in site.data.languages %}
+    <a class="item{% if item.code == lang %} active{% endif %}" href="{{ item.prefix | append: page_path | relative_url }}">{{ item.label }}</a>
+    {%- endfor %}
     {%- endunless -%}
     <a class="item" href="{{ site.repository_url }}" target="_blank"><i class="github icon"></i>GitHub</a>
 </div>

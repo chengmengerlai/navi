@@ -13,7 +13,14 @@ const CACHE_SECONDS = 300;
 
 const LABELS = {
     zh: { today: '今日访客', online: '当前在线' },
+    'zh-tw': { today: '今日訪客', online: '目前線上' },
     en: { today: 'Visitors today', online: 'Online now' },
+    ja: { today: '本日の訪問者', online: 'オンライン' },
+    ko: { today: '오늘 방문자', online: '현재 접속자' },
+    fr: { today: "Visiteurs aujourd'hui", online: 'En ligne' },
+    de: { today: 'Besucher heute', online: 'Jetzt online' },
+    ru: { today: 'Посетители сегодня', online: 'Сейчас онлайн' },
+    el: { today: 'Επισκέπτες σήμερα', online: 'Σε σύνδεση' },
 };
 
 function num(value) {

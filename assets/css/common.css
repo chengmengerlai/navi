@@ -59,6 +59,23 @@
     border-radius: 0;
 }
 
+/* language switcher ------------------------------------------------------- */
+.ui.dropdown.language-switch .menu {
+    min-width: 10em;
+    max-height: 70vh;
+    overflow-y: auto;
+}
+
+.ui.dropdown.language-switch .menu > .item.active {
+    font-weight: bold;
+}
+
+/* the sidebar carries the full language list, so it must scroll on short screens */
+.ui.vertical.sidebar.menu {
+    max-height: 100vh;
+    overflow-y: auto;
+}
+
 @media only screen and (max-width: 767px) {
     .ui.fixed.menu {
         display: none !important;

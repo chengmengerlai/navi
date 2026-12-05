@@ -134,6 +134,24 @@ function testLegacyMigration() {
     console.log('ok legacy shortcut cookie migration');
 }
 
+function testLocalizedNames() {
+    const category = global.NAVI_DEFAULTS.links[0].categories[0];
+    category.names = { en: 'Shopping', 'zh-TW': '購物', xx: 'nope' };
+    category.links[0].names = { en: 'Taobao', 'zh-TW': '淘寶' };
+
+    const config = Navi.defaults();
+    assert.deepStrictEqual(config.sections[0].categories[0].names, { 'zh-TW': '購物', en: 'Shopping' });
+    assert.deepStrictEqual(config.sections[0].categories[0].links[0].names, { 'zh-TW': '淘寶', en: 'Taobao' });
+
+    Navi.save(config);
+    const loaded = Navi.load();
+    assert.deepStrictEqual(loaded.sections[0].categories[0].links[0].names, { 'zh-TW': '淘寶', en: 'Taobao' });
+
+    const plain = Navi.normalize({ sections: [{ categories: [{ name: 'x', links: [{ name: 'y', url: 'https://example.com/' }] }] }], services: [] });
+    assert.strictEqual(plain.config.sections[0].categories[0].links[0].names, null);
+    console.log('ok localized names survive the config round trip');
+}
+
 function testClear() {
     Navi.save(Navi.defaults());
     assert.ok(Navi.load());
@@ -148,6 +166,7 @@ testNormalizeDropsInvalid();
 testVersionGuard();
 testJson();
 testLegacyMigration();
+testLocalizedNames();
 testClear();
 
 console.log('\nall navi-config checks passed');

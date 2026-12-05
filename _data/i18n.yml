@@ -1,12 +1,20 @@
-# UI strings for every language the site is built in.
-# Access in Liquid with:  {% assign t = site.data.i18n[lang] %}  ->  {{ t.key }}
-# Access in JS with:     window.SITE_I18N   (injected by the layout)
+# UI strings for every language the site is built in. The keys here are the
+# "code" values in _data/languages.yml.
 #
-# Adding a language = add a block here + a folder of pages under /<code>/.
+# Access in Liquid with:  {% assign t = site.data.i18n[lang] %}  ->  {{ t.key }}
+# Access in JS with:      window.SITE_I18N   (injected by the layout)
+#
+# Adding a language = add a block here + an entry in _data/languages.yml +
+# a folder of pages under /<prefix>/. Site names are localized in _data/links.yml
+# ("names:" maps) and here under "services:".
 zh:
-  html_lang: zh-CN
-  switch_label: English
   site_title: Euarne导航 · Euarne-Navi
+  updated: 更新于
+
+  nav:
+    home: 首页
+    customize: 定制化
+    analytics: 访客分析
 
   search:
     placeholder: 立即搜索
@@ -39,6 +47,7 @@ zh:
 
   customize:
     title: 定制化
+    beta: Beta 功能
     notice: 温馨提示
     warnings:
       - 该定制化服务仍处于测试与迭代研发阶段。
@@ -80,10 +89,135 @@ zh:
     storage_warning: 当前浏览器禁用了本地存储，自定义内容可能无法保存，建议导出 JSON 备份。
     empty: 暂无内容
 
+  footer:
+    built_with: 构建于
+    powered_by: 由以下服务支持
+    about: 关于
+    designed: 用热爱与激情打造。
+    visits: 访问 / 浏览：
+    today: 今日
+    yesterday: 昨日
+
+zh-TW:
+  site_title: Euarne導航 · Euarne-Navi
+  updated: 更新於
+
+  nav:
+    home: 首頁
+    customize: 客製化
+    analytics: 訪客分析
+
+  search:
+    placeholder: 立即搜尋
+    empty: 請輸入搜尋內容
+    ipv6: 支援 IPv6 存取
+
+  analytics:
+    title: 訪客分析
+    online: 線上訪客數
+    today_visitors: 今日訪客數
+    today_visits: 今日訪問次數
+    today_views: 今日瀏覽次數
+    yesterday_visitors: 昨日訪客數
+    yesterday_visits: 昨日訪問次數
+    yesterday_views: 昨日瀏覽次數
+    since: 已上線
+    days: 天
+    hours: 小時
+    minutes: 分
+    seconds: 秒
+    chart_summary: 訪客數據總覽（過去 90 天）
+    chart_hourly: 訪客數據（7×24 小時）
+    chart_map: 本月訪客來源（過去 30 天）
+    chart_calendar: 歷年瀏覽數據（近 365 天）
+    visitors: 訪客數
+    visits: 訪問次數
+    views: 瀏覽次數
+    high: High
+    low: Low
+
+  customize:
+    title: 客製化
+    beta: Beta 功能
+    notice: 溫馨提示
+    warnings:
+      - 此客製化服務仍處於測試與迭代研發階段。
+      - 修改後的導航網站與搜尋引擎只儲存在你的瀏覽器本機，不會上傳到伺服器。
+      - 清除瀏覽器資料會遺失設定，建議定期「匯出 JSON」備份。
+      - 本網站對任何形式的個人客製化資料遺失概不負責。
+    intro: 在這裡管理首頁的導航網站與搜尋引擎。改動會自動儲存在瀏覽器中，可匯出為 JSON 備份，或匯入到其它裝置。
+    services: 搜尋引擎
+    links: 導航網站
+    add_service: 新增搜尋引擎
+    add_link: 新增連結
+    add_category: 新增分類
+    col_quick: 快捷
+    col_show: 顯示
+    col_name: 名稱
+    col_name_en: 英文名
+    col_url: 連結
+    col_actions: 操作
+    edit: 編輯
+    delete: 刪除
+    up: 上移
+    down: 下移
+    export: 匯出 JSON
+    import: 匯入 JSON
+    reset: 還原預設
+    saved: 已儲存到瀏覽器
+    exported: 已匯出設定檔
+    imported: 已匯入設定
+    import_failed: 匯入失敗：檔案不是有效的設定 JSON
+    import_partial: 已匯入，忽略 {count} 筆無效記錄
+    reset_confirm: 確定還原預設設定？目前的自訂內容會遺失。
+    delete_confirm: 確定刪除？
+    invalid_url: 連結必須以 http:// 或 https:// 開頭
+    prompt_name: 名稱
+    prompt_name_en: 英文名（可留空）
+    prompt_url: 連結位址（搜尋連結可用 {query} 佔位符）
+    prompt_category: 分類名稱
+    prompt_category_en: 分類英文名（可留空）
+    storage_warning: 目前瀏覽器停用了本機儲存空間，自訂內容可能無法儲存，建議匯出 JSON 備份。
+    empty: 尚無內容
+
+  footer:
+    built_with: 建置於
+    powered_by: 由以下服務支援
+    about: 關於
+    designed: 以熱愛與熱情打造。
+    visits: 訪問 / 瀏覽：
+    today: 今日
+    yesterday: 昨日
+
+  services:
+    bing: Bing
+    google: Google
+    kuaidi100: 快遞查詢
+    17track: 17TRACK
+    wikipedia: 維基百科
+    zhihu: 知乎
+    googlescholar: Google 學術
+    tianyancha: 天眼查
+    amazon: Amazon
+    music163: 網易雲音樂
+    bilibili: 嗶哩嗶哩
+    newzmz: NEW字幕組
+    fkdy: 影視
+    painku: 片庫
+    yyetss: 人人影視
+    dalipan: 大力盤
+    wangpan: 58網盤
+    cilimao: 磁力貓
+    comicat: 漫貓
+
 en:
-  html_lang: en
-  switch_label: 中文
   site_title: Euarne-Navi
+  updated: Updated
+
+  nav:
+    home: Home
+    customize: Customize
+    analytics: Analytics
 
   search:
     placeholder: Search now
@@ -116,6 +250,7 @@ en:
 
   customize:
     title: Customization
+    beta: Beta Feature
     notice: Notice
     warnings:
       - This customization service is still in beta and under active development.
@@ -157,6 +292,15 @@ en:
     storage_warning: Local storage is disabled in this browser, so changes may not persist. Consider exporting a JSON backup.
     empty: Nothing here yet
 
+  footer:
+    built_with: Built with
+    powered_by: Powered by
+    about: About
+    designed: Designed and built with all the love and passion in the world.
+    visits: 'Visits / Page Views:'
+    today: Today
+    yesterday: Yesterday
+
   # Display names for the search engines, keyed by their id in
   # _data/search_services.yml. Missing ids fall back to the Chinese name.
   services:
@@ -173,6 +317,678 @@ en:
     bilibili: Bilibili
     newzmz: NEW Subtitles
     fkdy: Movies
+    painku: Painku
+    yyetss: YYeTs
+    dalipan: Dalipan
+    wangpan: 58 Wangpan
+    cilimao: Cilimao
+    comicat: Comicat
+
+ja:
+  site_title: Euarne-Navi
+  updated: 更新
+
+  nav:
+    home: ホーム
+    customize: カスタマイズ
+    analytics: アクセス解析
+
+  search:
+    placeholder: 今すぐ検索
+    empty: 検索語を入力してください
+    ipv6: IPv6 対応
+
+  analytics:
+    title: アクセス解析
+    online: オンライン訪問者数
+    today_visitors: 本日の訪問者数
+    today_visits: 本日の訪問回数
+    today_views: 本日のページビュー
+    yesterday_visitors: 昨日の訪問者数
+    yesterday_visits: 昨日の訪問回数
+    yesterday_views: 昨日のページビュー
+    since: 公開から
+    days: 日
+    hours: 時間
+    minutes: 分
+    seconds: 秒
+    chart_summary: 訪問者の概要（過去 90 日間）
+    chart_hourly: 訪問者数（7×24 時間）
+    chart_map: 訪問者の国・地域（過去 30 日間）
+    chart_calendar: ページビュー（過去 365 日間）
+    visitors: 訪問者数
+    visits: 訪問回数
+    views: ページビュー
+    high: 高
+    low: 低
+
+  customize:
+    title: カスタマイズ
+    beta: ベータ版
+    notice: ご注意
+    warnings:
+      - このカスタマイズ機能は現在テスト中で、開発を続けています。
+      - 変更したナビゲーションサイトと検索エンジンはこのブラウザにのみ保存され、サーバーには送信されません。
+      - ブラウザのデータを消去すると設定が失われます。「JSON を書き出す」で定期的にバックアップしてください。
+      - このサイトはカスタマイズデータのいかなる損失にも責任を負いません。
+    intro: ここでトップページのナビゲーションサイトと検索エンジンを管理できます。変更はブラウザに自動保存され、JSON として書き出したり他の端末に読み込んだりできます。
+    services: 検索エンジン
+    links: ナビゲーションサイト
+    add_service: 検索エンジンを追加
+    add_link: リンクを追加
+    add_category: カテゴリを追加
+    col_quick: ショートカット
+    col_show: 表示
+    col_name: 名前
+    col_name_en: 英語名
+    col_url: リンク
+    col_actions: 操作
+    edit: 編集
+    delete: 削除
+    up: 上へ
+    down: 下へ
+    export: JSON を書き出す
+    import: JSON を読み込む
+    reset: 初期設定に戻す
+    saved: ブラウザに保存しました
+    exported: 設定を書き出しました
+    imported: 設定を読み込みました
+    import_failed: '読み込みに失敗しました：有効な設定 JSON ではありません'
+    import_partial: '読み込みました（無効な {count} 件を無視）'
+    reset_confirm: 初期設定に戻しますか？現在のカスタマイズは失われます。
+    delete_confirm: 削除しますか？
+    invalid_url: リンクは http:// または https:// で始まる必要があります
+    prompt_name: 名前
+    prompt_name_en: 英語名（空欄可）
+    prompt_url: 'リンク先（検索リンクでは {query} が使えます）'
+    prompt_category: カテゴリ名
+    prompt_category_en: カテゴリの英語名（空欄可）
+    storage_warning: このブラウザではローカルストレージが無効のため、変更が保存されない可能性があります。JSON バックアップの書き出しをおすすめします。
+    empty: まだ何もありません
+
+  footer:
+    built_with: 構築
+    powered_by: 提供
+    about: について
+    designed: 世界中の愛と情熱を込めて設計・構築しました。
+    visits: '訪問 / ページビュー：'
+    today: 今日
+    yesterday: 昨日
+
+  services:
+    bing: Bing
+    google: Google
+    kuaidi100: 荷物追跡
+    17track: 17TRACK
+    wikipedia: ウィキペディア
+    zhihu: 知乎
+    googlescholar: Google Scholar
+    tianyancha: 天眼査
+    amazon: Amazon
+    music163: 網易雲音楽
+    bilibili: ビリビリ
+    newzmz: NEW字幕組
+    fkdy: 映画
+    painku: 片庫
+    yyetss: 人人影視
+    dalipan: 大力盤
+    wangpan: 58網盤
+    cilimao: 磁力猫
+    comicat: 漫猫
+
+ko:
+  site_title: Euarne-Navi
+  updated: 업데이트
+
+  nav:
+    home: 홈
+    customize: 맞춤 설정
+    analytics: 방문자 분석
+
+  search:
+    placeholder: 지금 검색
+    empty: 검색어를 입력하세요
+    ipv6: IPv6 지원
+
+  analytics:
+    title: 방문자 분석
+    online: 현재 접속자
+    today_visitors: 오늘 방문자 수
+    today_visits: 오늘 방문 횟수
+    today_views: 오늘 페이지뷰
+    yesterday_visitors: 어제 방문자 수
+    yesterday_visits: 어제 방문 횟수
+    yesterday_views: 어제 페이지뷰
+    since: 운영 기간
+    days: 일
+    hours: 시간
+    minutes: 분
+    seconds: 초
+    chart_summary: 방문자 개요 (최근 90일)
+    chart_hourly: 방문자 (7×24시간)
+    chart_map: 방문자 국가·지역 (최근 30일)
+    chart_calendar: 페이지뷰 (최근 365일)
+    visitors: 방문자
+    visits: 방문
+    views: 페이지뷰
+    high: 높음
+    low: 낮음
+
+  customize:
+    title: 맞춤 설정
+    beta: 베타 기능
+    notice: 안내
+    warnings:
+      - 이 맞춤 설정 기능은 아직 테스트 단계이며 계속 개발 중입니다.
+      - 변경한 내비게이션 사이트와 검색 엔진은 이 브라우저에만 저장되며 서버로 전송되지 않습니다.
+      - 브라우저 데이터를 지우면 설정이 사라집니다. 주기적으로 'JSON 내보내기'로 백업하세요.
+      - 이 사이트는 맞춤 설정 데이터의 손실에 대해 책임지지 않습니다.
+    intro: 여기에서 홈페이지의 내비게이션 사이트와 검색 엔진을 관리하세요. 변경 사항은 브라우저에 자동 저장되며 JSON으로 내보내 백업하거나 다른 기기로 가져올 수 있습니다.
+    services: 검색 엔진
+    links: 내비게이션 사이트
+    add_service: 검색 엔진 추가
+    add_link: 링크 추가
+    add_category: 카테고리 추가
+    col_quick: 바로가기
+    col_show: 표시
+    col_name: 이름
+    col_name_en: 영문 이름
+    col_url: 링크
+    col_actions: 작업
+    edit: 편집
+    delete: 삭제
+    up: 위로
+    down: 아래로
+    export: JSON 내보내기
+    import: JSON 가져오기
+    reset: 기본값으로 복원
+    saved: 브라우저에 저장되었습니다
+    exported: 설정을 내보냈습니다
+    imported: 설정을 가져왔습니다
+    import_failed: '가져오기 실패: 올바른 설정 JSON이 아닙니다'
+    import_partial: '가져왔습니다. 잘못된 {count}개 항목은 무시되었습니다'
+    reset_confirm: 기본 설정으로 복원할까요? 현재 맞춤 설정이 사라집니다.
+    delete_confirm: 삭제할까요?
+    invalid_url: 링크는 http:// 또는 https://로 시작해야 합니다
+    prompt_name: 이름
+    prompt_name_en: 영문 이름 (선택)
+    prompt_url: '링크 주소 (검색 링크에는 {query} 사용 가능)'
+    prompt_category: 카테고리 이름
+    prompt_category_en: 카테고리 영문 이름 (선택)
+    storage_warning: 이 브라우저에서 로컬 저장소가 꺼져 있어 변경 사항이 저장되지 않을 수 있습니다. JSON 백업을 내보내세요.
+    empty: 아직 내용이 없습니다
+
+  footer:
+    built_with: 구축
+    powered_by: 제공
+    about: 소개
+    designed: 사랑과 열정으로 제작했습니다.
+    visits: '방문 / 페이지뷰:'
+    today: 오늘
+    yesterday: 어제
+
+  services:
+    bing: Bing
+    google: Google
+    kuaidi100: 택배 조회
+    17track: 17TRACK
+    wikipedia: 위키백과
+    zhihu: 지후
+    googlescholar: Google Scholar
+    tianyancha: 톈옌차
+    amazon: Amazon
+    music163: 넷이즈 뮤직
+    bilibili: 비리비리
+    newzmz: NEW 자막
+    fkdy: 영화
+    painku: Painku
+    yyetss: YYeTs
+    dalipan: Dalipan
+    wangpan: 58 왕판
+    cilimao: Cilimao
+    comicat: Comicat
+
+fr:
+  site_title: Euarne-Navi
+  updated: Mis à jour
+
+  nav:
+    home: Accueil
+    customize: Personnalisation
+    analytics: Statistiques
+
+  search:
+    placeholder: Rechercher
+    empty: Veuillez saisir une recherche
+    ipv6: Compatible IPv6
+
+  analytics:
+    title: Statistiques de visite
+    online: Visiteurs en ligne
+    today_visitors: Visiteurs aujourd'hui
+    today_visits: Visites aujourd'hui
+    today_views: Pages vues aujourd'hui
+    yesterday_visitors: Visiteurs hier
+    yesterday_visits: Visites hier
+    yesterday_views: Pages vues hier
+    since: En ligne depuis
+    days: j
+    hours: h
+    minutes: min
+    seconds: s
+    chart_summary: Aperçu des visiteurs (90 derniers jours)
+    chart_hourly: Visiteurs (7×24 heures)
+    chart_map: Origine des visiteurs (30 derniers jours)
+    chart_calendar: Pages vues (365 derniers jours)
+    visitors: Visiteurs
+    visits: Visites
+    views: Pages vues
+    high: Élevé
+    low: Faible
+
+  customize:
+    title: Personnalisation
+    beta: Fonctionnalité bêta
+    notice: Remarque
+    warnings:
+      - Ce service de personnalisation est encore en phase de test et en cours de développement.
+      - Vos liens et moteurs de recherche sont enregistrés uniquement dans ce navigateur ; rien n'est envoyé.
+      - Effacer les données du navigateur supprimera la configuration — exportez régulièrement une sauvegarde JSON.
+      - Le site décline toute responsabilité en cas de perte de ces données de personnalisation.
+    intro: Gérez ici les liens et les moteurs de recherche de la page d'accueil. Les modifications sont enregistrées dans votre navigateur ; exportez-les en JSON pour les sauvegarder ou les transférer.
+    services: Moteurs de recherche
+    links: Liens de navigation
+    add_service: Ajouter un moteur
+    add_link: Ajouter un lien
+    add_category: Ajouter une catégorie
+    col_quick: Raccourci
+    col_show: Afficher
+    col_name: Nom
+    col_name_en: Nom anglais
+    col_url: URL
+    col_actions: Actions
+    edit: Modifier
+    delete: Supprimer
+    up: Monter
+    down: Descendre
+    export: Exporter JSON
+    import: Importer JSON
+    reset: Réinitialiser
+    saved: Enregistré dans ce navigateur
+    exported: Configuration exportée
+    imported: Configuration importée
+    import_failed: "Échec de l'import : ce n'est pas un JSON de configuration valide"
+    import_partial: "Importé, {count} entrées invalides ignorées"
+    reset_confirm: Réinitialiser la configuration par défaut ? Vos personnalisations seront perdues.
+    delete_confirm: Supprimer cet élément ?
+    invalid_url: "L'URL doit commencer par http:// ou https://"
+    prompt_name: Nom
+    prompt_name_en: Nom anglais (facultatif)
+    prompt_url: 'URL (les moteurs de recherche peuvent contenir {query})'
+    prompt_category: Nom de la catégorie
+    prompt_category_en: Nom anglais de la catégorie (facultatif)
+    storage_warning: Le stockage local est désactivé dans ce navigateur ; les modifications risquent de ne pas être conservées. Pensez à exporter une sauvegarde JSON.
+    empty: Rien pour l'instant
+
+  footer:
+    built_with: Réalisé avec
+    powered_by: Propulsé par
+    about: À propos
+    designed: Conçu et développé avec passion.
+    visits: 'Visites / Pages vues :'
+    today: Aujourd'hui
+    yesterday: Hier
+
+  services:
+    bing: Bing
+    google: Google
+    kuaidi100: Suivi de colis
+    17track: 17TRACK
+    wikipedia: Wikipédia
+    zhihu: Zhihu
+    googlescholar: Google Scholar
+    tianyancha: Tianyancha
+    amazon: Amazon
+    music163: NetEase Music
+    bilibili: Bilibili
+    newzmz: Sous-titres NEW
+    fkdy: Films
+    painku: Painku
+    yyetss: YYeTs
+    dalipan: Dalipan
+    wangpan: 58 Wangpan
+    cilimao: Cilimao
+    comicat: Comicat
+
+de:
+  site_title: Euarne-Navi
+  updated: Aktualisiert
+
+  nav:
+    home: Startseite
+    customize: Anpassen
+    analytics: Besucherstatistik
+
+  search:
+    placeholder: Jetzt suchen
+    empty: Bitte einen Suchbegriff eingeben
+    ipv6: IPv6-fähig
+
+  analytics:
+    title: Besucherstatistik
+    online: Jetzt online
+    today_visitors: Besucher heute
+    today_visits: Besuche heute
+    today_views: Seitenaufrufe heute
+    yesterday_visitors: Besucher gestern
+    yesterday_visits: Besuche gestern
+    yesterday_views: Seitenaufrufe gestern
+    since: Online seit
+    days: T
+    hours: Std
+    minutes: Min
+    seconds: Sek
+    chart_summary: Besucherübersicht (letzte 90 Tage)
+    chart_hourly: Besucher (7×24 Stunden)
+    chart_map: Herkunft der Besucher (letzte 30 Tage)
+    chart_calendar: Seitenaufrufe (letzte 365 Tage)
+    visitors: Besucher
+    visits: Besuche
+    views: Seitenaufrufe
+    high: Hoch
+    low: Niedrig
+
+  customize:
+    title: Anpassen
+    beta: Beta-Funktion
+    notice: Hinweis
+    warnings:
+      - Diese Anpassungsfunktion befindet sich noch in der Testphase und wird weiterentwickelt.
+      - Deine Links und Suchmaschinen werden nur in diesem Browser gespeichert; nichts wird hochgeladen.
+      - Beim Löschen der Browserdaten geht die Konfiguration verloren — exportiere regelmäßig eine JSON-Sicherung.
+      - Der Betreiber haftet nicht für den Verlust dieser Anpassungsdaten.
+    intro: Verwalte hier die Links und Suchmaschinen der Startseite. Änderungen werden in deinem Browser gespeichert; exportiere sie als JSON zur Sicherung oder für ein anderes Gerät.
+    services: Suchmaschinen
+    links: Navigationslinks
+    add_service: Suchmaschine hinzufügen
+    add_link: Link hinzufügen
+    add_category: Kategorie hinzufügen
+    col_quick: Schnellzugriff
+    col_show: Anzeigen
+    col_name: Name
+    col_name_en: Englischer Name
+    col_url: URL
+    col_actions: Aktionen
+    edit: Bearbeiten
+    delete: Löschen
+    up: Nach oben
+    down: Nach unten
+    export: JSON exportieren
+    import: JSON importieren
+    reset: Zurücksetzen
+    saved: Im Browser gespeichert
+    exported: Konfiguration exportiert
+    imported: Konfiguration importiert
+    import_failed: 'Import fehlgeschlagen: keine gültige Konfigurations-JSON'
+    import_partial: 'Importiert, {count} ungültige Einträge ignoriert'
+    reset_confirm: Auf die Standardkonfiguration zurücksetzen? Deine Anpassungen gehen verloren.
+    delete_confirm: Diesen Eintrag löschen?
+    invalid_url: Die URL muss mit http:// oder https:// beginnen
+    prompt_name: Name
+    prompt_name_en: Englischer Name (optional)
+    prompt_url: 'URL (Suchmaschinen dürfen {query} enthalten)'
+    prompt_category: Kategoriename
+    prompt_category_en: Englischer Kategoriename (optional)
+    storage_warning: Lokaler Speicher ist in diesem Browser deaktiviert; Änderungen werden eventuell nicht gespeichert. Exportiere eine JSON-Sicherung.
+    empty: Noch nichts vorhanden
+
+  footer:
+    built_with: Erstellt mit
+    powered_by: Bereitgestellt von
+    about: Über
+    designed: Mit Liebe und Leidenschaft gestaltet.
+    visits: 'Besuche / Seitenaufrufe:'
+    today: Heute
+    yesterday: Gestern
+
+  services:
+    bing: Bing
+    google: Google
+    kuaidi100: Paketverfolgung
+    17track: 17TRACK
+    wikipedia: Wikipedia
+    zhihu: Zhihu
+    googlescholar: Google Scholar
+    tianyancha: Tianyancha
+    amazon: Amazon
+    music163: NetEase Music
+    bilibili: Bilibili
+    newzmz: NEW-Untertitel
+    fkdy: Filme
+    painku: Painku
+    yyetss: YYeTs
+    dalipan: Dalipan
+    wangpan: 58 Wangpan
+    cilimao: Cilimao
+    comicat: Comicat
+
+ru:
+  site_title: Euarne-Navi
+  updated: Обновлено
+
+  nav:
+    home: Главная
+    customize: Настройка
+    analytics: Статистика
+
+  search:
+    placeholder: Искать
+    empty: Введите поисковый запрос
+    ipv6: Поддержка IPv6
+
+  analytics:
+    title: Статистика посещений
+    online: Сейчас онлайн
+    today_visitors: Посетители сегодня
+    today_visits: Визиты сегодня
+    today_views: Просмотры сегодня
+    yesterday_visitors: Посетители вчера
+    yesterday_visits: Визиты вчера
+    yesterday_views: Просмотры вчера
+    since: Работает
+    days: д
+    hours: ч
+    minutes: мин
+    seconds: с
+    chart_summary: Обзор посетителей (последние 90 дней)
+    chart_hourly: Посетители (7×24 часа)
+    chart_map: Откуда приходят посетители (последние 30 дней)
+    chart_calendar: Просмотры (последние 365 дней)
+    visitors: Посетители
+    visits: Визиты
+    views: Просмотры
+    high: Высоко
+    low: Низко
+
+  customize:
+    title: Настройка
+    beta: Бета-функция
+    notice: Внимание
+    warnings:
+      - Эта функция настройки пока тестируется и дорабатывается.
+      - Ваши ссылки и поисковые системы хранятся только в этом браузере и никуда не отправляются.
+      - Очистка данных браузера удалит конфигурацию — регулярно экспортируйте резервную копию JSON.
+      - Сайт не несёт ответственности за любую потерю этих данных.
+    intro: Здесь можно управлять ссылками и поисковыми системами главной страницы. Изменения сохраняются в браузере; экспортируйте их в JSON для резервной копии или переноса на другое устройство.
+    services: Поисковые системы
+    links: Ссылки навигации
+    add_service: Добавить поисковик
+    add_link: Добавить ссылку
+    add_category: Добавить категорию
+    col_quick: Быстрый доступ
+    col_show: Показ
+    col_name: Название
+    col_name_en: Английское название
+    col_url: Ссылка
+    col_actions: Действия
+    edit: Изменить
+    delete: Удалить
+    up: Вверх
+    down: Вниз
+    export: Экспорт JSON
+    import: Импорт JSON
+    reset: Сбросить
+    saved: Сохранено в браузере
+    exported: Конфигурация экспортирована
+    imported: Конфигурация импортирована
+    import_failed: 'Ошибка импорта: это не корректный JSON конфигурации'
+    import_partial: 'Импортировано, пропущено неверных записей: {count}'
+    reset_confirm: Сбросить конфигурацию по умолчанию? Ваши изменения будут потеряны.
+    delete_confirm: Удалить эту запись?
+    invalid_url: Ссылка должна начинаться с http:// или https://
+    prompt_name: Название
+    prompt_name_en: Английское название (необязательно)
+    prompt_url: 'Ссылка (в поисковых ссылках можно использовать {query})'
+    prompt_category: Название категории
+    prompt_category_en: Английское название категории (необязательно)
+    storage_warning: В этом браузере отключено локальное хранилище, изменения могут не сохраниться. Экспортируйте резервную копию JSON.
+    empty: Пока пусто
+
+  footer:
+    built_with: Создано на
+    powered_by: Работает на
+    about: О сайте
+    designed: Сделано с любовью и страстью.
+    visits: 'Визиты / Просмотры:'
+    today: Сегодня
+    yesterday: Вчера
+
+  services:
+    bing: Bing
+    google: Google
+    kuaidi100: Отслеживание посылок
+    17track: 17TRACK
+    wikipedia: Википедия
+    zhihu: Чжиху
+    googlescholar: Google Scholar
+    tianyancha: Tianyancha
+    amazon: Amazon
+    music163: NetEase Music
+    bilibili: Билибили
+    newzmz: Субтитры NEW
+    fkdy: Фильмы
+    painku: Painku
+    yyetss: YYeTs
+    dalipan: Dalipan
+    wangpan: 58 Wangpan
+    cilimao: Cilimao
+    comicat: Comicat
+
+el:
+  site_title: Euarne-Navi
+  updated: Ενημερώθηκε
+
+  nav:
+    home: Αρχική
+    customize: Προσαρμογή
+    analytics: Στατιστικά
+
+  search:
+    placeholder: Αναζήτηση τώρα
+    empty: Εισαγάγετε όρους αναζήτησης
+    ipv6: Υποστήριξη IPv6
+
+  analytics:
+    title: Στατιστικά επισκέψεων
+    online: Σε σύνδεση τώρα
+    today_visitors: Επισκέπτες σήμερα
+    today_visits: Επισκέψεις σήμερα
+    today_views: Προβολές σελίδων σήμερα
+    yesterday_visitors: Επισκέπτες χθες
+    yesterday_visits: Επισκέψεις χθες
+    yesterday_views: Προβολές σελίδων χθες
+    since: Σε λειτουργία
+    days: η
+    hours: ώ
+    minutes: λ
+    seconds: δ
+    chart_summary: Επισκόπηση επισκεπτών (τελευταίες 90 ημέρες)
+    chart_hourly: Επισκέπτες (7×24 ώρες)
+    chart_map: Προέλευση επισκεπτών (τελευταίες 30 ημέρες)
+    chart_calendar: Προβολές σελίδων (τελευταίες 365 ημέρες)
+    visitors: Επισκέπτες
+    visits: Επισκέψεις
+    views: Προβολές
+    high: Υψηλό
+    low: Χαμηλό
+
+  customize:
+    title: Προσαρμογή
+    beta: Λειτουργία beta
+    notice: Σημείωση
+    warnings:
+      - Αυτή η λειτουργία προσαρμογής βρίσκεται ακόμη σε δοκιμαστικό στάδιο και αναπτύσσεται.
+      - Οι σύνδεσμοι και οι μηχανές αναζήτησης αποθηκεύονται μόνο σε αυτό το πρόγραμμα περιήγησης και δεν αποστέλλονται πουθενά.
+      - Η διαγραφή των δεδομένων του προγράμματος περιήγησης θα σβήσει τη διαμόρφωση — εξαγάγετε τακτικά αντίγραφο JSON.
+      - Ο ιστότοπος δεν φέρει ευθύνη για τυχόν απώλεια αυτών των δεδομένων.
+    intro: Εδώ διαχειρίζεστε τους συνδέσμους και τις μηχανές αναζήτησης της αρχικής σελίδας. Οι αλλαγές αποθηκεύονται στο πρόγραμμα περιήγησης· εξαγάγετέ τις σε JSON για αντίγραφο ή μεταφορά σε άλλη συσκευή.
+    services: Μηχανές αναζήτησης
+    links: Σύνδεσμοι πλοήγησης
+    add_service: Προσθήκη μηχανής
+    add_link: Προσθήκη συνδέσμου
+    add_category: Προσθήκη κατηγορίας
+    col_quick: Συντόμευση
+    col_show: Εμφάνιση
+    col_name: Όνομα
+    col_name_en: Αγγλικό όνομα
+    col_url: Σύνδεσμος
+    col_actions: Ενέργειες
+    edit: Επεξεργασία
+    delete: Διαγραφή
+    up: Πάνω
+    down: Κάτω
+    export: Εξαγωγή JSON
+    import: Εισαγωγή JSON
+    reset: Επαναφορά
+    saved: Αποθηκεύτηκε στο πρόγραμμα περιήγησης
+    exported: Η διαμόρφωση εξήχθη
+    imported: Η διαμόρφωση εισήχθη
+    import_failed: 'Αποτυχία εισαγωγής: μη έγκυρο JSON διαμόρφωσης'
+    import_partial: 'Εισήχθη, αγνοήθηκαν {count} μη έγκυρες εγγραφές'
+    reset_confirm: Επαναφορά στην προεπιλεγμένη διαμόρφωση; Οι προσαρμογές θα χαθούν.
+    delete_confirm: Διαγραφή αυτής της εγγραφής;
+    invalid_url: Ο σύνδεσμος πρέπει να ξεκινά με http:// ή https://
+    prompt_name: Όνομα
+    prompt_name_en: Αγγλικό όνομα (προαιρετικό)
+    prompt_url: 'Σύνδεσμος (οι μηχανές αναζήτησης μπορούν να περιέχουν {query})'
+    prompt_category: Όνομα κατηγορίας
+    prompt_category_en: Αγγλικό όνομα κατηγορίας (προαιρετικό)
+    storage_warning: Η τοπική αποθήκευση είναι απενεργοποιημένη σε αυτό το πρόγραμμα περιήγησης, οπότε οι αλλαγές μπορεί να μη διατηρηθούν. Προτείνεται εξαγωγή αντιγράφου JSON.
+    empty: Τίποτα ακόμα
+
+  footer:
+    built_with: Κατασκευάστηκε με
+    powered_by: Τροφοδοτείται από
+    about: Σχετικά
+    designed: Σχεδιάστηκε και κατασκευάστηκε με αγάπη και πάθος.
+    visits: 'Επισκέψεις / Προβολές:'
+    today: Σήμερα
+    yesterday: Χθες
+
+  services:
+    bing: Bing
+    google: Google
+    kuaidi100: Παρακολούθηση δεμάτων
+    17track: 17TRACK
+    wikipedia: Βικιπαίδεια
+    zhihu: Zhihu
+    googlescholar: Google Scholar
+    tianyancha: Tianyancha
+    amazon: Amazon
+    music163: NetEase Music
+    bilibili: Bilibili
+    newzmz: Υπότιτλοι NEW
+    fkdy: Ταινίες
     painku: Painku
     yyetss: YYeTs
     dalipan: Dalipan

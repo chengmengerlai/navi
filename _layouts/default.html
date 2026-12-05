@@ -1,6 +1,6 @@
 {%- include i18n.html -%}
 <!DOCTYPE html>
-<html lang="{{ t.html_lang }}">
+<html lang="{{ lang_meta.html_lang }}">
 <head>
     <meta charset="utf-8">
     {% include analytics.html %}
@@ -11,10 +11,13 @@
     <meta name="established_at" content="{{ site.established_at }}">
     <meta name="analytics_api" content="{{ site.analytics_api | default: '/api/analytics' }}">
     {%- unless page.lang_switch == false %}
-    <link rel="alternate" hreflang="{{ t.html_lang }}" href="{{ page.url | absolute_url }}">
-    <link rel="alternate" hreflang="{% if lang == 'en' %}zh-CN{% else %}en{% endif %}" href="{{ alternate_url | absolute_url }}">
+    {%- for item in site.data.languages %}
+    <link rel="alternate" hreflang="{{ item.html_lang }}" href="{{ item.prefix | append: page_path | absolute_url }}">
+    {%- endfor %}
+    <link rel="alternate" hreflang="x-default" href="{{ page_path | absolute_url }}">
     {%- endunless %}
     <script>window.SITE_I18N = {{ t | jsonify }};</script>
+    <script>window.SITE_LANG = {{ lang_meta | jsonify }};</script>
     {%- if page.active_key == 'home' or page.active_key == 'customize' -%}
     <script>window.NAVI_DEFAULTS = {"links":{{ site.data.links | jsonify }},"services":{{ site.data.search_services | jsonify }},"serviceNames":{{ site.data.i18n.en.services | jsonify }}};</script>
     {%- endif -%}
@@ -44,7 +47,7 @@
     <script type="text/javascript" src="//unpkg.com/fomantic-ui/dist/semantic.min.js"></script>
     <script type="text/javascript" src="{{ '/assets/js/common.js' | relative_url }}"></script>
     {% if page.active_key == 'home' %}<script type="text/javascript" src="//unpkg.com/dayjs/dayjs.min.js"></script>
-    <script type="text/javascript" src="//unpkg.com/dayjs/locale/zh-cn.js"></script>
+    <script type="text/javascript" src="//unpkg.com/dayjs/locale/{{ lang_meta.dayjs }}.js"></script>
     <script type="text/javascript" src="//unpkg.com/dayjs/plugin/relativeTime.js"></script>
     <script type="text/javascript" src="//unpkg.com/js-cookie/dist/js.cookie.min.js"></script>
     {% if site.data.banner.message.hitokoto %}<script type="text/javascript" src="{{ '/assets/js/hitokoto.js' | relative_url }}"></script>{% endif %}

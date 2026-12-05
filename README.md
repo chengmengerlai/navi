@@ -194,49 +194,78 @@ stubbed, no credentials needed).
 
 ## :globe_with_meridians: Languages
 
-The site is built in Chinese (`/`) and English (`/en/`), with a switcher in the header
-and in the mobile sidebar.
+The site is built in nine languages, each under its own URL prefix, with a switcher in
+the header (dropdown), in the fixed menu and in the mobile sidebar.
 
+| Language | URL | `lang` |
+| --- | --- | --- |
+| 简体中文 | `/` | `zh` (default) |
+| 繁體中文 | `/zh-TW/` | `zh-TW` |
+| English | `/en/` | `en` |
+| 日本語 | `/ja/` | `ja` |
+| 한국어 | `/ko/` | `ko` |
+| Français | `/fr/` | `fr` |
+| Deutsch | `/de/` | `de` |
+| Русский | `/ru/` | `ru` |
+| Ελληνικά | `/el/` | `el` |
+
+- [`_data/languages.yml`](_data/languages.yml) is the single source of truth: URL
+  prefix, `<html lang>` value and the label shown in the switcher. Its order is the
+  switcher order.
 - [`_data/i18n.yml`](_data/i18n.yml) holds every UI string, keyed by language code
-  (`zh`, `en`). The layout assigns `lang` from the page front matter and exposes the
-  matching block as `t` (`{{ t.search.placeholder }}`). The same block is injected as
-  `window.SITE_I18N` so JavaScript can read it.
-- Chinese pages live at the repository root, English ones under `en/`. Each page only
-  differs in front matter (`lang`, `title`); the body comes from a shared include
-  (`home_page.html`, `customize_page.html`, `analytics_page.html`).
-- The switcher derives the counterpart URL from `page.url` (add or strip the `/en`
-  prefix), so new pages translate themselves as long as they follow the folder
-  convention.
-- Menu labels: `name` / `name_en` in [`_data/menu_items.yml`](_data/menu_items.yml).
-  Link categories: `name_en` in [`_data/links.yml`](_data/links.yml). Search-engine
-  names: `en.services` in `_data/i18n.yml`, keyed by the id used in
-  [`_data/search_services.yml`](_data/search_services.yml).
-- The layout emits `<html lang>` plus `hreflang` alternates for SEO.
+  (`nav`, `search`, `analytics`, `customize`, `footer`, `services`). The layout assigns
+  `lang` from the page front matter and exposes the matching block as `t`
+  (`{{ t.search.placeholder }}`). The same block is injected as `window.SITE_I18N`,
+  and the `_data/languages.yml` entry as `window.SITE_LANG`, so JavaScript can read
+  both.
+- Pages live under `/<prefix>/` and only differ in front matter (`lang`, `title`); the
+  body comes from a shared include (`home_page.html`, `customize_page.html`,
+  `analytics_page.html`).
+- The switcher strips the current prefix from `page.url` and appends the target one, so
+  new pages translate themselves as long as they follow the folder convention.
+- The layout emits one `hreflang` alternate per language plus `x-default`, unless the
+  page sets `lang_switch: false` (`404.html`, `search/index.html`).
 
-Adding a language: add a block to `_data/i18n.yml`, copy the three page files into
-`/<code>/`, set `lang: <code>`, and fill in the `name_<code>` fields. Pages that should
-not offer the switcher set `lang_switch: false` (`404.html`, `search/index.html`).
+### Site names
+
+- Menu labels: `t.nav` (fallback `_data/menu_items.yml`).
+- Navigation links and categories carry a `names:` map in
+  [`_data/links.yml`](_data/links.yml), keyed by language code; the base `name` is
+  Simplified Chinese. Resolution is `names[lang]` &rarr; `names.en` &rarr; `name`, so
+  brand names need no entry and every Chinese-only name always has an English/pinyin
+  fallback. `zh-TW` entries are complete; `ja`, `ko` and `ru` cover the sites that have
+  an established local name.
+- Search engine names: `t.services[id]` in `_data/i18n.yml`, keyed by the id used in
+  [`_data/search_services.yml`](_data/search_services.yml), falling back to `name`.
+- Renaming an entry in `/customize/` replaces its built-in translations; editing only
+  its URL keeps them.
+
+Adding a language: add an entry to `_data/languages.yml`, a block to `_data/i18n.yml`,
+copy the three page files into `/<prefix>/`, and optionally add `names:` entries to
+`_data/links.yml`.
 
 > **Jekyll scoping note:** a page body and its layout are rendered in two separate
-> Liquid passes, so variables assigned in the layout (`t`, `lang`, `alternate_url`)
-> are **not** visible inside the page body. That is why `home_page.html`,
+> Liquid passes, so variables assigned in the layout (`t`, `lang`, `page_path`) are
+> **not** visible inside the page body. That is why `home_page.html`,
 > `customize_page.html` and `analytics_page.html` each re-run
 > `{% include i18n.html %}` on their first line &mdash; keep that line when adding a
 > page-level include that needs `t`.
 
 ## :gear: Customization
 
-`/customize/` (and `/en/customize/`) lets visitors manage the home page navigation
-links and search engines. Everything is stored client-side &mdash; there is no backend.
+`/customize/` (and its counterpart under every language prefix) lets visitors manage
+the home page navigation links and search engines. Everything is stored client-side
+&mdash; there is no backend.
 
 - **Storage**: [`assets/js/navi-config.js`](assets/js/navi-config.js) keeps the whole
   configuration in `localStorage` (`euarne_navi_config_v1`, 5 MB). A cookie mirror
   (`euarne_navi_config`) is written when the payload fits in ~4 KB; a single cookie
-  cannot hold the full default config (~25 KB), so localStorage is the source of
-  truth. The legacy `euarne_navi_search_shortcuts` cookie is migrated on first load.
-- **Model**: `{ version, updatedAt, sections: [{ categories: [{ name, name_en, links }] }], services }`.
-  Defaults come from `window.NAVI_DEFAULTS`, which the layout serializes from
-  `_data/links.yml` and `_data/search_services.yml` on the home and customize pages.
+  cannot hold the full default config, so localStorage is the source of truth. The
+  legacy `euarne_navi_search_shortcuts` cookie is migrated on first load.
+- **Model**: `{ version, updatedAt, sections: [{ categories: [{ name, name_en, names, links }] }], services }`.
+  `names` is the optional translation map of a built-in entry. Defaults come from
+  `window.NAVI_DEFAULTS`, which the layout serializes from `_data/links.yml` and
+  `_data/search_services.yml` on the home and customize pages.
 - **Import / export**: the same JSON is downloaded by 「导出 JSON」 and accepted by
   「导入 JSON」. Imports are validated &mdash; non-`http(s)` URLs are rejected, strings
   are length-capped, ids are slugified, and dropped entries are reported.

@@ -5,12 +5,24 @@ var SEARCH_PLACEHOLDER = SEARCH_I18N.placeholder || '立即搜索';
 var SEARCH_EMPTY = SEARCH_I18N.empty || '请输入搜索内容';
 
 // ------------------------------------------------- client-side configuration
-function currentLang() {
-    return (document.documentElement.lang || 'zh').indexOf('en') === 0 ? 'en' : 'zh';
+// Language of the current page, e.g. "zh" (default), "zh-TW", "en", "ja", ...
+var LANG = (window.SITE_LANG && window.SITE_LANG.code) || 'zh';
+var DAYJS_LOCALE = (window.SITE_LANG && window.SITE_LANG.dayjs) || 'en';
+var UPDATED_LABEL = (window.SITE_I18N && window.SITE_I18N.updated) || '更新于';
+
+// Built-in entries carry a "names" map of translations; "name" itself is
+// Simplified Chinese, so zh never consults the map.
+function displayName(item) {
+    if (!item) return '';
+    var names = item.names || {};
+    if (LANG === 'zh') return item.name || names.en || '';
+    return names[LANG] || names.en || item.name || '';
 }
 
-function displayName(item) {
-    return currentLang() === 'en' ? (item.name_en || item.name) : item.name;
+function displayService(service) {
+    var map = (window.SITE_I18N && window.SITE_I18N.services) || {};
+    if (LANG === 'zh') return service.name || '';
+    return map[service.id] || service.name_en || service.name || '';
 }
 
 function makeElement(tag, className, text) {
@@ -74,13 +86,13 @@ function renderServicesFromConfig(config) {
         } else {
             option.setAttribute('data-transcode', 'false');
         }
-        option.textContent = displayName(service);
+        option.textContent = displayService(service);
         select.appendChild(option);
 
         if (service.show) {
             var chip = makeElement('a', 'ui ' + (service.style || 'black') + ' label');
             chip.setAttribute('data-search-service-id', service.id);
-            chip.setAttribute('data-tooltip', displayName(service));
+            chip.setAttribute('data-tooltip', displayService(service));
             chip.setAttribute('data-variation', 'mini basic');
             chip.setAttribute('data-position', 'top center');
             chip.setAttribute('data-inverted', '');
@@ -113,10 +125,10 @@ setInterval(function () {
 }, 60000);
 
 // version
-dayjs.locale('zh-cn');
+dayjs.locale(DAYJS_LOCALE);
 dayjs.extend(window.dayjs_plugin_relativeTime);
 function updateVersion(timestamp) {
-    $('#version img').attr('src', `https://img.shields.io/badge/%E6%9B%B4%E6%96%B0%E4%BA%8E-${encodeURIComponent(dayjs(timestamp).fromNow())}-brightgreen.svg`);
+    $('#version img').attr('src', `https://img.shields.io/badge/${encodeURIComponent(UPDATED_LABEL)}-${encodeURIComponent(dayjs(timestamp).fromNow())}-brightgreen.svg`);
 };
 var updateAt = $('meta[name=updated_at]').attr('content');
 updateVersion(updateAt);
