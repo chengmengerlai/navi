@@ -19,6 +19,10 @@
         <a id="github-star" href="{{ site.repository_url }}/stargazers" target="_blank"><img src="https://img.shields.io/github/stars/{{ site.repository }}.svg?style=social&label=Star" alt="GitHub Stargazers"></a>
         <a id="github-fork" href="{{ site.repository_url }}/network/members" target="_blank"><img src="https://img.shields.io/github/forks/{{ site.repository }}.svg?style=social&label=Fork" alt="GitHub Forks"></a>
         <a id="version" href="{{ site.repository_url }}/commits" target="_blank"><img src="https://img.shields.io/badge/%E6%9B%B4%E6%96%B0%E4%BA%8E-loading-orange.svg" alt="Update Time"></a>
+        {%- assign badge_today = '/api/badge?metric=today-visitors' | absolute_url | url_encode -%}
+        {%- assign badge_online = '/api/badge?metric=online' | absolute_url | url_encode -%}
+        <a id="today-visitors" href="{{ '/analytics/' | relative_url }}"><img src="https://img.shields.io/endpoint?url={{ badge_today }}" alt="今日访客"></a>
+        <a id="live-visitors" href="{{ '/analytics/' | relative_url }}"><img src="https://img.shields.io/endpoint?url={{ badge_online }}" alt="当前在线"></a>
     </div>
     <div class="ui mini black label"><i class="globe icon"></i>支持 IPv6 访问</div>
 </div>

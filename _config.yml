@@ -35,5 +35,8 @@ exclude:
 - CNAME
 - Gemfile
 - Gemfile.lock
+- api
+- lib
+- node_modules
 - script
 - vendor

@@ -1,0 +1,69 @@
+// GET /api/badge?metric=today-visitors|online
+//
+// Shields.io "endpoint" badge payload:
+//   https://img.shields.io/endpoint?url=<encoded url of this endpoint>
+//
+// Always answers 200 with a valid schema so a broken query shows a grey dash
+// instead of a red "invalid" badge.
+
+const { runReport, runRealtimeReport } = require('../lib/ga4');
+const { sendJson } = require('../lib/http');
+
+const CACHE_SECONDS = 300;
+
+function num(value) {
+    const parsed = Number(value);
+    return Number.isFinite(parsed) ? parsed : 0;
+}
+
+async function todayVisitors() {
+    const data = await runReport({
+        dateRanges: [{ startDate: 'today', endDate: 'today' }],
+        metrics: [{ name: 'activeUsers' }],
+    });
+    const row = data.rows && data.rows[0];
+    return num(row && row.metricValues[0] && row.metricValues[0].value);
+}
+
+async function onlineVisitors() {
+    const data = await runRealtimeReport({
+        metrics: [{ name: 'activeUsers' }],
+        minuteRanges: [{ startMinutesAgo: 29, endMinutesAgo: 0 }],
+    });
+    const row = data.rows && data.rows[0];
+    return num(row && row.metricValues[0] && row.metricValues[0].value);
+}
+
+async function handler(req, res) {
+    const url = new URL(req.url, 'http://localhost');
+    const metric = (url.searchParams.get('metric') || 'today-visitors').toLowerCase();
+
+    let label = '今日访客';
+    let message = '—';
+    let color = 'lightgrey';
+
+    try {
+        if (metric === 'online') {
+            label = '当前在线';
+            message = String(await onlineVisitors());
+            color = 'brightgreen';
+        } else if (metric === 'today-visitors') {
+            message = String(await todayVisitors());
+            color = 'brightgreen';
+        } else {
+            sendJson(res, 200, {
+                schemaVersion: 1,
+                label: 'analytics',
+                message: 'unknown metric',
+                color: 'red',
+            }, 0);
+            return;
+        }
+    } catch (error) {
+        console.error('[api/badge]', error && error.message ? error.message : error);
+    }
+
+    sendJson(res, 200, { schemaVersion: 1, label, message, color }, CACHE_SECONDS);
+}
+
+module.exports = handler;

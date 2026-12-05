@@ -1,8 +1,8 @@
-- id: baidu
-  name: 百度
-  url: https://www.baidu.com/s?ie=utf-8&wd={query}
+- id: bing
+  name: 必应
+  url: https://cn.bing.com/search?q={query}
   shortcut:
-    icon: paw blue inverted
+    icon: microsoft teal inverted
     style: black
     show: true
 
@@ -11,14 +11,6 @@
   url: https://www.google.com/search?q={query}
   shortcut:
     icon: google red inverted
-    style: black
-    show: true
-
-- id: bing
-  name: 必应
-  url: https://cn.bing.com/search?q={query}
-  shortcut:
-    icon: microsoft teal inverted
     style: black
     show: true
 

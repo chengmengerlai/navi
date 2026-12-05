@@ -74,58 +74,123 @@ Jekyll generates your static site to the `_site` directory by default. You can t
 
 ## :bar_chart: Visitor Analytics
 
-Visitor analytics is **collection-only**: the site emits the tracking snippet and
-renders nothing &mdash; no counters, charts, or live-visitor badges. All reports are
-read in the [GA4 dashboard][ga4].
+Collection is done by **Google Analytics 4**; the public dashboard at
+[`/analytics/`](analytics/index.html) reads its numbers through a same-origin
+Serverless function:
 
-Two integrations are supported, configured in [`_data/analytics.yml`](_data/analytics.yml).
-When both are set, Google Tag Manager wins.
-
-### Option A: direct GA4 (current)
-
-```yaml
-google:
-  measurement_id: "G-Q5RQ6EYLE6"
-  gtm_container_id: ""
+```
+browser ──> /api/analytics (api/analytics.js) ──> GA4 Data API
+            /api/badge     (api/badge.js)         analyticsdata.googleapis.com
 ```
 
-The layout outputs `gtag.js` high in `<head>`
-([`_includes/analytics.html`](_includes/analytics.html)). `gtag('config', ...)` sends
-`page_view` automatically, so there is nothing else to configure. The Measurement ID
-is the 「評估 ID」 shown in GA4 &rarr; **Admin &rarr; Data Streams &rarr; (web stream)**.
+The service-account credentials only exist in the server environment &mdash; the
+browser never sees them. All responses are cached with `s-maxage=300`, so the CDN
+absorbs repeated views.
 
-### Option B: Google Tag Manager
+### 1. Collection
 
-```yaml
-google:
-  gtm_container_id: "GTM-NMNHG33W"
-  measurement_id: ""
-```
+Configured in [`_data/analytics.yml`](_data/analytics.yml). Two integrations are
+supported; when both are set, Google Tag Manager wins.
 
-The layout outputs the official GTM loader as high as possible in `<head>`
-([`_includes/analytics.html`](_includes/analytics.html)) plus the `<noscript>`
-fallback right after `<body>` ([`_includes/analytics_body.html`](_includes/analytics_body.html)).
-Page views are produced by the tags inside the container, so:
+**Option A: direct GA4 (current).** The layout outputs `gtag.js` high in `<head>`
+([`_includes/analytics.html`](_includes/analytics.html)); `gtag('config', ...)` sends
+`page_view` automatically. The Measurement ID is the 「評估 ID」 in GA4 &rarr;
+**Admin &rarr; Data Streams &rarr; (web stream)** (e.g. `G-Q5RQ6EYLE6`).
 
-1. Make sure a GA4 **Google tag** (its Measurement ID is `G-...`) exists in the
-   container with the **All Pages** trigger.
-2. **Publish** the container version &mdash; unpublished changes never reach the site.
-3. Verify with Tag Assistant (Preview mode), then check GA4's Realtime report.
-
-Once either ID is filled in, no code change is needed. With both empty, the build
-emits no tracking script at all.
+**Option B: Google Tag Manager.** The layout outputs the official GTM loader plus the
+`<noscript>` fallback ([`_includes/analytics_body.html`](_includes/analytics_body.html)).
+Add a GA4 Google tag with the **All Pages** trigger inside the container, then
+**publish** it &mdash; unpublished changes never reach the site.
 
 > **Do not enable both.** If GTM already loads a GA4 tag, also adding the direct
 > `gtag.js` snippet double-counts page views.
->
-> **Why not show the numbers on the site?** The previously used self-hosted Matomo
-> exposed a read-only API that a browser could call. GA4's Data API requires OAuth or
-> service-account credentials instead, and those cannot live in a static site. If
-> on-site numbers are needed again, add a server-side proxy (e.g. a Vercel Serverless
-> Function) that holds the credentials.
->
-> The old Universal Analytics property (`UA-100531691-1`) is dead: UA stopped
-> collecting data on 2023-07-01, and its historical data cannot be imported into GA4.
+
+### 2. Dashboard (GA4 Data API)
+
+Set these environment variables where the site is hosted (Vercel &rarr; Project
+&rarr; Settings &rarr; Environment Variables):
+
+| Variable | Value |
+| --- | --- |
+| `GA4_PROPERTY_ID` | numeric property id, e.g. `123456789` (GA4 &rarr; Admin &rarr; Property Settings). **Not** the `G-...` measurement id and **not** the stream id |
+| `GA4_SERVICE_ACCOUNT` | service-account JSON as one line, or |
+| `GA4_SERVICE_ACCOUNT_B64` | the same JSON, base64-encoded (easier to paste) |
+
+Setup:
+
+1. Google Cloud Console &rarr; enable **Google Analytics Data API** &rarr; create a
+   service account &rarr; add a JSON key.
+2. GA4 &rarr; **Admin &rarr; Property access management** &rarr; add the service
+   account e-mail as **Viewer**.
+3. Add the variables above and redeploy.
+
+Keep the JSON key out of the repository (`.gitignore` already covers the usual file
+names). `GA4_SERVICE_ACCOUNT_B64` is easier to paste than the raw JSON, because the
+latter contains newlines:
+
+```powershell
+[Convert]::ToBase64String([IO.File]::ReadAllBytes("C:\path\to\key.json")) | Set-Clipboard
+```
+
+Before configuring the host you can verify the key locally (Node 18+):
+
+```sh
+GA4_PROPERTY_ID=123456789 node script/ga4-check.js path/to/key.json
+```
+
+It prints the service-account e-mail and today's `activeUsers`, and never echoes the
+private key.
+
+### 3. Hosting requirements
+
+Vercel must see the repository root, so that it turns `api/*.js` into functions:
+
+- **Root Directory** = repository root (default).
+- **Output Directory** = `_site` (or whatever the Jekyll build emits).
+- If the project currently deploys only a prebuilt `_site` folder, the functions are
+  never detected &mdash; switch the project to the Git integration, or host `api/`
+  separately (the endpoint contract is plain `(req, res)` Node).
+
+[`_config.yml`](_config.yml) excludes `api/` and `lib/` from the Jekyll output, so the
+server code is not published as static files.
+
+To host the endpoint somewhere else (Cloudflare Worker, a VPS, ...), point
+`analytics_api` at its absolute URL in [`_config.yml`](_config.yml):
+
+```yaml
+analytics_api: https://stats.example.com/api/analytics
+```
+
+It is emitted as `<meta name="analytics_api">` and used by both the dashboard and the
+footer counters. The handlers answer with `Access-Control-Allow-Origin: *`, so
+cross-origin reads work.
+
+### 4. Endpoints
+
+| Endpoint | Returns |
+| --- | --- |
+| `/api/analytics?type=summary` | online / today / yesterday (visitors, sessions, views) |
+| `/api/analytics?type=total` | cumulative page views |
+| `/api/analytics?type=daily&days=90` | daily series (max 400) |
+| `/api/analytics?type=hourly&days=7` | hour &times; day matrix (max 30) |
+| `/api/analytics?type=countries&days=30` | per-country totals (max 400) |
+| `/api/analytics?type=calendar&days=365` | daily page views (max 400) |
+| `/api/badge?metric=today-visitors` | shields.io endpoint JSON |
+| `/api/badge?metric=online` | shields.io endpoint JSON |
+
+Run `node script/test-analytics.js` for an offline check of the handlers (fetch is
+stubbed, no credentials needed).
+
+### 5. Limits
+
+- GA4 keeps **14 months** at most (2 months on the default retention &rarr; raise it
+  in **Admin &rarr; Data settings &rarr; Data retention**); the calendar chart therefore
+  shows at most the previous 365 days.
+- 「当前在线」 is the count of active users in the last **30 minutes**.
+- Free GA4 properties allow 25,000 Data API tokens per day; with the 5-minute cache the
+  dashboard stays far below that.
+- The old Universal Analytics property (`UA-100531691-1`) is dead (collection stopped
+  2023-07-01) and its history cannot be imported into GA4.
 
 ## :hearts: Share the Love
 I&rsquo;ve put a lot of time and effort into making **Euarne-Navi** awesome.

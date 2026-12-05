@@ -7,6 +7,11 @@ _site/
 # Ruby
 Gemfile.lock
 
+# Secrets (never commit service-account keys)
+*service-account*.json
+*-credentials.json
+ga4-*.json
+
 # macOS
 .DS_Store
 
