@@ -30,10 +30,19 @@
     }, true);
 }());
 
-// ?debug on any page: print the signals the language redirect relies on, so a
-// visitor can tell whether their browser reports the language they expect.
+// ?debug=1 (with a value) on any page: print the signals the language redirect
+// relies on, so a visitor can tell whether their browser reports the language
+// they expect. A bare "?debug" without a value does nothing on purpose.
 (function () {
-    if (!/[?&]debug(=|&|$)/.test(location.search || '')) return;
+    var requested = (location.search || '').match(/[?&]debug=([^&]*)/);
+    if (!requested) return;
+    var enabled;
+    try {
+        enabled = decodeURIComponent(requested[1]);
+    } catch (error) {
+        enabled = requested[1];
+    }
+    if (enabled === '' || enabled === '0' || enabled.toLowerCase() === 'false') return;
     try {
         function cookieValue() {
             try {
@@ -50,14 +59,56 @@
                 return '(unknown)';
             }
         }
+        // Same rules as the redirect page; keep them in sync with
+        // _includes/language_redirect.html (display only, it never navigates).
+        function resolveTag(tag) {
+            var map = window.NAVI_LANGS || {};
+            var value = String(tag || '').toLowerCase();
+            if (!value || value === '*') return '';
+            if (value.indexOf('zh') === 0) {
+                return /hant|tw|hk|mo/.test(value) ? (map['zh-tw'] || '') : (map.zh || '');
+            }
+            return map[value] || map[value.split('-')[0]] || '';
+        }
+        function browserLanguages() {
+            var list = [];
+            function add(value) {
+                if (value && list.indexOf(value) === -1) list.push(String(value));
+            }
+            try {
+                var nav = navigator || {};
+                if (nav.languages && nav.languages.length) {
+                    for (var i = 0; i < nav.languages.length; i++) add(nav.languages[i]);
+                }
+                add(nav.language);
+                add(nav.userLanguage);
+                add(nav.browserLanguage);
+                add(nav.systemLanguage);
+            } catch (error) {
+                /* ignore */
+            }
+            add(locale());
+            return list;
+        }
+        function wouldGo() {
+            var map = window.NAVI_LANGS || {};
+            var target = resolveTag(cookieValue());
+            var list = browserLanguages();
+            for (var i = 0; i < list.length && !target; i++) {
+                target = resolveTag(list[i]);
+            }
+            return target || map.en || '/en';
+        }
         var lines = [
             'navigator.languages : ' + JSON.stringify(navigator.languages || null),
             'navigator.language  : ' + (navigator.language || ''),
             'Intl locale         : ' + locale(),
             'euarne_navi_lang    : ' + cookieValue(),
             'current page lang   : ' + ((window.SITE_LANG && window.SITE_LANG.code) || '(unknown)'),
+            'would go to         : ' + wouldGo() + '/  (what "/" picks)',
+            'build               : ' + (window.SITE_BUILD || '(unknown)'),
             '',
-            'open https://navi.euarne.com/?debug=1 to see what "/" decides'
+            'pick a language in the switcher to remember it; "/?lang=auto" forgets it'
         ];
         var panel = document.createElement('pre');
         panel.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:9999;margin:0;'

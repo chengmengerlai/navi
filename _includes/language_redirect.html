@@ -36,6 +36,7 @@
                 {%- endfor %}
             };
             var fallback = {{ fallback_url | jsonify }};
+            var BUILD = {{ site.time | date: '%Y%m%d%H%M' | jsonify }};
 
             function param(name) {
                 var found = (location.search || '').match(new RegExp('[?&]' + name + '=([^&]*)'));
@@ -47,9 +48,18 @@
                 }
             }
 
-            // "?debug" and "?debug=1" are both accepted
-            function flag(name) {
-                return new RegExp('[?&]' + name + '(=|&|$)').test(location.search || '');
+            // Only "?debug=<value>" turns the panel on: a bare "?debug" must behave
+            // like a normal visit (redirect / nothing), per the site owner's spec.
+            function debugRequested() {
+                var found = (location.search || '').match(/[?&]debug=([^&]*)/);
+                if (!found) return false;
+                var value;
+                try {
+                    value = decodeURIComponent(found[1]);
+                } catch (error) {
+                    value = found[1];
+                }
+                return value !== '' && value !== '0' && value.toLowerCase() !== 'false';
             }
 
             function readPreference() {
@@ -165,6 +175,7 @@
                         'cookie              : ' + (readPreference() || '(none)'),
                         'forced (?lang=)     : ' + (param('lang') || '(none)'),
                         'chosen              : ' + target,
+                        'build               : ' + BUILD,
                         'user agent          : ' + navigator.userAgent
                     ];
                     var panel = document.createElement('pre');
@@ -179,7 +190,7 @@
                 var forced = param('lang');
                 var forcedTarget = (forced && forced !== 'auto') ? resolve(forced) : '';
                 var target = choose(forced);
-                if (flag('debug')) {
+                if (debugRequested()) {
                     showDebug(target);
                     return;
                 }

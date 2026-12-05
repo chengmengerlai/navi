@@ -245,10 +245,16 @@ the header (dropdown), in the fixed menu and in the mobile sidebar.
 
   Testing helpers: `?lang=zh-CN` forces a language and remembers it (legacy paths
   only), `?lang=auto` forgets the stored choice and detects from the browser (legacy
-  paths only), and `?debug` — on **any** page — prints `navigator.languages`, the
-  `euarne_navi_lang` cookie and the current page language; on a legacy path it also
-  prints the target it would redirect to. The click handler lives in
-  [`common.js`](assets/js/common.js) (`.language-link[data-lang]`).
+  paths only), and `?debug=1` — on **any** page, including every `/<prefix>/` one —
+  prints `navigator.languages`, the `euarne_navi_lang` cookie, the current page
+  language, where `/` would send this visitor and the build stamp (on a legacy path it
+  prints the actual target). A value is required: a bare `?debug` and `?debug=0` are
+  ignored and the page behaves normally. The click handler lives in
+  [`common.js`](assets/js/common.js) (`.language-link[data-lang]`); the code→prefix map
+  it uses is injected by the layout as `window.NAVI_LANGS`.
+
+  Local CSS/JS URLs carry `?v=<build>` ([`default.html`](_layouts/default.html)), so a
+  deploy is picked up on the next page load instead of a stale cached script.
 - The switcher strips the current prefix from `page.url` and appends the target one, so
   new pages translate themselves as long as they follow the folder convention.
 - The layout emits one `hreflang` alternate per language plus `x-default` (the English
