@@ -14,7 +14,7 @@
     {%- for item in site.data.languages %}
     <link rel="alternate" hreflang="{{ item.html_lang }}" href="{{ item.prefix | append: page_path | absolute_url }}">
     {%- endfor %}
-    <link rel="alternate" hreflang="x-default" href="{{ page_path | absolute_url }}">
+    <link rel="alternate" hreflang="x-default" href="{{ fallback_prefix | append: page_path | absolute_url }}">
     {%- endunless %}
     <script>window.SITE_I18N = {{ t | jsonify }};</script>
     <script>window.SITE_LANG = {{ lang_meta | jsonify }};</script>

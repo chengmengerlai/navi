@@ -1,0 +1,62 @@
+{%- comment -%}
+  Language-aware redirect page.
+
+  Used for the paths that predate the language prefixes ("/", "/customize/",
+  "/analytics/"): the visitor's browser language decides where they land, and a
+  language the site does not ship falls back to English.
+
+  A page using it declares the path to keep in its front matter:
+
+      redirect_path: /customize/
+
+  Without JavaScript the <noscript> meta refresh still forwards to English.
+{%- endcomment -%}
+{%- assign target_path = page.redirect_path | default: '/' -%}
+{%- assign fallback_lang = site.data.languages | where: 'code', 'en' | first -%}
+{%- assign fallback_url = fallback_lang.prefix | append: target_path | relative_url -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Euarne-Navi</title>
+    <meta name="robots" content="noindex, follow">
+    <noscript><meta http-equiv="refresh" content="0; url={{ fallback_url }}"></noscript>
+    <script>
+        (function () {
+            var routes = {
+                {%- for item in site.data.languages %}
+                {{ item.code | downcase | jsonify }}: {{ item.prefix | append: target_path | relative_url | jsonify }}{% unless forloop.last %},{% endunless %}
+                {%- endfor %}
+            };
+            var fallback = {{ fallback_url | jsonify }};
+
+            // "zh-Hant", "zh-TW", "zh-HK" and "zh-MO" are Traditional Chinese;
+            // every other zh tag is Simplified.
+            function resolve(tag) {
+                tag = String(tag || '').toLowerCase();
+                if (!tag) return '';
+                if (tag.indexOf('zh') === 0) {
+                    return routes[/hant|tw|hk|mo/.test(tag) ? 'zh-tw' : 'zh'] || '';
+                }
+                return routes[tag] || routes[tag.split('-')[0]] || '';
+            }
+
+            try {
+                var preferred = (navigator.languages && navigator.languages.length)
+                    ? navigator.languages
+                    : [navigator.language || ''];
+                var target = '';
+                for (var i = 0; i < preferred.length && !target; i++) {
+                    target = resolve(preferred[i]);
+                }
+                location.replace((target || fallback) + location.search + location.hash);
+            } catch (error) {
+                location.replace(fallback);
+            }
+        }());
+    </script>
+</head>
+<body>
+    <p><a href="{{ fallback_url }}">Euarne-Navi</a></p>
+</body>
+</html>

@@ -4,14 +4,15 @@
 #   code      key into _data/i18n.yml (and into the "names:" maps in _data/links.yml)
 #   html_lang value of <html lang> and the hreflang data
 #   label     name of the language written in that language
-#   prefix    URL prefix; empty string for the default language (zh)
+#   prefix    URL prefix; every language has one, / is a redirect to the default
 #   dayjs     locale file name under //unpkg.com/dayjs/locale/
 #
-# Order matters: it is the order of the switcher.
+# Order matters: the first entry is the default language (x-default), and the
+# order is the order of the switcher.
 - code: zh
   html_lang: zh-CN
   label: 简体中文
-  prefix: ''
+  prefix: /zh-CN
   dayjs: zh-cn
 
 - code: zh-TW

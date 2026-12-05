@@ -199,7 +199,7 @@ the header (dropdown), in the fixed menu and in the mobile sidebar.
 
 | Language | URL | `lang` |
 | --- | --- | --- |
-| 简体中文 | `/` | `zh` (default) |
+| 简体中文 | `/zh-CN/` | `zh` (default) |
 | 繁體中文 | `/zh-TW/` | `zh-TW` |
 | English | `/en/` | `en` |
 | 日本語 | `/ja/` | `ja` |
@@ -221,10 +221,20 @@ the header (dropdown), in the fixed menu and in the mobile sidebar.
 - Pages live under `/<prefix>/` and only differ in front matter (`lang`, `title`); the
   body comes from a shared include (`home_page.html`, `customize_page.html`,
   `analytics_page.html`).
+- Every language has a prefix, including the default one, so `/` is not a page: the
+  files `index.html`, `customize/index.html` and `analytics/index.html` are redirect
+  pages (`layout: null`, `sitemap: false`) rendered by
+  [`_includes/language_redirect.html`](_includes/language_redirect.html). They read
+  `navigator.languages` and forward to the matching `/zh-CN/`, `/zh-TW/`, `/en/`,
+  `/ja/`, `/ko/`, `/fr/`, `/de/`, `/ru/` or `/el/` page (any `zh-*` tag with
+  `Hant`/`TW`/`HK`/`MO` counts as Traditional). Anything else, and any browser without
+  JavaScript (the `<noscript>` meta refresh), lands on English. A new page that exists
+  only under a prefix needs such a stub only if it used to live at the root.
 - The switcher strips the current prefix from `page.url` and appends the target one, so
   new pages translate themselves as long as they follow the folder convention.
-- The layout emits one `hreflang` alternate per language plus `x-default`, unless the
-  page sets `lang_switch: false` (`404.html`, `search/index.html`).
+- The layout emits one `hreflang` alternate per language plus `x-default` (the English
+  page, i.e. the fallback used by the redirect), unless the page sets
+  `lang_switch: false` (`404.html`, `search/index.html`).
 
 ### Site names
 
