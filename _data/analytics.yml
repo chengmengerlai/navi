@@ -1,9 +1,29 @@
+# 访客分析：仅做采集，不在站内展示任何访客数字或图表。
+# 报表请登录 GA4 后台查看：https://analytics.google.com/
+#
+# 两种接入方式，二选一；两者都填时只输出 Google Tag Manager：
+#
+#   A. 直连 GA4（当前采用，最轻量）
+#      填 measurement_id，即 GA4 → 管理 → 数据流 → 选中 Web 数据流 → 「评估 ID」
+#      （形如 G-XXXXXXXXXX）。gtag.js 会自动发送 page_view，无需其它配置。
+#
+#   B. Google Tag Manager（需要容器内有 GA4 标签并已发布）
+#      填 gtm_container_id。页面浏览由容器内的标签产生，务必确认：
+#        0) 已在 GA4 建好媒体资源（只有容器、没有 GA4 标签时不会产生任何数据）；
+#        1) 「标签」里有一个 Google 标签 / GA4 配置标签，触发器为 All Pages；
+#        2) 容器版本已「发布」（未发布的改动不会对线上生效）；
+#        3) 用 Tag Assistant（预览模式）确认线上下发成功。
+#
+# 为什么站内不展示统计？
+#   GA4 的 Data API 需要 OAuth 或服务账号凭证，无法由浏览器直接调用；把凭证写进
+#   静态站点等于公开泄露。若将来要在站内公开展示，应新增服务端代理（如 Vercel
+#   Serverless Function）持有凭证，前端只调用自己的同源接口。
+#
+# 注意：旧的 UA-100531691-1 属于 Universal Analytics，已于 2023-07 停止收集数据，
+# 不能继续使用，历史数据也无法迁移到 GA4 报表。
 google:
-  id: UA-100531691-1
+  # 直连 GA4 使用；当前生效。
+  measurement_id: "G-Q5RQ6EYLE6"
 
-matomo:
-  url: https://vps.euarne.com/analytics/
-  domains:
-  - "navi.euarne.com"
-  site_id: 1
-  token: b20d2b5002a1241da41853f33eccccdd
+  # Google Tag Manager 容器 ID，形如 GTM-XXXXXXX；非空时优先于 measurement_id。
+  gtm_container_id: ""

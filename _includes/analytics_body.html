@@ -1,0 +1,7 @@
+{%- assign gtm_container_id = site.data.analytics.google.gtm_container_id -%}
+{%- if gtm_container_id and gtm_container_id != '' -%}
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id={{ gtm_container_id }}"
+    height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+{%- endif -%}

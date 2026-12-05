@@ -72,6 +72,61 @@ Sites on GitHub Pages are powered by Jekyll behind the scenes, so if you&rsquo;r
 Jekyll generates your static site to the `_site` directory by default. You can transfer the contents of this directory to almost any hosting provider to get your site live.
 [Here][jekyll-manual-deployment] are some manual ways of achieving this.
 
+## :bar_chart: Visitor Analytics
+
+Visitor analytics is **collection-only**: the site emits the tracking snippet and
+renders nothing &mdash; no counters, charts, or live-visitor badges. All reports are
+read in the [GA4 dashboard][ga4].
+
+Two integrations are supported, configured in [`_data/analytics.yml`](_data/analytics.yml).
+When both are set, Google Tag Manager wins.
+
+### Option A: direct GA4 (current)
+
+```yaml
+google:
+  measurement_id: "G-Q5RQ6EYLE6"
+  gtm_container_id: ""
+```
+
+The layout outputs `gtag.js` high in `<head>`
+([`_includes/analytics.html`](_includes/analytics.html)). `gtag('config', ...)` sends
+`page_view` automatically, so there is nothing else to configure. The Measurement ID
+is the 「評估 ID」 shown in GA4 &rarr; **Admin &rarr; Data Streams &rarr; (web stream)**.
+
+### Option B: Google Tag Manager
+
+```yaml
+google:
+  gtm_container_id: "GTM-NMNHG33W"
+  measurement_id: ""
+```
+
+The layout outputs the official GTM loader as high as possible in `<head>`
+([`_includes/analytics.html`](_includes/analytics.html)) plus the `<noscript>`
+fallback right after `<body>` ([`_includes/analytics_body.html`](_includes/analytics_body.html)).
+Page views are produced by the tags inside the container, so:
+
+1. Make sure a GA4 **Google tag** (its Measurement ID is `G-...`) exists in the
+   container with the **All Pages** trigger.
+2. **Publish** the container version &mdash; unpublished changes never reach the site.
+3. Verify with Tag Assistant (Preview mode), then check GA4's Realtime report.
+
+Once either ID is filled in, no code change is needed. With both empty, the build
+emits no tracking script at all.
+
+> **Do not enable both.** If GTM already loads a GA4 tag, also adding the direct
+> `gtag.js` snippet double-counts page views.
+>
+> **Why not show the numbers on the site?** The previously used self-hosted Matomo
+> exposed a read-only API that a browser could call. GA4's Data API requires OAuth or
+> service-account credentials instead, and those cannot live in a static site. If
+> on-site numbers are needed again, add a server-side proxy (e.g. a Vercel Serverless
+> Function) that holds the credentials.
+>
+> The old Universal Analytics property (`UA-100531691-1`) is dead: UA stopped
+> collecting data on 2023-07-01, and its historical data cannot be imported into GA4.
+
 ## :hearts: Share the Love
 I&rsquo;ve put a lot of time and effort into making **Euarne-Navi** awesome.
 If you love it, feel free to give it a star on GitHub.
@@ -81,14 +136,10 @@ If you love it, feel free to give it a star on GitHub.
 - [jQuery][jquery]
 - [Shields.io][shields]
 - [Day.js][day]
-- [CountUp.js][countup]
-- [jQuery.countdown][countdown]
 - [JavaScript Cookie][js-cookie]
 - [url.js][js-url]
 - [Hitokoto][hitokoto]
-- [ECharts][echarts]
-- [Matomo][matomo]
-- [GeoIP][geoip]
+- [Google Analytics][ga4]
 - [Jekyll][jekyll]
 - [Let&rsquo;s Encrypt][letsencrypt]
 - [Vercel][vercel]
@@ -106,14 +157,10 @@ If you love it, feel free to give it a star on GitHub.
 [jquery]: https://jquery.com/ "jQuery"
 [shields]: https://shields.io/ "Shields.io"
 [day]: https://github.com/iamkun/dayjs "Day.js"
-[countup]: https://inorganik.github.io/countUp.js/ "CountUp.js"
-[countdown]: https://hilios.github.io/jQuery.countdown/ "The Final Countdown plugin for jQuery"
 [js-cookie]: https://github.com/js-cookie/js-cookie "JavaScript Cookie"
 [js-url]: https://github.com/websanova/js-url "url.js"
 [hitokoto]: https://hitokoto.cn/api "Hitokoto"
-[echarts]: https://echarts.apache.org/ "ECharts"
-[matomo]: https://matomo.org/ "Matomo"
-[geoip]: https://www.maxmind.com/ "GeoIP"
+[ga4]: https://analytics.google.com/ "Google Analytics 4"
 [jekyll]: https://jekyllrb.com/ "Jekyll"
 [jekyll-doc]: https://jekyllrb.com/docs/home/ "Jekyll Docs"
 [jekyll-installation]: https://jekyllrb.com/docs/installation/ "Jekyll Installation"

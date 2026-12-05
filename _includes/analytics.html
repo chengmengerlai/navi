@@ -1,30 +1,21 @@
-{%- if site.data.analytics.google.id -%}
-    <script async src="https://www.googletagmanager.com/gtag/js?id={{ site.data.analytics.google.id }}"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', '{{ site.data.analytics.google.id }}');
-    </script>
-{%- endif -%}
-
-{%- if site.data.analytics.matomo.site_id -%}
-    <script type="text/javascript">
-        var analyticsAPI = {
-            id: '{{ site.data.analytics.matomo.site_id }}',
-            url: '{{ site.data.analytics.matomo.url }}',
-            token: '{{ site.data.analytics.matomo.token }}'
-        };
-        var _paq = _paq || [];
-        _paq.push(["setDomains", [{% for domain in site.data.analytics.matomo.domains %}"{{ domain }}"{% unless forloop.last %}, {% endunless %}{% endfor %}]]);
-        _paq.push(['trackPageView']);
-        _paq.push(['enableLinkTracking']);
-        (function() {
-            var u="{{ site.data.analytics.matomo.url }}";
-            _paq.push(['setTrackerUrl', u+'matomo.php']);
-            _paq.push(['setSiteId', '{{ site.data.analytics.matomo.site_id }}']);
-            var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
-            g.type='text/javascript'; g.async=true; g.defer=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
-        })();
-    </script>
+{%- comment -%}
+    访客分析：仅做采集，不在站内展示任何统计结果。
+    配置见 _data/analytics.yml；GTM 优先，两者都未配置时不输出任何脚本。
+{%- endcomment -%}
+{%- assign gtm_container_id = site.data.analytics.google.gtm_container_id -%}
+{%- assign ga4_measurement_id = site.data.analytics.google.measurement_id -%}
+{%- if gtm_container_id and gtm_container_id != '' -%}
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','{{ gtm_container_id }}');</script>
+<!-- End Google Tag Manager -->
+{%- elsif ga4_measurement_id and ga4_measurement_id != '' -%}
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id={{ ga4_measurement_id }}"></script>
+<script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', '{{ ga4_measurement_id }}');
+</script>
+<!-- End Google tag (gtag.js) -->
 {%- endif -%}
