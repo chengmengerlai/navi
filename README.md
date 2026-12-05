@@ -223,10 +223,10 @@ the header (dropdown), in the fixed menu and in the mobile sidebar.
   `analytics_page.html`).
 - Every language has a prefix, including the default one, so `/` is not a page. The
   three legacy paths (`/`, `/customize/`, `/analytics/`) are negotiated in this order:
-  1. the `euarne_navi_lang` cookie — the language of the last page the visitor opened
-     ([`common.js`](assets/js/common.js) refreshes it on every page load, and the
-     redirect rewrites it when the stored code no longer exists, so a language added to
-     or removed from `_data/languages.yml` is picked up automatically);
+  1. the `euarne_navi_lang` cookie — written **only when the visitor picks a language**
+     (a click on the switcher, or `?lang=`), never by an automatic redirect, so one
+     wrong guess cannot lock anybody into that language for a year. A stored code that
+     no longer exists in `_data/languages.yml` is ignored and replaced;
   2. the browser language — `zh*` maps to `/zh-CN/` (any tag with `Hant`, `TW`, `HK`
      or `MO` counts as Traditional), `en`/`ja`/`ko`/`fr`/`de`/`ru`/`el` with any region
      map to that language;
@@ -243,9 +243,12 @@ the header (dropdown), in the fixed menu and in the mobile sidebar.
   before the script runs, which pinned every visitor to the fallback. If the script does
   not run at all, the page lists every language instead of forcing one.
 
-  Testing helpers on the legacy paths: `?lang=zh-CN` forces a language and remembers it,
-  `?lang=auto` ignores the cookie, `?debug` prints `navigator.languages`, the cookie and
-  the chosen target instead of redirecting.
+  Testing helpers: `?lang=zh-CN` forces a language and remembers it (legacy paths
+  only), `?lang=auto` forgets the stored choice and detects from the browser (legacy
+  paths only), and `?debug` — on **any** page — prints `navigator.languages`, the
+  `euarne_navi_lang` cookie and the current page language; on a legacy path it also
+  prints the target it would redirect to. The click handler lives in
+  [`common.js`](assets/js/common.js) (`.language-link[data-lang]`).
 - The switcher strips the current prefix from `page.url` and appends the target one, so
   new pages translate themselves as long as they follow the folder convention.
 - The layout emits one `hreflang` alternate per language plus `x-default` (the English

@@ -1,26 +1,79 @@
 // common.js
 
-// Remember the language of this page, so the redirect at "/" (see
-// _includes/language_redirect.html) sends the visitor back to it next time.
-// The cookie is refreshed on every page load, which also repairs it when a
-// language is added to or removed from _data/languages.yml.
+// Remember the language only when the visitor picks one (a click on the language
+// switcher, or ?lang= on a legacy path). Automatic redirects deliberately do not
+// write this cookie: otherwise one wrong guess would lock the visitor into that
+// language for a year.
 (function () {
-    var code = (window.SITE_LANG && window.SITE_LANG.code) || '';
-    if (!code) return;
-    var name = 'euarne_navi_lang';
+    var NAME = 'euarne_navi_lang';
+
+    function store(code) {
+        try {
+            document.cookie = NAME + '=' + encodeURIComponent(code)
+                + '; Max-Age=31536000; path=/; SameSite=Lax'
+                + (location.protocol === 'https:' ? '; Secure' : '');
+        } catch (error) {
+            /* cookies are a convenience here; never break the page over them */
+        }
+    }
+
+    document.addEventListener('click', function (event) {
+        var node = event.target;
+        while (node && node !== document) {
+            if (node.tagName === 'A' && node.classList && node.classList.contains('language-link')) {
+                var code = node.getAttribute('data-lang');
+                if (code) store(code);
+                return;
+            }
+            node = node.parentNode;
+        }
+    }, true);
+}());
+
+// ?debug on any page: print the signals the language redirect relies on, so a
+// visitor can tell whether their browser reports the language they expect.
+(function () {
+    if (!/[?&]debug(=|&|$)/.test(location.search || '')) return;
     try {
-        var parts = document.cookie.split(';');
-        for (var i = 0; i < parts.length; i++) {
-            var entry = parts[i].replace(/^\s+/, '');
-            if (entry.indexOf(name + '=') === 0) {
-                if (decodeURIComponent(entry.slice(name.length + 1)) === code) return;
+        function cookieValue() {
+            try {
+                var match = (document.cookie || '').match(/(?:^|;\s*)euarne_navi_lang=([^;]*)/);
+                return match ? decodeURIComponent(match[1]) : '(none)';
+            } catch (error) {
+                return '(unreadable)';
             }
         }
-        document.cookie = name + '=' + encodeURIComponent(code)
-            + '; Max-Age=31536000; path=/; SameSite=Lax'
-            + (location.protocol === 'https:' ? '; Secure' : '');
+        function locale() {
+            try {
+                return Intl.DateTimeFormat().resolvedOptions().locale;
+            } catch (error) {
+                return '(unknown)';
+            }
+        }
+        var lines = [
+            'navigator.languages : ' + JSON.stringify(navigator.languages || null),
+            'navigator.language  : ' + (navigator.language || ''),
+            'Intl locale         : ' + locale(),
+            'euarne_navi_lang    : ' + cookieValue(),
+            'current page lang   : ' + ((window.SITE_LANG && window.SITE_LANG.code) || '(unknown)'),
+            '',
+            'open https://navi.euarne.com/?debug=1 to see what "/" decides'
+        ];
+        var panel = document.createElement('pre');
+        panel.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:9999;margin:0;'
+            + 'padding:.75em 1em;background:#111;color:#eee;font:12px/1.6 monospace;'
+            + 'white-space:pre-wrap;text-align:left;';
+        panel.textContent = lines.join('\n');
+        function mount() {
+            (document.body || document.documentElement).appendChild(panel);
+        }
+        if (document.body) {
+            mount();
+        } else {
+            document.addEventListener('DOMContentLoaded', mount);
+        }
     } catch (error) {
-        /* cookies are a convenience here; never break the page over them */
+        /* diagnostics must never break the page */
     }
 }());
 

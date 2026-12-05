@@ -15,7 +15,7 @@
                     <i class="globe icon"></i><span class="text">{{ lang_meta.label }}</span><i class="dropdown icon"></i>
                     <div class="menu">
                         {%- for item in site.data.languages %}
-                        <a class="item{% if item.code == lang %} active{% endif %}" href="{{ item.prefix | append: page_path | relative_url }}">{{ item.label }}</a>
+                        <a class="item language-link{% if item.code == lang %} active{% endif %}" href="{{ item.prefix | append: page_path | relative_url }}" data-lang="{{ item.code }}">{{ item.label }}</a>
                         {%- endfor %}
                     </div>
                 </div>

@@ -4,13 +4,15 @@
 
   The language is chosen in this order:
 
-    1. the "euarne_navi_lang" cookie, written by every page on load;
+    1. the "euarne_navi_lang" cookie — written only when the visitor picks a
+       language in the switcher (or uses ?lang= below), never by an automatic
+       redirect, so a wrong guess can not lock anyone in;
     2. the browser language (navigator.languages and friends, Intl locale);
     3. English.
 
   Query parameters, for testing:
     ?lang=zh-CN   force a language (and remember it)
-    ?lang=auto    ignore the cookie, detect from the browser only
+    ?lang=auto    forget the stored choice, detect from the browser only
     ?debug        do not redirect: print what the browser reports
 
   There is deliberately no <meta http-equiv="refresh"> here: some browsers fire
@@ -43,6 +45,11 @@
                 } catch (error) {
                     return found[1];
                 }
+            }
+
+            // "?debug" and "?debug=1" are both accepted
+            function flag(name) {
+                return new RegExp('[?&]' + name + '(=|&|$)').test(location.search || '');
             }
 
             function readPreference() {
@@ -133,6 +140,14 @@
                 }
             }
 
+            function clearPreference() {
+                try {
+                    document.cookie = COOKIE + '=; Max-Age=0; path=/';
+                } catch (error) {
+                    /* ignore */
+                }
+            }
+
             function withoutParam(search, name) {
                 var pairs = String(search || '').replace(/^\?/, '').split('&');
                 var kept = [];
@@ -162,12 +177,18 @@
 
             try {
                 var forced = param('lang');
+                var forcedTarget = (forced && forced !== 'auto') ? resolve(forced) : '';
                 var target = choose(forced);
-                if (param('debug')) {
+                if (flag('debug')) {
                     showDebug(target);
                     return;
                 }
-                storePreference(target);
+                // only an explicit choice is remembered
+                if (forced === 'auto') {
+                    clearPreference();
+                } else if (forcedTarget) {
+                    storePreference(forcedTarget);
+                }
                 if (target === location.pathname) {
                     return; // never bounce onto ourselves
                 }
