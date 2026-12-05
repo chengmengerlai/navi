@@ -113,7 +113,7 @@
     - name: 谷歌翻译
       icon: language blue
       style: basic
-      url: https://translate.google.cn/
+      url: https://translate.google.com/
 
     - name: 百度翻译
       icon: paw blue

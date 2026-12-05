@@ -4,6 +4,100 @@ var SEARCH_I18N = (window.SITE_I18N && window.SITE_I18N.search) || {};
 var SEARCH_PLACEHOLDER = SEARCH_I18N.placeholder || '立即搜索';
 var SEARCH_EMPTY = SEARCH_I18N.empty || '请输入搜索内容';
 
+// ------------------------------------------------- client-side configuration
+function currentLang() {
+    return (document.documentElement.lang || 'zh').indexOf('en') === 0 ? 'en' : 'zh';
+}
+
+function displayName(item) {
+    return currentLang() === 'en' ? (item.name_en || item.name) : item.name;
+}
+
+function makeElement(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined && text !== null) node.textContent = text;
+    return node;
+}
+
+function renderLinksFromConfig(config) {
+    var container = document.getElementById('navi-links');
+    if (!container) return;
+    container.innerHTML = '';
+    config.sections.forEach(function (section) {
+        var categories = section.categories.filter(function (category) {
+            return category.links.some(function (link) { return link.show !== false; });
+        });
+        if (!categories.length) return;
+        var segment = makeElement('div', 'ui vertical stripe links segment');
+        var grid = makeElement('div', 'ui equal width stackable internally celled grid');
+        var row = makeElement('div', 'center aligned row');
+        categories.forEach(function (category) {
+            var column = makeElement('div', 'links column');
+            column.appendChild(makeElement('div', 'ui mini top attached label', displayName(category)));
+            var labels = makeElement('div', 'ui mini labels');
+            category.links.forEach(function (link) {
+                if (link.show === false) return;
+                var anchor = makeElement('a', 'ui mini ' + (link.style || 'basic') + ' label');
+                anchor.href = link.url;
+                anchor.target = '_blank';
+                anchor.rel = 'noopener noreferrer';
+                if (link.icon) anchor.appendChild(makeElement('i', link.icon + ' icon'));
+                anchor.appendChild(document.createTextNode(displayName(link)));
+                labels.appendChild(anchor);
+            });
+            column.appendChild(labels);
+            row.appendChild(column);
+        });
+        grid.appendChild(row);
+        segment.appendChild(grid);
+        container.appendChild(segment);
+    });
+}
+
+function renderServicesFromConfig(config) {
+    var select = document.getElementById('search-services');
+    var shortcuts = document.getElementById('search-shortcuts');
+    if (!select || !shortcuts) return;
+    var previous = select.value;
+    select.innerHTML = '';
+    shortcuts.innerHTML = '';
+    config.services.forEach(function (service) {
+        var option = document.createElement('option');
+        option.id = service.id;
+        option.value = service.id;
+        option.setAttribute('data-url', service.url);
+        if (service.transcode && service.transcode.from) {
+            option.setAttribute('data-transcode', 'true');
+            option.setAttribute('data-transcode-from', service.transcode.from);
+            option.setAttribute('data-transcode-to', service.transcode.to || '');
+        } else {
+            option.setAttribute('data-transcode', 'false');
+        }
+        option.textContent = displayName(service);
+        select.appendChild(option);
+
+        if (service.show) {
+            var chip = makeElement('a', 'ui ' + (service.style || 'black') + ' label');
+            chip.setAttribute('data-search-service-id', service.id);
+            chip.setAttribute('data-tooltip', displayName(service));
+            chip.setAttribute('data-variation', 'mini basic');
+            chip.setAttribute('data-position', 'top center');
+            chip.setAttribute('data-inverted', '');
+            if (service.icon) chip.appendChild(makeElement('i', service.icon + ' fitted icon'));
+            shortcuts.appendChild(chip);
+        }
+    });
+    var stillThere = Array.prototype.some.call(select.options, function (item) { return item.value === previous; });
+    if (previous && stillThere) select.value = previous;
+}
+
+var naviConfig = window.NaviConfig ? window.NaviConfig.load() : null;
+if (naviConfig) {
+    renderLinksFromConfig(naviConfig);
+    renderServicesFromConfig(naviConfig);
+}
+
 // GitHub
 function updateGitHub(repository) {
     $('#github-watch img').attr('src', `https://img.shields.io/github/watchers/${repository}.svg?style=social&label=Watch`);
@@ -33,7 +127,10 @@ setInterval(function () {
 }, 60000);
 
 // search
-$('#search-services').dropdown();
+var hasSearchServices = $('#search-services option').length > 0;
+if (hasSearchServices) {
+    $('#search-services').dropdown();
+}
 
 function updateDropdown() {
     $('#search-services').dropdown('set selected', Cookies.get('byr_navi_previous_used_search_service'));
@@ -42,7 +139,6 @@ function updateDropdown() {
 function setCookie(name, value) {
     Cookies.set(name, value, {
         expires: 365,
-        domain: '.byr-navi.com',
         secure: true
     });
 };
@@ -55,15 +151,18 @@ function redirect(service, query) {
 };
 
 // initialize previous used search service
-if (Cookies.get('byr_navi_previous_used_search_service') === undefined || Cookies.get('byr_navi_previous_used_search_service') === '' || $(`#${Cookies.get('byr_navi_previous_used_search_service')}`).length === 0) {
-    setCookie('byr_navi_previous_used_search_service', $('#search-services').val());
-} else {
-    updateDropdown();
+if (hasSearchServices) {
+    if (Cookies.get('byr_navi_previous_used_search_service') === undefined || Cookies.get('byr_navi_previous_used_search_service') === '' || $(`#${Cookies.get('byr_navi_previous_used_search_service')}`).length === 0) {
+        setCookie('byr_navi_previous_used_search_service', $('#search-services').val());
+    } else {
+        updateDropdown();
+    };
 };
 
 // search button
 $('#search-button').click(function () {
     let service = $(`#${$('#search-services').val()}`);
+    if (!service.length) return;
     let query = $('#search-query').val();
     query = encodeURIComponent(query);
     if (query) {
@@ -95,6 +194,7 @@ $(window).keyup(function (event) {
     let searchBoxBottom = searchBoxTop + searchBoxHeight;
     if (event.key === 'Enter' && searchBoxBottom > windowTop && searchBoxTop < windowBottom) {
         let service = $(`#${$('#search-services').val()}`);
+        if (!service.length) return;
         let query = $('#search-query').val();
         query = encodeURIComponent(query);
         if (query) {
@@ -121,26 +221,11 @@ $('#search-query').keyup(function (event) {
     };
 });
 
-// initialize customized shortcuts
-if (Cookies.get('byr_navi_search_shortcuts')) {
-    let shortcuts = JSON.parse(Cookies.get('byr_navi_search_shortcuts'));
-    $('#search-shortcuts .ui.label').each(function () {
-        if (shortcuts[$(this).data('search-service-id')]) {
-            if ($(this).hasClass('hidden')) {
-                $(this).removeClass('hidden');
-            };
-        } else {
-            if (!$(this).hasClass('hidden')) {
-                $(this).addClass('hidden');
-            };
-        };
-    });
-};
-
 // shortcuts
 $('#search-shortcuts .ui.label').each(function () {
     $(this).click(function () {
         let service = $(`#${$(this).data('search-service-id')}`);
+        if (!service.length) return;
         let query = $('#search-query').val();
         query = encodeURIComponent(query);
         if (query) {

@@ -217,6 +217,29 @@ Adding a language: add a block to `_data/i18n.yml`, copy the three page files in
 `/<code>/`, set `lang: <code>`, and fill in the `name_<code>` fields. Pages that should
 not offer the switcher set `lang_switch: false` (`404.html`, `search/index.html`).
 
+## :gear: Customization
+
+`/customize/` (and `/en/customize/`) lets visitors manage the home page navigation
+links and search engines. Everything is stored client-side &mdash; there is no backend.
+
+- **Storage**: [`assets/js/navi-config.js`](assets/js/navi-config.js) keeps the whole
+  configuration in `localStorage` (`euarne_navi_config_v1`, 5 MB). A cookie mirror
+  (`euarne_navi_config`) is written when the payload fits in ~4 KB; a single cookie
+  cannot hold the full default config (~25 KB), so localStorage is the source of
+  truth. The legacy `euarne_navi_search_shortcuts` cookie is migrated on first load.
+- **Model**: `{ version, updatedAt, sections: [{ categories: [{ name, name_en, links }] }], services }`.
+  Defaults come from `window.NAVI_DEFAULTS`, which the layout serializes from
+  `_data/links.yml` and `_data/search_services.yml` on the home and customize pages.
+- **Import / export**: the same JSON is downloaded by 「导出 JSON」 and accepted by
+  「导入 JSON」. Imports are validated &mdash; non-`http(s)` URLs are rejected, strings
+  are length-capped, ids are slugified, and dropped entries are reported.
+- **Rendering**: the home page is rendered server-side from the data files as a
+  no-JS fallback; when a stored config exists, [`home.js`](assets/js/home.js)
+  re-renders the links and the search engines from it before binding any handlers.
+
+Adding a field: extend `normalize()` in `navi-config.js`, then use it in `home.js` /
+`customize.js`. Bump `VERSION` if the shape changes incompatibly.
+
 ## :hearts: Share the Love
 I&rsquo;ve put a lot of time and effort into making **Euarne-Navi** awesome.
 If you love it, feel free to give it a star on GitHub.

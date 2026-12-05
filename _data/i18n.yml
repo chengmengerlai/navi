@@ -42,26 +42,43 @@ zh:
     notice: 温馨提示
     warnings:
       - 该定制化服务仍处于测试与迭代研发阶段。
-      - 该项服务依赖于浏览器的Cookie功能，若要使用此服务，请确保您的浏览器的Cookie功能被启用。
-      - 您的定制化内容将仅保存在您的浏览器Cookie中，本网站对任何形式的个人定制化数据的遗失概不负责。
-      - 本网站不保证在未来保留部分或全部该服务的内容，但网站代码对外开源，欢迎Fork。
-    menu_heading: 快捷搜索菜单
-    table:
-      service: 搜索服务
-      url: URL
-      preview: 预览样式
-      visibility: 可见性
-      actions: 操作
-      shown: 显示
-      hidden: 隐藏
-      mark_hidden: 标记“隐藏”
-      mark_shown: 标记“显示”
-    toast:
-      hidden_title: '隐藏“{name}”'
-      hidden_message: '已标记快捷搜索项“{name}”为“隐藏”'
-      shown_title: '显示“{name}”'
-      shown_message: '已标记快捷搜索项“{name}”为“显示”'
-    reset: 全部重置
+      - 修改后的导航网站与搜索引擎只保存在你的浏览器本地，不会上传到服务器。
+      - 清除浏览器数据会丢失配置，建议定期「导出 JSON」备份。
+      - 本网站对任何形式的个人定制化数据的遗失概不负责。
+    intro: 在这里管理首页的导航网站与搜索引擎。改动会自动保存在浏览器中，可导出为 JSON 备份，或导入到其它设备。
+    services: 搜索引擎
+    links: 导航网站
+    add_service: 添加搜索引擎
+    add_link: 添加链接
+    add_category: 添加分类
+    col_quick: 快捷
+    col_show: 显示
+    col_name: 名称
+    col_name_en: 英文名
+    col_url: 链接
+    col_actions: 操作
+    edit: 编辑
+    delete: 删除
+    up: 上移
+    down: 下移
+    export: 导出 JSON
+    import: 导入 JSON
+    reset: 恢复默认
+    saved: 已保存到浏览器
+    exported: 已导出配置文件
+    imported: 已导入配置
+    import_failed: 导入失败：文件不是有效的配置 JSON
+    import_partial: 已导入，忽略 {count} 条无效记录
+    reset_confirm: 确定恢复默认配置？当前自定义内容会丢失。
+    delete_confirm: 确定删除？
+    invalid_url: 链接必须以 http:// 或 https:// 开头
+    prompt_name: 名称
+    prompt_name_en: 英文名（可留空）
+    prompt_url: 链接地址（搜索链接可用 {query} 占位符）
+    prompt_category: 分类名称
+    prompt_category_en: 分类英文名（可留空）
+    storage_warning: 当前浏览器禁用了本地存储，自定义内容可能无法保存，建议导出 JSON 备份。
+    empty: 暂无内容
 
 en:
   html_lang: en
@@ -102,26 +119,43 @@ en:
     notice: Notice
     warnings:
       - This customization service is still in beta and under active development.
-      - It relies on browser cookies. Make sure cookies are enabled before using it.
-      - Your customization is stored only in your browser cookies; the site is not responsible for any loss of this data.
-      - The service may be partially or fully removed later, but the code is open source — feel free to fork it.
-    menu_heading: Search shortcuts
-    table:
-      service: Service
-      url: URL
-      preview: Preview
-      visibility: Visibility
-      actions: Actions
-      shown: Shown
-      hidden: Hidden
-      mark_hidden: Mark as hidden
-      mark_shown: Mark as visible
-    toast:
-      hidden_title: 'Hidden "{name}"'
-      hidden_message: 'Shortcut "{name}" is now hidden'
-      shown_title: 'Shown "{name}"'
-      shown_message: 'Shortcut "{name}" is now visible'
-    reset: Reset all
+      - Your navigation links and search engines are stored only in this browser; nothing is uploaded.
+      - Clearing browser data will erase the configuration — export a JSON backup regularly.
+      - The site is not responsible for any loss of this customization data.
+    intro: Manage the home page links and search engines here. Changes are saved in your browser; export them as JSON to back up or move to another device.
+    services: Search engines
+    links: Navigation links
+    add_service: Add search engine
+    add_link: Add link
+    add_category: Add category
+    col_quick: Shortcut
+    col_show: Show
+    col_name: Name
+    col_name_en: English name
+    col_url: URL
+    col_actions: Actions
+    edit: Edit
+    delete: Delete
+    up: Move up
+    down: Move down
+    export: Export JSON
+    import: Import JSON
+    reset: Reset to defaults
+    saved: Saved in this browser
+    exported: Configuration exported
+    imported: Configuration imported
+    import_failed: 'Import failed: not a valid configuration JSON'
+    import_partial: 'Imported, ignored {count} invalid entries'
+    reset_confirm: Reset to the default configuration? Your customizations will be lost.
+    delete_confirm: Delete this item?
+    invalid_url: The URL must start with http:// or https://
+    prompt_name: Name
+    prompt_name_en: English name (optional)
+    prompt_url: 'URL (search engines may contain {query})'
+    prompt_category: Category name
+    prompt_category_en: Category English name (optional)
+    storage_warning: Local storage is disabled in this browser, so changes may not persist. Consider exporting a JSON backup.
+    empty: Nothing here yet
 
   # Display names for the search engines, keyed by their id in
   # _data/search_services.yml. Missing ids fall back to the Chinese name.
@@ -132,16 +166,9 @@ en:
     17track: 17TRACK
     wikipedia: Wikipedia
     zhihu: Zhihu
-    douban: Douban
-    weibo: Weibo
     googlescholar: Google Scholar
     tianyancha: Tianyancha
-    taobao: Taobao
-    tmall: Tmall
-    jd: JD.com
-    yhd: YHD
     amazon: Amazon
-    dangdang: Dangdang
     music163: NetEase Music
     bilibili: Bilibili
     newzmz: NEW Subtitles

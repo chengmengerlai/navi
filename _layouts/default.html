@@ -15,6 +15,9 @@
     <link rel="alternate" hreflang="{% if lang == 'en' %}zh-CN{% else %}en{% endif %}" href="{{ alternate_url | absolute_url }}">
     {%- endunless %}
     <script>window.SITE_I18N = {{ t | jsonify }};</script>
+    {%- if page.active_key == 'home' or page.active_key == 'customize' -%}
+    <script>window.NAVI_DEFAULTS = {"links":{{ site.data.links | jsonify }},"services":{{ site.data.search_services | jsonify }},"serviceNames":{{ site.data.i18n.en.services | jsonify }}};</script>
+    {%- endif -%}
     {% seo %}
     <link rel="stylesheet" type="text/css" href="//unpkg.com/fomantic-ui/dist/semantic.min.css">
     <link rel="stylesheet" type="text/css" href="{{ '/assets/css/common.css' | relative_url }}">
@@ -45,8 +48,9 @@
     <script type="text/javascript" src="//unpkg.com/dayjs/plugin/relativeTime.js"></script>
     <script type="text/javascript" src="//unpkg.com/js-cookie/dist/js.cookie.min.js"></script>
     {% if site.data.banner.message.hitokoto %}<script type="text/javascript" src="{{ '/assets/js/hitokoto.js' | relative_url }}"></script>{% endif %}
+    <script type="text/javascript" src="{{ '/assets/js/navi-config.js' | relative_url }}"></script>
     <script type="text/javascript" src="{{ '/assets/js/home.js' | relative_url }}"></script>{% endif %}
-    {% if page.active_key == 'customize' %}<script type="text/javascript" src="//unpkg.com/js-cookie/dist/js.cookie.min.js"></script>
+    {% if page.active_key == 'customize' %}<script type="text/javascript" src="{{ '/assets/js/navi-config.js' | relative_url }}"></script>
     <script type="text/javascript" src="{{ '/assets/js/customize.js' | relative_url }}"></script>{% endif %}
     {% if page.active_key == 'analytics' %}<script type="text/javascript" src="//unpkg.com/jquery-countdown/dist/jquery.countdown.min.js"></script>
     <script type="text/javascript" src="//unpkg.com/countup.js@1.9.3/dist/countUp.min.js"></script>

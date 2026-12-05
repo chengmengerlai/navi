@@ -1,108 +1,367 @@
-// customize.js
+// customize.js — client-side editor for navigation links and search engines.
+// The data model lives in navi-config.js; this file only renders UI and mutates it.
 
-var CUSTOMIZE_I18N = (window.SITE_I18N && window.SITE_I18N.customize) || {};
-var CUSTOMIZE_TABLE = CUSTOMIZE_I18N.table || {};
-var CUSTOMIZE_TOAST = CUSTOMIZE_I18N.toast || {};
+(function () {
+    'use strict';
 
-function label(key, fallback) {
-    return CUSTOMIZE_TABLE[key] || fallback;
-}
+    var Navi = window.NaviConfig;
+    if (!Navi) return;
 
-function toastText(key, fallback, name) {
-    return (CUSTOMIZE_TOAST[key] || fallback).replace('{name}', name);
-}
+    var I18N = (window.SITE_I18N && window.SITE_I18N.customize) || {};
+    function t(key, fallback) {
+        return I18N[key] || fallback;
+    }
 
-var LABEL_SHOWN = label('shown', '显示');
-var LABEL_HIDDEN = label('hidden', '隐藏');
-var LABEL_MARK_HIDDEN = label('mark_hidden', '标记“隐藏”');
-var LABEL_MARK_SHOWN = label('mark_shown', '标记“显示”');
+    function currentLang() {
+        return (document.documentElement.lang || 'zh').indexOf('en') === 0 ? 'en' : 'zh';
+    }
 
-function setJSONCookie(name, value) {
-    Cookies.set(name, JSON.stringify(value), {
-        expires: 365,
-        domain: 'navi.euarne.com',
-        secure: true
-    });
-};
+    function displayName(item) {
+        return currentLang() === 'en' ? (item.name_en || item.name) : item.name;
+    }
 
-function updateJSONCookie(name, key, value) {
-    let shortcuts = JSON.parse(Cookies.get(name));
-    shortcuts[key] = value;
-    setJSONCookie(name, shortcuts);
-};
+    var $root = $('#navi-customize');
+    if (!$root.length) return;
 
-// initialize cookie
-if (Cookies.get('euarne_navi_search_shortcuts') === undefined || Cookies.get('euarne_navi_search_shortcuts') === '') {
-    let shortcuts = {};
-    $('.ui.button.shortcut-toggle-show').each(function () {
-        shortcuts[$(this).data('search-service-id')] = $(this).data('show');
-    });
-    setJSONCookie('euarne_navi_search_shortcuts', shortcuts);
-} else {
-    let shortcuts = JSON.parse(Cookies.get('euarne_navi_search_shortcuts'));
-    $('.shortcut').each(function () {
-        if (shortcuts[$(this).attr('id')]) {
-            $(`#${$(this).attr('id')} .shortcut-visibility`).addClass('active').text(LABEL_SHOWN);
-            $(`#${$(this).attr('id')} .shortcut-toggle-show`).data('show', true);
-            $(`#${$(this).attr('id')} .shortcut-toggle-show`).addClass('grey').attr({
-                'data-show': 'false',
-                'data-tooltip': LABEL_MARK_HIDDEN
-            });
-            $(`#${$(this).attr('id')} .shortcut-toggle-show .icon`).removeClass('slash');
-        } else {
-            $(`#${$(this).attr('id')} .shortcut-visibility`).removeClass('active').text(LABEL_HIDDEN);
-            $(`#${$(this).attr('id')} .shortcut-toggle-show`).data('show', false);
-            $(`#${$(this).attr('id')} .shortcut-toggle-show`).removeClass('grey').attr({
-                'data-show': 'false',
-                'data-tooltip': LABEL_MARK_SHOWN
-            });
-            $(`#${$(this).attr('id')} .shortcut-toggle-show .icon`).addClass('slash');
+    var config = Navi.load() || Navi.defaults();
+
+    // ---------------------------------------------------------------- helpers
+    function notify(message) {
+        $('body').toast({
+            class: 'success',
+            showIcon: 'check',
+            message: message,
+            displayTime: 2000
+        });
+    }
+
+    function persist() {
+        config = Navi.save(config);
+        render();
+        notify(t('saved', '已保存到浏览器'));
+    }
+
+    function el(tag, className, text) {
+        var node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined && text !== null) node.textContent = text;
+        return node;
+    }
+
+    function button(icon, title, handler) {
+        return $('<button type="button">')
+            .addClass('ui icon button')
+            .attr('title', title)
+            .attr('aria-label', title)
+            .append($('<i>').addClass(icon + ' icon'))
+            .on('click', handler);
+    }
+
+    function actionButtons(index, list, extra) {
+        var $wrap = $('<div class="ui mini icon buttons">');
+        $wrap.append(button('arrow up', t('up', '上移'), function () {
+            if (index <= 0) return;
+            var item = list.splice(index, 1)[0];
+            list.splice(index - 1, 0, item);
+            persist();
+        }));
+        $wrap.append(button('arrow down', t('down', '下移'), function () {
+            if (index >= list.length - 1) return;
+            var item = list.splice(index, 1)[0];
+            list.splice(index + 1, 0, item);
+            persist();
+        }));
+        if (extra) $wrap.append(extra);
+        return $wrap;
+    }
+
+    // --------------------------------------------------------------- toolbar
+    function exportConfig() {
+        var blob = new Blob([Navi.toJson(config)], { type: 'application/json' });
+        var url = URL.createObjectURL(blob);
+        var link = document.createElement('a');
+        link.href = url;
+        link.download = 'navi-config-' + new Date().toISOString().slice(0, 10) + '.json';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        notify(t('exported', '已导出配置文件'));
+    }
+
+    function importConfig(file) {
+        var reader = new FileReader();
+        reader.onload = function () {
+            try {
+                var result = Navi.fromJson(String(reader.result));
+                config = Navi.save(result.config);
+                render();
+                if (result.dropped > 0) {
+                    notify(t('import_partial', '已导入，忽略 {count} 条无效记录').replace('{count}', result.dropped));
+                } else {
+                    notify(t('imported', '已导入配置'));
+                }
+            } catch (error) {
+                notify(t('import_failed', '导入失败：文件不是有效的配置 JSON'));
+            }
         };
-    });
-};
+        reader.readAsText(file);
+    }
 
-// shortcut toggle button
-$('.ui.button.shortcut-toggle-show').each(function () {
-    $(this).click(function () {
-        let name = $(`#${$(this).data('search-service-id')} .shortcut-preview`).data('tooltip');
-        if ($(this).data('show')) {
-            $(this).data('show', false);
-            $(this).removeClass('grey').attr({
-                'data-show': 'false',
-                'data-tooltip': LABEL_MARK_SHOWN
-            });
-            $(`#${$(this).data('search-service-id')} .shortcut-visibility`).removeClass('active').text(LABEL_HIDDEN);
-            $(`#${$(this).data('search-service-id')} .shortcut-toggle-show .icon`).addClass('slash');
-            updateJSONCookie('euarne_navi_search_shortcuts', $(this).data('search-service-id'), false);
-            $('body').toast({
-                class: 'success',
-                showIcon: 'eye slash',
-                title: toastText('hidden_title', '隐藏“{name}”', name),
-                message: toastText('hidden_message', '已标记快捷搜索项“{name}”为“隐藏”', name)
-            });
-        } else {
-            $(this).data('show', true);
-            $(this).addClass('grey').attr({
-                'data-show': 'true',
-                'data-tooltip': LABEL_MARK_HIDDEN
-            });
-            $(`#${$(this).data('search-service-id')} .shortcut-visibility`).addClass('active').text(LABEL_SHOWN);
-            $(`#${$(this).data('search-service-id')} .shortcut-toggle-show .icon`).removeClass('slash');
-            updateJSONCookie('euarne_navi_search_shortcuts', $(this).data('search-service-id'), true);
-            $('body').toast({
-                class: 'success',
-                showIcon: 'eye',
-                title: toastText('shown_title', '显示“{name}”', name),
-                message: toastText('shown_message', '已标记快捷搜索项“{name}”为“显示”', name)
-            });
-        };
-    });
-});
+    function resetConfig() {
+        if (!window.confirm(t('reset_confirm', '确定恢复默认配置？当前自定义内容会丢失。'))) return;
+        Navi.clear();
+        config = Navi.defaults();
+        render();
+        notify(t('reset', '恢复默认'));
+    }
 
-// reset button
-$('#reset-cookie').click(function () {
-    Cookies.remove('euarne_navi_search_shortcuts', {
-        domain: 'navi.euarne.com'
-    });
-    location.reload(true);
-});
+    function toolbar() {
+        var $bar = $('<div class="ui segment">');
+        $bar.append($('<button type="button" class="ui primary button">')
+            .text(t('export', '导出 JSON'))
+            .on('click', exportConfig));
+
+        var $file = $('<input type="file" accept="application/json,.json" hidden>').on('change', function () {
+            if (this.files && this.files[0]) importConfig(this.files[0]);
+            this.value = '';
+        });
+        $bar.append($('<label class="ui button">')
+            .text(t('import', '导入 JSON'))
+            .append($file));
+
+        $bar.append($('<button type="button" class="ui negative basic button">')
+            .text(t('reset', '恢复默认'))
+            .on('click', resetConfig));
+
+        return $bar;
+    }
+
+    // -------------------------------------------------------------- services
+    function editService(service) {
+        var name = window.prompt(t('prompt_name', '名称'), service.name);
+        if (name === null) return;
+        var nameEn = window.prompt(t('prompt_name_en', '英文名（可留空）'), service.name_en || '');
+        if (nameEn === null) return;
+        var url = window.prompt(t('prompt_url', '链接地址（搜索链接可用 {query} 占位符）'), service.url);
+        if (url === null) return;
+        var clean = Navi.sanitizeUrl(url);
+        if (!clean) {
+            notify(t('invalid_url', '链接必须以 http:// 或 https:// 开头'));
+            return;
+        }
+        service.name = name.trim().slice(0, 60);
+        service.name_en = nameEn.trim().slice(0, 60);
+        service.url = clean;
+        persist();
+    }
+
+    function addService() {
+        var name = window.prompt(t('prompt_name', '名称'), '');
+        if (!name) return;
+        var url = window.prompt(t('prompt_url', '链接地址（搜索链接可用 {query} 占位符）'), 'https://');
+        if (!url) return;
+        var clean = Navi.sanitizeUrl(url);
+        if (!clean) {
+            notify(t('invalid_url', '链接必须以 http:// 或 https:// 开头'));
+            return;
+        }
+        config.services.push({
+            id: 'custom-' + Date.now().toString(36),
+            name: name.trim().slice(0, 60),
+            name_en: '',
+            url: clean,
+            icon: 'globe',
+            style: 'black',
+            show: true,
+            transcode: null
+        });
+        persist();
+    }
+
+    function servicesSection() {
+        var $section = $('<section class="navi-services">');
+        $section.append($('<h2 class="ui header">').text(t('services', '搜索引擎')));
+        $section.append($('<button type="button" class="ui small labeled icon button">')
+            .append($('<i class="plus icon">'))
+            .append(document.createTextNode(t('add_service', '添加搜索引擎')))
+            .on('click', addService));
+
+        var $table = $('<table class="ui celled compact table">');
+        var $head = $('<thead>').append($('<tr>')
+            .append($('<th>').text(t('col_quick', '快捷')))
+            .append($('<th>').text(t('col_name', '名称')))
+            .append($('<th>').text(t('col_name_en', '英文名')))
+            .append($('<th>').text(t('col_url', '链接')))
+            .append($('<th>').text(t('col_actions', '操作'))));
+        $table.append($head);
+
+        var $body = $('<tbody>');
+        config.services.forEach(function (service, index) {
+            var $tr = $('<tr>');
+            $tr.append($('<td>').append($('<input type="checkbox">')
+                .prop('checked', service.show)
+                .on('change', function () {
+                    service.show = this.checked;
+                    persist();
+                })));
+            $tr.append($('<td>').text(displayName(service) || '(unnamed)'));
+            $tr.append($('<td>').text(service.name_en || ''));
+            $tr.append($('<td>').append($('<code>').text(service.url)));
+            $tr.append($('<td>').append(actionButtons(index, config.services,
+                button('pencil alternate', t('edit', '编辑'), function () { editService(service); })
+                    .add(button('trash', t('delete', '删除'), function () {
+                        if (!window.confirm(t('delete_confirm', '确定删除？'))) return;
+                        config.services.splice(index, 1);
+                        persist();
+                    })))));
+            $body.append($tr);
+        });
+        $table.append($body);
+        $section.append($table);
+        return $section;
+    }
+
+    // ----------------------------------------------------------------- links
+    function editLink(link) {
+        var name = window.prompt(t('prompt_name', '名称'), link.name);
+        if (name === null) return;
+        var nameEn = window.prompt(t('prompt_name_en', '英文名（可留空）'), link.name_en || '');
+        if (nameEn === null) return;
+        var url = window.prompt(t('prompt_url', '链接地址'), link.url);
+        if (url === null) return;
+        var clean = Navi.sanitizeUrl(url);
+        if (!clean) {
+            notify(t('invalid_url', '链接必须以 http:// 或 https:// 开头'));
+            return;
+        }
+        link.name = name.trim().slice(0, 60);
+        link.name_en = nameEn.trim().slice(0, 60);
+        link.url = clean;
+        persist();
+    }
+
+    function editCategory(category) {
+        var name = window.prompt(t('prompt_category', '分类名称'), category.name);
+        if (name === null) return;
+        var nameEn = window.prompt(t('prompt_category_en', '分类英文名（可留空）'), category.name_en || '');
+        if (nameEn === null) return;
+        category.name = name.trim().slice(0, 60);
+        category.name_en = nameEn.trim().slice(0, 60);
+        persist();
+    }
+
+    function addLink(category) {
+        var name = window.prompt(t('prompt_name', '名称'), '');
+        if (!name) return;
+        var url = window.prompt(t('prompt_url', '链接地址'), 'https://');
+        if (!url) return;
+        var clean = Navi.sanitizeUrl(url);
+        if (!clean) {
+            notify(t('invalid_url', '链接必须以 http:// 或 https:// 开头'));
+            return;
+        }
+        category.links.push({
+            name: name.trim().slice(0, 60),
+            name_en: '',
+            url: clean,
+            icon: '',
+            style: 'basic',
+            show: true
+        });
+        persist();
+    }
+
+    function categoryBlock(section, category, categoryIndex) {
+        var $block = $('<div class="navi-category">');
+        var $header = $('<h3 class="ui header">');
+        $header.append($('<span>').text(displayName(category) || t('empty', '暂无内容')));
+        if (currentLang() !== 'en' && category.name_en) {
+            $header.append($('<small class="ui grey text">').text(' / ' + category.name_en));
+        }
+        $header.append(actionButtons(categoryIndex, section.categories,
+            button('pencil alternate', t('edit', '编辑'), function () { editCategory(category); })
+                .add(button('trash', t('delete', '删除'), function () {
+                    if (!window.confirm(t('delete_confirm', '确定删除？'))) return;
+                    section.categories.splice(categoryIndex, 1);
+                    persist();
+                }))));
+        $header.append($('<button type="button" class="ui mini button">')
+            .text(t('add_link', '添加链接'))
+            .on('click', function () { addLink(category); }));
+        $block.append($header);
+
+        var $table = $('<table class="ui celled compact table">');
+        $table.append($('<thead>').append($('<tr>')
+            .append($('<th>').text(t('col_show', '显示')))
+            .append($('<th>').text(t('col_name', '名称')))
+            .append($('<th>').text(t('col_url', '链接')))
+            .append($('<th>').text(t('col_actions', '操作')))));
+        var $body = $('<tbody>');
+        category.links.forEach(function (link, linkIndex) {
+            var $tr = $('<tr>');
+            $tr.append($('<td>').append($('<input type="checkbox">')
+                .prop('checked', link.show !== false)
+                .on('change', function () {
+                    link.show = this.checked;
+                    persist();
+                })));
+            $tr.append($('<td>').text(displayName(link) || '(unnamed)'));
+            $tr.append($('<td>').append($('<code>').text(link.url)));
+            $tr.append($('<td>').append(actionButtons(linkIndex, category.links,
+                button('pencil alternate', t('edit', '编辑'), function () { editLink(link); })
+                    .add(button('trash', t('delete', '删除'), function () {
+                        if (!window.confirm(t('delete_confirm', '确定删除？'))) return;
+                        category.links.splice(linkIndex, 1);
+                        persist();
+                    })))));
+            $body.append($tr);
+        });
+        $table.append($body);
+        $block.append($table);
+        return $block;
+    }
+
+    function addCategory(section) {
+        var name = window.prompt(t('prompt_category', '分类名称'), '');
+        if (!name) return;
+        var nameEn = window.prompt(t('prompt_category_en', '分类英文名（可留空）'), '');
+        if (nameEn === null) return;
+        section.categories.push({
+            name: name.trim().slice(0, 60),
+            name_en: nameEn.trim().slice(0, 60),
+            links: []
+        });
+        persist();
+    }
+
+    function linksSection() {
+        var $section = $('<section class="navi-links">');
+        $section.append($('<h2 class="ui header">').text(t('links', '导航网站')));
+        config.sections.forEach(function (section) {
+            var $block = $('<div class="ui segment">');
+            $block.append($('<button type="button" class="ui small labeled icon button">')
+                .append($('<i class="plus icon">'))
+                .append(document.createTextNode(t('add_category', '添加分类')))
+                .on('click', function () { addCategory(section); }));
+            section.categories.forEach(function (category, index) {
+                $block.append(categoryBlock(section, category, index));
+            });
+            $section.append($block);
+        });
+        return $section;
+    }
+
+    // ------------------------------------------------------------------ render
+    function render() {
+        $root.empty();
+        if (!Navi.storageAvailable()) {
+            $root.append($('<div class="ui warning message">').text(t('storage_warning', '当前浏览器禁用了本地存储，自定义内容可能无法保存。')));
+        }
+        $root.append(toolbar());
+        $root.append(servicesSection());
+        $root.append(linksSection());
+    }
+
+    render();
+}());
