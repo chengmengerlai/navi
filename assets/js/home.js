@@ -137,10 +137,16 @@ function updateDropdown() {
 };
 
 function setCookie(name, value) {
-    Cookies.set(name, value, {
+    // Drop a legacy host-only cookie so the domain cookie below wins.
+    document.cookie = name + '=; Max-Age=0; path=/';
+    var options = {
         expires: 365,
-        secure: true
-    });
+        secure: location.protocol === 'https:'
+    };
+    if (location.hostname === 'navi.euarne.com') {
+        options.domain = 'navi.euarne.com';
+    }
+    Cookies.set(name, value, options);
 };
 
 function redirect(service, query) {

@@ -217,6 +217,13 @@ Adding a language: add a block to `_data/i18n.yml`, copy the three page files in
 `/<code>/`, set `lang: <code>`, and fill in the `name_<code>` fields. Pages that should
 not offer the switcher set `lang_switch: false` (`404.html`, `search/index.html`).
 
+> **Jekyll scoping note:** a page body and its layout are rendered in two separate
+> Liquid passes, so variables assigned in the layout (`t`, `lang`, `alternate_url`)
+> are **not** visible inside the page body. That is why `home_page.html`,
+> `customize_page.html` and `analytics_page.html` each re-run
+> `{% include i18n.html %}` on their first line &mdash; keep that line when adding a
+> page-level include that needs `t`.
+
 ## :gear: Customization
 
 `/customize/` (and `/en/customize/`) lets visitors manage the home page navigation
