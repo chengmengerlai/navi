@@ -2,9 +2,7 @@
   Browser fallback for the paths that predate the language prefixes ("/",
   "/customize/", "/analytics/").
 
-  On Vercel the decision is taken server-side by middleware.js; this page is
-  what GitHub Pages (or any host without middleware) serves instead. It follows
-  the same order:
+  The language is chosen in this order:
 
     1. the "euarne_navi_lang" cookie, written by every page on load;
     2. the browser language (navigator.languages and friends, Intl locale);

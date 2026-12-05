@@ -232,18 +232,20 @@ the header (dropdown), in the fixed menu and in the mobile sidebar.
      map to that language;
   3. English, when nothing matches.
 
-  On Vercel this happens in [`middleware.js`](middleware.js) (Edge Middleware): a 307
-  from `Accept-Language` + the cookie, before any HTML is sent. The static pages
-  `index.html`, `customize/index.html` and `analytics/index.html`
-  (`layout: null`, `sitemap: false`, rendered by
-  [`_includes/language_redirect.html`](_includes/language_redirect.html)) implement the
-  same rules in the browser and remain the fallback for hosts without middleware
-  (GitHub Pages). Both deliberately avoid `<meta http-equiv="refresh">`: some browsers
-  fire it before the script runs, which pinned every visitor to the fallback.
+  The negotiation runs in the browser, in
+  [`_includes/language_redirect.html`](_includes/language_redirect.html), which renders
+  the static pages `index.html`, `customize/index.html` and `analytics/index.html`
+  (`layout: null`, `sitemap: false`). A server-side redirect is **not** possible here:
+  Vercel builds this site with the Ruby runtime, and Edge Middleware would have to run
+  on the Node runtime, which the platform rejects with `proxy_runtime_mismatch`.
+
+  The page deliberately avoids `<meta http-equiv="refresh">`: some browsers fire it
+  before the script runs, which pinned every visitor to the fallback. If the script does
+  not run at all, the page lists every language instead of forcing one.
 
   Testing helpers on the legacy paths: `?lang=zh-CN` forces a language and remembers it,
-  `?lang=auto` ignores the cookie, `?debug` prints what the browser reports instead of
-  redirecting (the middleware steps aside for both parameters).
+  `?lang=auto` ignores the cookie, `?debug` prints `navigator.languages`, the cookie and
+  the chosen target instead of redirecting.
 - The switcher strips the current prefix from `page.url` and appends the target one, so
   new pages translate themselves as long as they follow the folder convention.
 - The layout emits one `hreflang` alternate per language plus `x-default` (the English
