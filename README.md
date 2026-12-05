@@ -221,25 +221,29 @@ the header (dropdown), in the fixed menu and in the mobile sidebar.
 - Pages live under `/<prefix>/` and only differ in front matter (`lang`, `title`); the
   body comes from a shared include (`home_page.html`, `customize_page.html`,
   `analytics_page.html`).
-- Every language has a prefix, including the default one, so `/` is not a page: the
-  files `index.html`, `customize/index.html` and `analytics/index.html` are redirect
-  pages (`layout: null`, `sitemap: false`) rendered by
-  [`_includes/language_redirect.html`](_includes/language_redirect.html). They pick a
-  language in this order:
+- Every language has a prefix, including the default one, so `/` is not a page. The
+  three legacy paths (`/`, `/customize/`, `/analytics/`) are negotiated in this order:
   1. the `euarne_navi_lang` cookie — the language of the last page the visitor opened
      ([`common.js`](assets/js/common.js) refreshes it on every page load, and the
-     redirect page rewrites it when the stored code no longer exists, so a language
-     added to or removed from `_data/languages.yml` is picked up automatically);
-  2. `navigator.languages`, mapping `zh*` to `/zh-CN/` (any tag with `Hant`, `TW`,
-     `HK` or `MO` counts as Traditional) and `en`/`ja`/`ko`/`fr`/`de`/`ru`/`el` with
-     any region to that language;
+     redirect rewrites it when the stored code no longer exists, so a language added to
+     or removed from `_data/languages.yml` is picked up automatically);
+  2. the browser language — `zh*` maps to `/zh-CN/` (any tag with `Hant`, `TW`, `HK`
+     or `MO` counts as Traditional), `en`/`ja`/`ko`/`fr`/`de`/`ru`/`el` with any region
+     map to that language;
   3. English, when nothing matches.
 
-  A new page that exists only under a prefix needs such a stub only if it used to live
-  at the root. The redirect is client-side and deliberately has **no**
-  `<meta http-equiv="refresh">`: some browsers fire it before the script runs, which
-  pinned every visitor to the fallback. Browsers without JavaScript get a list of all
-  languages instead of a forced jump.
+  On Vercel this happens in [`middleware.js`](middleware.js) (Edge Middleware): a 307
+  from `Accept-Language` + the cookie, before any HTML is sent. The static pages
+  `index.html`, `customize/index.html` and `analytics/index.html`
+  (`layout: null`, `sitemap: false`, rendered by
+  [`_includes/language_redirect.html`](_includes/language_redirect.html)) implement the
+  same rules in the browser and remain the fallback for hosts without middleware
+  (GitHub Pages). Both deliberately avoid `<meta http-equiv="refresh">`: some browsers
+  fire it before the script runs, which pinned every visitor to the fallback.
+
+  Testing helpers on the legacy paths: `?lang=zh-CN` forces a language and remembers it,
+  `?lang=auto` ignores the cookie, `?debug` prints what the browser reports instead of
+  redirecting (the middleware steps aside for both parameters).
 - The switcher strips the current prefix from `page.url` and appends the target one, so
   new pages translate themselves as long as they follow the folder convention.
 - The layout emits one `hreflang` alternate per language plus `x-default` (the English

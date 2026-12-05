@@ -1,21 +1,22 @@
 {%- comment -%}
-  Language-aware redirect page.
+  Browser fallback for the paths that predate the language prefixes ("/",
+  "/customize/", "/analytics/").
 
-  Used for the paths that predate the language prefixes ("/", "/customize/",
-  "/analytics/"). The language is chosen in this order:
+  On Vercel the decision is taken server-side by middleware.js; this page is
+  what GitHub Pages (or any host without middleware) serves instead. It follows
+  the same order:
 
-    1. the "euarne_navi_lang" cookie, written by every page on load, so the
-       visitor keeps the language they opened last time;
-    2. the browser language (navigator.languages);
-    3. English, when neither matches a language the site ships.
+    1. the "euarne_navi_lang" cookie, written by every page on load;
+    2. the browser language (navigator.languages and friends, Intl locale);
+    3. English.
 
-  A page using it declares the path to keep in its front matter:
-
-      redirect_path: /customize/
+  Query parameters, for testing:
+    ?lang=zh-CN   force a language (and remember it)
+    ?lang=auto    ignore the cookie, detect from the browser only
+    ?debug        do not redirect: print what the browser reports
 
   There is deliberately no <meta http-equiv="refresh"> here: some browsers fire
   it before this script runs, which pinned every visitor to the fallback.
-  Without JavaScript the visitor gets a list of links instead of a forced jump.
 {%- endcomment -%}
 {%- assign target_path = page.redirect_path | default: '/' -%}
 {%- assign fallback_lang = site.data.languages | where: 'code', 'en' | first -%}
@@ -35,6 +36,16 @@
                 {%- endfor %}
             };
             var fallback = {{ fallback_url | jsonify }};
+
+            function param(name) {
+                var found = (location.search || '').match(new RegExp('[?&]' + name + '=([^&]*)'));
+                if (!found) return '';
+                try {
+                    return decodeURIComponent(found[1].replace(/\+/g, ' '));
+                } catch (error) {
+                    return found[1];
+                }
+            }
 
             function readPreference() {
                 try {
@@ -62,11 +73,48 @@
             // every other zh tag is Simplified.
             function resolve(tag) {
                 tag = String(tag || '').toLowerCase();
-                if (!tag) return '';
+                if (!tag || tag === '*') return '';
                 if (tag.indexOf('zh') === 0) {
                     return (isTraditional(tag) ? routes['zh-tw'] : routes['zh']) || '';
                 }
                 return routes[tag] || routes[tag.split('-')[0]] || '';
+            }
+
+            // Everything the browser is willing to tell us about its language.
+            function detect() {
+                var list = [];
+                function add(value) {
+                    if (value && list.indexOf(value) === -1) list.push(String(value));
+                }
+                try {
+                    var nav = navigator || {};
+                    if (nav.languages && nav.languages.length) {
+                        for (var i = 0; i < nav.languages.length; i++) add(nav.languages[i]);
+                    }
+                    add(nav.language);
+                    add(nav.userLanguage);
+                    add(nav.browserLanguage);
+                    add(nav.systemLanguage);
+                } catch (error) {
+                    /* ignore */
+                }
+                try {
+                    add(Intl.DateTimeFormat().resolvedOptions().locale);
+                } catch (error) {
+                    /* ignore */
+                }
+                return list;
+            }
+
+            function choose(forced) {
+                var target = '';
+                if (forced && forced !== 'auto') target = resolve(forced);
+                if (!target && forced !== 'auto') target = resolve(readPreference());
+                var detected = detect();
+                for (var i = 0; i < detected.length && !target; i++) {
+                    target = resolve(detected[i]);
+                }
+                return target || fallback;
             }
 
             function storePreference(target) {
@@ -87,25 +135,45 @@
                 }
             }
 
-            var target = '';
-            try {
-                target = resolve(readPreference());
-                if (!target) {
-                    var preferred = (navigator.languages && navigator.languages.length)
-                        ? navigator.languages
-                        : [navigator.language || ''];
-                    for (var i = 0; i < preferred.length && !target; i++) {
-                        target = resolve(preferred[i]);
-                    }
+            function withoutParam(search, name) {
+                var pairs = String(search || '').replace(/^\?/, '').split('&');
+                var kept = [];
+                for (var i = 0; i < pairs.length; i++) {
+                    if (!pairs[i] || pairs[i].indexOf(name + '=') === 0) continue;
+                    kept.push(pairs[i]);
                 }
-                if (!target) {
-                    target = fallback;
+                return kept.length ? '?' + kept.join('&') : '';
+            }
+
+            function showDebug(target) {
+                document.addEventListener('DOMContentLoaded', function () {
+                    var lines = [
+                        'navigator.languages : ' + JSON.stringify(detect()),
+                        'cookie              : ' + (readPreference() || '(none)'),
+                        'forced (?lang=)     : ' + (param('lang') || '(none)'),
+                        'chosen              : ' + target,
+                        'user agent          : ' + navigator.userAgent
+                    ];
+                    var panel = document.createElement('pre');
+                    panel.style.cssText = 'margin:1em;padding:1em;background:#f8f8f8;border:1px solid #ddd;'
+                        + 'white-space:pre-wrap;word-break:break-word;font:13px/1.6 monospace;text-align:left;';
+                    panel.textContent = lines.join('\n');
+                    document.body.appendChild(panel);
+                });
+            }
+
+            try {
+                var forced = param('lang');
+                var target = choose(forced);
+                if (param('debug')) {
+                    showDebug(target);
+                    return;
                 }
                 storePreference(target);
                 if (target === location.pathname) {
-                    return; // never bounce onto ourselves; the body lists the languages
+                    return; // never bounce onto ourselves
                 }
-                location.replace(target + location.search + location.hash);
+                location.replace(target + withoutParam(location.search, 'lang') + location.hash);
             } catch (error) {
                 location.replace(fallback);
             }
@@ -114,12 +182,10 @@
 </head>
 <body>
     <p><a href="{{ fallback_url }}">Euarne-Navi</a></p>
-    <noscript>
-        <ul>
-            {%- for item in site.data.languages %}
-            <li><a href="{{ item.prefix | append: target_path | relative_url }}">{{ item.label }}</a></li>
-            {%- endfor %}
-        </ul>
-    </noscript>
+    <ul>
+        {%- for item in site.data.languages %}
+        <li><a href="{{ item.prefix | append: target_path | relative_url }}">{{ item.label }}</a></li>
+        {%- endfor %}
+    </ul>
 </body>
 </html>

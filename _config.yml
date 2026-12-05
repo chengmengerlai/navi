@@ -37,6 +37,7 @@ exclude:
 - Gemfile.lock
 - api
 - lib
+- middleware.js
 - node_modules
 - script
 - vendor
