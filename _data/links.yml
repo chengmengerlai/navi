@@ -1,5 +1,6 @@
 - categories:
   - name: 购物
+    name_en: Shopping
     links:
     - name: 淘宝
       style: orange
@@ -72,6 +73,7 @@
       url: https://xiaomiyoupin.com/
 
   - name: 工具
+    name_en: Tools
     links:
     - name: '12306'
       icon: train red
@@ -141,6 +143,7 @@
       url: https://archive.org/
 
   - name: 社交
+    name_en: Social
     links:
     - name: 微博
       icon: weibo red
@@ -203,6 +206,7 @@
       url: https://twitter.com/
 
   - name: 学习
+    name_en: Learning
     links:
     - name: Coursera
       style: basic
@@ -255,6 +259,7 @@
       url: https://www.y-english.org/
 
   - name: 娱乐
+    name_en: Entertainment
     links:
     - name: 优酷
       style: basic
@@ -344,6 +349,7 @@
 
 - categories:
   - name: 实用软件
+    name_en: Utilities
     links:
     - name: VLC
       style: basic
@@ -402,6 +408,7 @@
       url: https://obsproject.com/
 
   - name: 发现世界
+    name_en: Discover
     links:
     - name: 少数派
       style: basic
@@ -463,6 +470,7 @@
       url: https://wiki.52poke.com/
 
   - name: 网站建设
+    name_en: Web Dev
     links:
     - name: NameSilo
       style: blue

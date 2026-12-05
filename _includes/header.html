@@ -2,7 +2,7 @@
     <div class="ui container">
         <div class="ui large borderless inverted menu" style="border: none;">
             <div class="toc link icon item"><i class="sidebar icon"></i></div>
-            <a class="header item" href="{{ '/' | relative_url }}">
+            <a class="header item" href="{{ lang_prefix | append: '/' | relative_url }}">
                 <div class="ui middle aligned image">
                     <img class="logo-image" src="{{ site.logo_white }}" alt="Logo">
                 </div>
@@ -10,6 +10,9 @@
             </a>
             {% include menu_items.html %}
             <div class="right menu">
+                {%- unless page.lang_switch == false -%}
+                <a class="item" href="{{ alternate_url | relative_url }}"><i class="globe icon"></i>{{ t.switch_label }}</a>
+                {%- endunless -%}
                 <a class="item" href="{{ site.repository_url }}" target="_blank"><i class="github icon"></i>GitHub</a>
             </div>
         </div>

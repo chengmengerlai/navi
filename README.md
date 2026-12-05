@@ -192,6 +192,31 @@ stubbed, no credentials needed).
 - The old Universal Analytics property (`UA-100531691-1`) is dead (collection stopped
   2023-07-01) and its history cannot be imported into GA4.
 
+## :globe_with_meridians: Languages
+
+The site is built in Chinese (`/`) and English (`/en/`), with a switcher in the header
+and in the mobile sidebar.
+
+- [`_data/i18n.yml`](_data/i18n.yml) holds every UI string, keyed by language code
+  (`zh`, `en`). The layout assigns `lang` from the page front matter and exposes the
+  matching block as `t` (`{{ t.search.placeholder }}`). The same block is injected as
+  `window.SITE_I18N` so JavaScript can read it.
+- Chinese pages live at the repository root, English ones under `en/`. Each page only
+  differs in front matter (`lang`, `title`); the body comes from a shared include
+  (`home_page.html`, `customize_page.html`, `analytics_page.html`).
+- The switcher derives the counterpart URL from `page.url` (add or strip the `/en`
+  prefix), so new pages translate themselves as long as they follow the folder
+  convention.
+- Menu labels: `name` / `name_en` in [`_data/menu_items.yml`](_data/menu_items.yml).
+  Link categories: `name_en` in [`_data/links.yml`](_data/links.yml). Search-engine
+  names: `en.services` in `_data/i18n.yml`, keyed by the id used in
+  [`_data/search_services.yml`](_data/search_services.yml).
+- The layout emits `<html lang>` plus `hreflang` alternates for SEO.
+
+Adding a language: add a block to `_data/i18n.yml`, copy the three page files into
+`/<code>/`, set `lang: <code>`, and fill in the `name_<code>` fields. Pages that should
+not offer the switcher set `lang_switch: false` (`404.html`, `search/index.html`).
+
 ## :hearts: Share the Love
 I&rsquo;ve put a lot of time and effort into making **Euarne-Navi** awesome.
 If you love it, feel free to give it a star on GitHub.

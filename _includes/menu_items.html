@@ -1,1 +1,1 @@
-{% for item in site.data.menu_items %}<a class="item" href="{{ item.url | relative_url }}"><i class="{{ item.icon }} icon"></i>{{ item.name }}</a>{% endfor %}
+{% for item in site.data.menu_items %}{% assign item_name = item.name %}{% if lang == 'en' and item.name_en %}{% assign item_name = item.name_en %}{% endif %}<a class="item" href="{{ lang_prefix | append: item.url | relative_url }}"><i class="{{ item.icon }} icon"></i>{{ item_name }}</a>{% endfor %}

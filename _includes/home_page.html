@@ -1,0 +1,18 @@
+{%- for section in site.data.links -%}
+    <div class="ui vertical stripe links segment">
+        <div class="ui equal width stackable internally celled grid">
+            <div class="center aligned row">
+                {%- for category in section.categories -%}
+                    {%- assign category_name = category.name -%}
+                    {%- if lang == 'en' and category.name_en -%}{%- assign category_name = category.name_en -%}{%- endif -%}
+                    <div class="links column">
+                        <div class="ui mini top attached label">{{ category_name }}</div>
+                        <div class="ui mini labels">
+                            {% for link in category.links %}<a class="ui mini {{ link.style }} label" href="{{ link.url }}" target="_blank">{% if link.icon %}<i class="{{ link.icon }} icon"></i>{% endif %}{% if lang == 'en' and link.name_en %}{{ link.name_en }}{% else %}{{ link.name }}{% endif %}</a>{% endfor %}
+                        </div>
+                    </div>
+                {%- endfor -%}
+            </div>
+        </div>
+    </div>
+{%- endfor -%}

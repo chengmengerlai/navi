@@ -1,0 +1,32 @@
+<div class="ui vertical stripe segment">
+    <div class="ui container">
+        <div class="ui warning message">
+            <div class="header">{{ t.customize.notice }}</div>
+            <ul>
+                {% for warning in t.customize.warnings %}<li>{{ warning }}</li>{% endfor %}
+            </ul>
+        </div>
+        <h2 class="ui header">{{ t.customize.menu_heading }}</h2>
+        <table class="ui sortable selectable celled table">
+            <thead>
+                <tr>
+                    <th>{{ t.customize.table.service }}</th>
+                    <th>{{ t.customize.table.url }}</th>
+                    <th>{{ t.customize.table.preview }}</th>
+                    <th>{{ t.customize.table.visibility }}</th>
+                    <th>{{ t.customize.table.actions }}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in site.data.search_services %}{% if item.shortcut %}{% assign service_name = item.name %}{% if lang == 'en' %}{% assign service_name = t.services[item.id] | default: item.name %}{% endif %}<tr id="{{ item.id }}" class="shortcut">
+                    <td>{{ service_name }}</td>
+                    <td><code>{{ item.url }}</code></td>
+                    <td class="black"><div class="ui mini {{ item.shortcut.style }} label shortcut-preview" data-tooltip="{{ service_name }}" data-variation="mini basic" data-position="top center" data-inverted=""><i class="{{ item.shortcut.icon }} fitted icon"></i></div></td>
+                    {% if item.shortcut.show %}<td class="active shortcut-visibility">{{ t.customize.table.shown }}</td>{% else %}<td class="shortcut-visibility">{{ t.customize.table.hidden }}</td>{% endif %}
+                    <td>{% if item.shortcut.show %}<a class="ui mini grey icon button shortcut-toggle-show" data-search-service-id="{{ item.id }}" data-show="true" data-tooltip="{{ t.customize.table.mark_hidden }}" data-variation="mini basic" data-position="top center" data-inverted=""><i class="eye icon"></i></a>{% else %}<a class="ui mini icon button shortcut-toggle-show" data-search-service-id="{{ item.id }}" data-show="false" data-tooltip="{{ t.customize.table.mark_shown }}" data-variation="mini basic" data-position="top center" data-inverted=""><i class="eye slash icon"></i></a>{% endif %}</td>
+                </tr>{% endif %}{% endfor %}
+            </tbody>
+        </table>
+        <a id="reset-cookie" class="ui mini negative left labeled icon button"><i class="undo icon"></i>{{ t.customize.reset }}</a>
+    </div>
+</div>

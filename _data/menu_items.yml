@@ -1,14 +1,17 @@
 - name: 首页
+  name_en: Home
   icon: home
   url: /
   active_key: home
 
 - name: 定制化
+  name_en: Customize
   icon: tools
   url: /customize/
   active_key: customize
 
 - name: 访客分析
+  name_en: Analytics
   icon: chart bar
   url: /analytics/
   active_key: analytics

@@ -175,6 +175,11 @@ async function main() {
     assert.strictEqual(result.json.label, '当前在线');
     console.log('ok badge online');
 
+    result = await call(badge, '/api/badge?metric=today-visitors&lang=en');
+    assert.strictEqual(result.json.label, 'Visitors today');
+    assert.strictEqual(result.json.message, '11');
+    console.log('ok badge english');
+
     // not configured -> 503 and no caching
     delete process.env.GA4_PROPERTY_ID;
     result = await call(analytics, '/api/analytics?type=summary');

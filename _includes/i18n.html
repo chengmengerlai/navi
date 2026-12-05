@@ -1,0 +1,9 @@
+{%- assign lang = page.lang | default: 'zh' -%}
+{%- assign t = site.data.i18n[lang] -%}
+{%- if lang == 'en' -%}
+  {%- assign lang_prefix = '/en' -%}
+  {%- assign alternate_url = page.url | remove_first: '/en' -%}
+{%- else -%}
+  {%- assign lang_prefix = '' -%}
+  {%- assign alternate_url = '/en' | append: page.url -%}
+{%- endif -%}

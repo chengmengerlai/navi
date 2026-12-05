@@ -1,5 +1,9 @@
 // home.js
 
+var SEARCH_I18N = (window.SITE_I18N && window.SITE_I18N.search) || {};
+var SEARCH_PLACEHOLDER = SEARCH_I18N.placeholder || '立即搜索';
+var SEARCH_EMPTY = SEARCH_I18N.empty || '请输入搜索内容';
+
 // GitHub
 function updateGitHub(repository) {
     $('#github-watch img').attr('src', `https://img.shields.io/github/watchers/${repository}.svg?style=social&label=Watch`);
@@ -67,7 +71,7 @@ $('#search-button').click(function () {
         redirect(service, query);
     } else {
         $('#search-div').addClass('error');
-        $('#search-query').attr('placeholder', '请输入搜索内容');
+        $('#search-query').attr('placeholder', SEARCH_EMPTY);
     };
 });
 
@@ -102,7 +106,7 @@ $(window).keyup(function (event) {
             };
         } else {
             $('#search-div').addClass('error');
-            $('#search-query').attr('placeholder', '请输入搜索内容').focus();
+            $('#search-query').attr('placeholder', SEARCH_EMPTY).focus();
         };
     };
 });
@@ -112,7 +116,7 @@ $('#search-query').keyup(function (event) {
     if (event.key) {
         if ($('#search-query').val()) {
             $('#search-div').removeClass('error');
-            $('#search-query').attr('placeholder', '立即搜索');
+            $('#search-query').attr('placeholder', SEARCH_PLACEHOLDER);
         };
     };
 });
@@ -145,7 +149,7 @@ $('#search-shortcuts .ui.label').each(function () {
             redirect(service, query);
         } else {
             $('#search-div').addClass('error');
-            $('#search-query').attr('placeholder', '请输入搜索内容');
+            $('#search-query').attr('placeholder', SEARCH_EMPTY);
         };
     });
 });

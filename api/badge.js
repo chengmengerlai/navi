@@ -11,6 +11,11 @@ const { sendJson } = require('../lib/http');
 
 const CACHE_SECONDS = 300;
 
+const LABELS = {
+    zh: { today: '今日访客', online: '当前在线' },
+    en: { today: 'Visitors today', online: 'Online now' },
+};
+
 function num(value) {
     const parsed = Number(value);
     return Number.isFinite(parsed) ? parsed : 0;
@@ -37,14 +42,15 @@ async function onlineVisitors() {
 async function handler(req, res) {
     const url = new URL(req.url, 'http://localhost');
     const metric = (url.searchParams.get('metric') || 'today-visitors').toLowerCase();
+    const labels = LABELS[(url.searchParams.get('lang') || 'zh').toLowerCase()] || LABELS.zh;
 
-    let label = '今日访客';
+    let label = labels.today;
     let message = '—';
     let color = 'lightgrey';
 
     try {
         if (metric === 'online') {
-            label = '当前在线';
+            label = labels.online;
             message = String(await onlineVisitors());
             color = 'brightgreen';
         } else if (metric === 'today-visitors') {

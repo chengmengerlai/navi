@@ -1,5 +1,6 @@
+{%- include i18n.html -%}
 <!DOCTYPE html>
-<html>
+<html lang="{{ t.html_lang }}">
 <head>
     <meta charset="utf-8">
     {% include analytics.html %}
@@ -9,6 +10,11 @@
     <meta name="updated_at" content="{{ site.time | date_to_xmlschema }}">
     <meta name="established_at" content="{{ site.established_at }}">
     <meta name="analytics_api" content="{{ site.analytics_api | default: '/api/analytics' }}">
+    {%- unless page.lang_switch == false %}
+    <link rel="alternate" hreflang="{{ t.html_lang }}" href="{{ page.url | absolute_url }}">
+    <link rel="alternate" hreflang="{% if lang == 'en' %}zh-CN{% else %}en{% endif %}" href="{{ alternate_url | absolute_url }}">
+    {%- endunless %}
+    <script>window.SITE_I18N = {{ t | jsonify }};</script>
     {% seo %}
     <link rel="stylesheet" type="text/css" href="//unpkg.com/fomantic-ui/dist/semantic.min.css">
     <link rel="stylesheet" type="text/css" href="{{ '/assets/css/common.css' | relative_url }}">

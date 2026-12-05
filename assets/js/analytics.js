@@ -8,6 +8,16 @@
 
 var API_URL = $('meta[name=analytics_api]').attr('content') || '/api/analytics';
 var REFRESH_MS = 60000;
+
+var ANALYTICS_I18N = (window.SITE_I18N && window.SITE_I18N.analytics) || {};
+function tr(key, fallback) {
+    return ANALYTICS_I18N[key] || fallback;
+}
+var SERIES = {
+    visitors: tr('visitors', '访客数'),
+    visits: tr('visits', '访问次数'),
+    views: tr('views', '浏览次数')
+};
 var HOURS = ['00', '01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11',
     '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23'];
 
@@ -21,7 +31,7 @@ $('#established-at').countdown(establishedAt, {
     elapse: true
 }).on('update.countdown', function (event) {
     if (event.elapsed) {
-        $(this).html(event.strftime('<div class="ui label"><i class="rocket icon"></i>已上线</div><div class="ui label">%D<div class="detail">天</div></div><div class="ui label">%-H<div class="detail">小时</div></div><div class="ui label">%-M<div class="detail">分</div></div><div class="ui label">%-S<div class="detail">秒</div></div>'));
+        $(this).html(event.strftime('<div class="ui label"><i class="rocket icon"></i>' + tr('since', '已上线') + '</div><div class="ui label">%D<div class="detail">' + tr('days', '天') + '</div></div><div class="ui label">%-H<div class="detail">' + tr('hours', '小时') + '</div></div><div class="ui label">%-M<div class="detail">' + tr('minutes', '分') + '</div></div><div class="ui label">%-S<div class="detail">' + tr('seconds', '秒') + '</div></div>'));
     };
 });
 
@@ -70,11 +80,11 @@ function loadCounters() {
 var summaryChart = echarts.init(document.getElementById('visit-summary'), 'light');
 summaryChart.setOption({
     title: {
-        text: '访客数据总览（过去 90 天）',
+        text: tr('chart_summary', '访客数据总览（过去 90 天）'),
         left: 'center'
     },
     legend: {
-        data: ['访客数', '访问次数', '浏览次数'],
+        data: [SERIES.visitors, SERIES.visits, SERIES.views],
         top: 30
     },
     tooltip: {
@@ -101,9 +111,9 @@ summaryChart.setOption({
     xAxis: { type: 'category', data: [] },
     yAxis: { type: 'value' },
     series: [
-        { name: '访客数', type: 'bar', data: [] },
-        { name: '访问次数', type: 'bar', data: [] },
-        { name: '浏览次数', type: 'bar', data: [] }
+        { name: SERIES.visitors, type: 'bar', data: [] },
+        { name: SERIES.visits, type: 'bar', data: [] },
+        { name: SERIES.views, type: 'bar', data: [] }
     ]
 });
 summaryChart.showLoading();
@@ -114,9 +124,9 @@ function loadSummaryChart() {
         summaryChart.setOption({
             xAxis: { data: days.map(function (day) { return day.date; }) },
             series: [
-                { name: '访客数', data: days.map(function (day) { return day.visitors; }) },
-                { name: '访问次数', data: days.map(function (day) { return day.sessions; }) },
-                { name: '浏览次数', data: days.map(function (day) { return day.views; }) }
+                { name: SERIES.visitors, data: days.map(function (day) { return day.visitors; }) },
+                { name: SERIES.visits, data: days.map(function (day) { return day.sessions; }) },
+                { name: SERIES.views, data: days.map(function (day) { return day.views; }) }
             ]
         });
     }).always(function () {
@@ -137,11 +147,11 @@ function bubbleSize(value, rows) {
 var hourlyChart = echarts.init(document.getElementById('visit-hourly'), 'light');
 hourlyChart.setOption({
     title: {
-        text: '访客数据（7×24 小时）',
+        text: tr('chart_hourly', '访客数据（7×24 小时）'),
         left: 'center'
     },
     legend: {
-        data: ['访客数', '访问次数', '浏览次数'],
+        data: [SERIES.visitors, SERIES.visits, SERIES.views],
         selectedMode: 'single',
         top: 30
     },
@@ -173,9 +183,9 @@ hourlyChart.setOption({
         axisLine: { show: false }
     },
     series: [
-        { name: '访客数', type: 'scatter', data: [] },
-        { name: '访问次数', type: 'scatter', data: [] },
-        { name: '浏览次数', type: 'scatter', data: [] }
+        { name: SERIES.visitors, type: 'scatter', data: [] },
+        { name: SERIES.visits, type: 'scatter', data: [] },
+        { name: SERIES.views, type: 'scatter', data: [] }
     ]
 });
 hourlyChart.showLoading();
@@ -202,17 +212,17 @@ function loadHourlyChart() {
             yAxis: { data: dates },
             series: [
                 {
-                    name: '访客数',
+                    name: SERIES.visitors,
                     data: visitors,
                     symbolSize: function (value) { return bubbleSize(value[2], visitors); }
                 },
                 {
-                    name: '访问次数',
+                    name: SERIES.visits,
                     data: visits,
                     symbolSize: function (value) { return bubbleSize(value[2], visits); }
                 },
                 {
-                    name: '浏览次数',
+                    name: SERIES.views,
                     data: actions,
                     symbolSize: function (value) { return bubbleSize(value[2], actions); }
                 }
@@ -240,11 +250,11 @@ function worldMapSeries(name) {
 var mapChart = echarts.init(document.getElementById('visit-map'), 'light');
 mapChart.setOption({
     title: {
-        text: '本月访客来源（过去 30 天）',
+        text: tr('chart_map', '本月访客来源（过去 30 天）'),
         left: 'center'
     },
     legend: {
-        data: ['访客数', '访问次数', '浏览次数'],
+        data: [SERIES.visitors, SERIES.visits, SERIES.views],
         selectedMode: 'single',
         top: 30
     },
@@ -264,10 +274,10 @@ mapChart.setOption({
     visualMap: {
         min: 0,
         max: 10,
-        text: ['High', 'Low'],
+        text: [tr('high', 'High'), tr('low', 'Low')],
         calculable: true
     },
-    series: [worldMapSeries('访客数'), worldMapSeries('访问次数'), worldMapSeries('浏览次数')]
+    series: [worldMapSeries(SERIES.visitors), worldMapSeries(SERIES.visits), worldMapSeries(SERIES.views)]
 });
 mapChart.showLoading();
 
@@ -281,19 +291,19 @@ function loadMapChart() {
             visualMap: { max: Math.max(peak, 10) },
             series: [
                 {
-                    name: '访客数',
+                    name: SERIES.visitors,
                     data: countries.map(function (item) {
                         return { name: item.country, value: item.visitors };
                     })
                 },
                 {
-                    name: '访问次数',
+                    name: SERIES.visits,
                     data: countries.map(function (item) {
                         return { name: item.country, value: item.sessions };
                     })
                 },
                 {
-                    name: '浏览次数',
+                    name: SERIES.views,
                     data: countries.map(function (item) {
                         return { name: item.country, value: item.views };
                     })
@@ -331,13 +341,13 @@ function loadCalendarChart() {
 
         var option = {
             title: {
-                text: '历年浏览数据（近 365 天）',
+                text: tr('chart_calendar', '历年浏览数据（近 365 天）'),
                 left: 'center'
             },
             tooltip: {
                 position: 'top',
                 formatter: function (params) {
-                    return params.data[0] + ' 浏览次数：' + params.data[1];
+                    return params.data[0] + ' ' + SERIES.views + ': ' + params.data[1];
                 }
             },
             toolbox: {

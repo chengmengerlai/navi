@@ -1,0 +1,154 @@
+# UI strings for every language the site is built in.
+# Access in Liquid with:  {% assign t = site.data.i18n[lang] %}  ->  {{ t.key }}
+# Access in JS with:     window.SITE_I18N   (injected by the layout)
+#
+# Adding a language = add a block here + a folder of pages under /<code>/.
+zh:
+  html_lang: zh-CN
+  switch_label: English
+  site_title: Euarne导航 · Euarne-Navi
+
+  search:
+    placeholder: 立即搜索
+    empty: 请输入搜索内容
+    ipv6: 支持 IPv6 访问
+
+  analytics:
+    title: 访客分析
+    online: 在线访客数
+    today_visitors: 今日访客数
+    today_visits: 今日访问次数
+    today_views: 今日浏览次数
+    yesterday_visitors: 昨日访客数
+    yesterday_visits: 昨日访问次数
+    yesterday_views: 昨日浏览次数
+    since: 已上线
+    days: 天
+    hours: 小时
+    minutes: 分
+    seconds: 秒
+    chart_summary: 访客数据总览（过去 90 天）
+    chart_hourly: 访客数据（7×24 小时）
+    chart_map: 本月访客来源（过去 30 天）
+    chart_calendar: 历年浏览数据（近 365 天）
+    visitors: 访客数
+    visits: 访问次数
+    views: 浏览次数
+    high: High
+    low: Low
+
+  customize:
+    title: 定制化
+    notice: 温馨提示
+    warnings:
+      - 该定制化服务仍处于测试与迭代研发阶段。
+      - 该项服务依赖于浏览器的Cookie功能，若要使用此服务，请确保您的浏览器的Cookie功能被启用。
+      - 您的定制化内容将仅保存在您的浏览器Cookie中，本网站对任何形式的个人定制化数据的遗失概不负责。
+      - 本网站不保证在未来保留部分或全部该服务的内容，但网站代码对外开源，欢迎Fork。
+    menu_heading: 快捷搜索菜单
+    table:
+      service: 搜索服务
+      url: URL
+      preview: 预览样式
+      visibility: 可见性
+      actions: 操作
+      shown: 显示
+      hidden: 隐藏
+      mark_hidden: 标记“隐藏”
+      mark_shown: 标记“显示”
+    toast:
+      hidden_title: '隐藏“{name}”'
+      hidden_message: '已标记快捷搜索项“{name}”为“隐藏”'
+      shown_title: '显示“{name}”'
+      shown_message: '已标记快捷搜索项“{name}”为“显示”'
+    reset: 全部重置
+
+en:
+  html_lang: en
+  switch_label: 中文
+  site_title: Euarne-Navi
+
+  search:
+    placeholder: Search now
+    empty: Please enter a query
+    ipv6: IPv6 ready
+
+  analytics:
+    title: Visitor Analytics
+    online: Online now
+    today_visitors: Visitors today
+    today_visits: Visits today
+    today_views: Page views today
+    yesterday_visitors: Visitors yesterday
+    yesterday_visits: Visits yesterday
+    yesterday_views: Page views yesterday
+    since: Live for
+    days: d
+    hours: h
+    minutes: m
+    seconds: s
+    chart_summary: Visitors overview (last 90 days)
+    chart_hourly: Visitors (7×24 hours)
+    chart_map: Visitor origin (last 30 days)
+    chart_calendar: Page views (last 365 days)
+    visitors: Visitors
+    visits: Visits
+    views: Page views
+    high: High
+    low: Low
+
+  customize:
+    title: Customization
+    notice: Notice
+    warnings:
+      - This customization service is still in beta and under active development.
+      - It relies on browser cookies. Make sure cookies are enabled before using it.
+      - Your customization is stored only in your browser cookies; the site is not responsible for any loss of this data.
+      - The service may be partially or fully removed later, but the code is open source — feel free to fork it.
+    menu_heading: Search shortcuts
+    table:
+      service: Service
+      url: URL
+      preview: Preview
+      visibility: Visibility
+      actions: Actions
+      shown: Shown
+      hidden: Hidden
+      mark_hidden: Mark as hidden
+      mark_shown: Mark as visible
+    toast:
+      hidden_title: 'Hidden "{name}"'
+      hidden_message: 'Shortcut "{name}" is now hidden'
+      shown_title: 'Shown "{name}"'
+      shown_message: 'Shortcut "{name}" is now visible'
+    reset: Reset all
+
+  # Display names for the search engines, keyed by their id in
+  # _data/search_services.yml. Missing ids fall back to the Chinese name.
+  services:
+    bing: Bing
+    google: Google
+    kuaidi100: Parcel Tracking
+    17track: 17TRACK
+    wikipedia: Wikipedia
+    zhihu: Zhihu
+    douban: Douban
+    weibo: Weibo
+    googlescholar: Google Scholar
+    tianyancha: Tianyancha
+    taobao: Taobao
+    tmall: Tmall
+    jd: JD.com
+    yhd: YHD
+    amazon: Amazon
+    dangdang: Dangdang
+    music163: NetEase Music
+    bilibili: Bilibili
+    newzmz: NEW Subtitles
+    fkdy: Movies
+    painku: Painku
+    yyetss: YYeTs
+    dalipan: Dalipan
+    wangpan: 58 Wangpan
+    cilimao: Cilimao
+    comicat: Comicat
