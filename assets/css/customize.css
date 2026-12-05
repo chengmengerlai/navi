@@ -17,9 +17,12 @@
 }
 
 /* customization editor ---------------------------------------------------- */
-.navi-services > .ui.header,
-.navi-links > .ui.header {
+.navi-services > .ui.header {
     margin: 0 0 1em;
+}
+
+.navi-links > .ui.header {
+    margin: 2.5em 0 1em;
 }
 
 .ui.button.navi-add-button {
@@ -47,6 +50,9 @@
         min-height: 160px;
     }
     .navi-category + .navi-category {
+        margin-top: 1.75em;
+    }
+    .navi-links > .ui.header {
         margin-top: 1.75em;
     }
 }
