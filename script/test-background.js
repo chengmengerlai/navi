@@ -217,10 +217,14 @@ console.log('background: switching on and off');
 
     page.nodes['navi-background-toggle'].fire('click');
     equal(page.state().on, false, 'switching off is persisted');
-    equal(page.state().url, '', 'the picture is forgotten');
+    equal(page.state().url, POOL[0].url, 'the picture is kept for next time');
     equal(page.masthead.classes.has('navi-background-on'), false, 'the layer is removed');
     equal(page.masthead.style.props['--navi-background-image'], undefined, 'the custom property is cleared');
     equal(page.nodes['navi-background-refresh'].hidden, true, 'the refresh button disappears');
+
+    page.nodes['navi-background-toggle'].fire('click');
+    equal(page.state().on, true, 'switching back on re-enables it');
+    equal(page.state().url, POOL[0].url, 'and restores the same picture instead of drawing a new one');
 }
 
 console.log('background: restoring a visit');
@@ -240,11 +244,11 @@ console.log('background: restoring a visit');
     const now = 1700000000000;
     const page = load({
         now,
-        stored: JSON.stringify({ on: true, url: POOL[0].url, color: '#101010', pickedAt: now - DAY - MINUTE, refreshedAt: now - DAY - MINUTE })
+        stored: JSON.stringify({ on: true, url: POOL[0].url, color: '#101010', pickedAt: now - 40 * DAY, refreshedAt: now - 40 * DAY })
     });
-    equal(page.images.length, 1, 'a picture older than a day is replaced on the next visit');
-    equal(page.state().url, POOL[1].url, 'the replacement comes from the pool');
-    equal(page.state().pickedAt, now, 'the rotation timestamp is refreshed');
+    equal(page.images.length, 0, 'a picture is never rotated by age');
+    equal(page.state().url, POOL[0].url, 'even a very old one stays until the visitor asks for another');
+    equal(page.masthead.style.props['--navi-background-image'], 'url("' + POOL[0].url + '")', 'and it is painted');
 }
 
 console.log('background: the refresh button');

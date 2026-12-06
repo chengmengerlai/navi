@@ -414,8 +414,10 @@ the home page navigation links and search engines. Everything is stored client-s
   no visitor request ever touches this site or a serverless function. Nothing is requested
   at all until the switch is flipped. State lives in `localStorage` under
   `euarne_navi_background` &mdash; deliberately *not* in the exported config, which must
-  not freeze a random picture: a wallpaper stays for a day and the refresh button is
-  allowed once a minute. The markup is in [`_includes/header.html`](_includes/header.html),
+  not freeze a random picture. A picture never rotates on its own: it is only drawn when
+  nothing is stored yet (first use, cleared site data, or the stored URL turned out to be
+  dead), it survives switching the feature off, and only the refresh button replaces it
+  &mdash; once a minute at most. The markup is in [`_includes/header.html`](_includes/header.html),
   the behaviour in [`assets/js/background.js`](assets/js/background.js) (guarded by
   `node script/test-background.js`). `vercel.json` must keep `https://w.wallhaven.cc` in
   `img-src`.

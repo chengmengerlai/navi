@@ -14,13 +14,15 @@
 //   {"on":true,"url":"https://w.wallhaven.cc/...","color":"#424153",
 //    "pickedAt":1699999999999,"refreshedAt":1699999999999}
 //
-// Rules: a picture stays for a day (a visit that finds it older picks a new one)
-// and the refresh button may be used once a minute.
+// Rules: the picture never rotates on its own - it stays until the visitor asks
+// for another one, and even switching the feature off keeps it for next time. A
+// new picture is only drawn when nothing is stored yet (first use, cleared site
+// data, or the stored picture turned out to be dead). The refresh button may be
+// used once a minute.
 (function (window, document) {
     'use strict';
 
     var KEY = 'euarne_navi_background';
-    var DAY = 24 * 60 * 60 * 1000;
     var COOLDOWN = 60 * 1000;
     var TRIES = 3;
 
@@ -167,10 +169,17 @@
 
     toggle.addEventListener('click', function () {
         if (state.on) {
-            forget();
+            // keep the stored picture: switching the feature back on shows it again
+            state.on = false;
+            hide();
+            write();
+            render();
             return;
         }
-        var entry = pick(state.url);
+        // nothing stored yet: this is the only moment a new picture is drawn
+        var entry = state.url
+            ? { url: state.url, color: state.color }
+            : pick('');
         if (entry) adopt(entry, Date.now(), false);
     });
 
@@ -200,17 +209,12 @@
         if (event.key === 'Escape') openTooltip(false);
     });
 
-    // boot: reveal the control, restore the picture, and rotate it once a day
+    // boot: reveal the control and restore the stored picture. There is no time
+    // based rotation on purpose - it only changes when the visitor asks for it,
+    // or when there is nothing stored yet (first use, cleared site data).
     root.hidden = false;
     if (state.on && !state.url) state.on = false;
     render();
     if (!state.on) return;
-    if (Date.now() - state.pickedAt >= DAY) {
-        var fresh = pick(state.url);
-        if (fresh) {
-            adopt(fresh, Date.now(), false);
-            return;
-        }
-    }
     show({ url: state.url, color: state.color });
 }(window, document));
