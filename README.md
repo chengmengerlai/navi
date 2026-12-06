@@ -407,9 +407,8 @@ the home page navigation links and search engines. Everything is stored client-s
   in four commented groups (100 landscape photographs, 40 anime girls, 40 anime "moe",
   20 anime scenery) whose comments record the keyword and the query that produced them.
   Candidates are kept only if their thumbnail is neither too bright (it would eat the
-  white masthead text) nor too saturated, and the whole layer gets
-  `filter: blur(22px) saturate(.85)` so a sharp photograph never looks pasted onto the
-  site's soft, blurred hero. The list is baked because Wallhaven's JSON API sends no CORS
+  white masthead text) nor too saturated. The pictures are shown sharp &mdash; only the
+  scrim above them is softened. The list is baked because Wallhaven's JSON API sends no CORS
   header, so a browser can never read the search results itself. The picture itself is
   hotlinked straight from `w.wallhaven.cc` (the CDN allows it and caches for 30 days), so
   no visitor request ever touches this site or a serverless function. Nothing is requested
