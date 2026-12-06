@@ -331,6 +331,11 @@ state and never stores a credential.
 - **Opting a page out**: `account_switch: false` in the front matter (`404.html` and
   `search/index.html` use it, together with `lang_switch: false`). `?debug=1` prints the
   current state, with the name masked.
+- **`/account/`**: one page per language (`/en/account/` … `/el/account/`) plus a root
+  stub that negotiates the language like the other legacy paths. It shows the avatar
+  and the name when signed in, and "you are not signed in" plus the sign-in button when
+  not. The name in the header links to it. Copy lives in `account.signed_out_title` /
+  `account.signed_out_hint`.
 - Tests: `node script/test-account.js`.
 
 ## :gear: Customization

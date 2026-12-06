@@ -20,6 +20,8 @@ zh:
     login: 登录
     logout: 退出
     signed_in: 已登录
+    signed_out_title: 你还未登录
+    signed_out_hint: 请通过以下链接登录
 
   search:
     placeholder: 立即搜索
@@ -116,6 +118,8 @@ zh-TW:
     login: 登入
     logout: 登出
     signed_in: 已登入
+    signed_out_title: 你還未登入
+    signed_out_hint: 請透過以下連結登入
 
   search:
     placeholder: 立即搜尋
@@ -233,6 +237,8 @@ en:
     login: Sign in
     logout: Sign out
     signed_in: Signed in
+    signed_out_title: You are not signed in
+    signed_out_hint: Sign in with the link below
 
   search:
     placeholder: Search now
@@ -352,6 +358,8 @@ ja:
     login: ログイン
     logout: ログアウト
     signed_in: ログイン中
+    signed_out_title: ログインしていません
+    signed_out_hint: 以下のリンクからログインしてください
 
   search:
     placeholder: 今すぐ検索
@@ -469,6 +477,8 @@ ko:
     login: 로그인
     logout: 로그아웃
     signed_in: 로그인됨
+    signed_out_title: 로그인하지 않았습니다
+    signed_out_hint: 아래 링크에서 로그인하세요
 
   search:
     placeholder: 지금 검색
@@ -586,6 +596,8 @@ fr:
     login: Connexion
     logout: Déconnexion
     signed_in: Connecté
+    signed_out_title: Vous n'êtes pas connecté
+    signed_out_hint: Connectez-vous via le lien ci-dessous
 
   search:
     placeholder: Rechercher
@@ -703,6 +715,8 @@ de:
     login: Anmelden
     logout: Abmelden
     signed_in: Angemeldet
+    signed_out_title: Sie sind nicht angemeldet
+    signed_out_hint: Melden Sie sich über den folgenden Link an
 
   search:
     placeholder: Jetzt suchen
@@ -820,6 +834,8 @@ ru:
     login: Вход
     logout: Выход
     signed_in: Вы вошли
+    signed_out_title: Вы не вошли в систему
+    signed_out_hint: Войдите по ссылке ниже
 
   search:
     placeholder: Искать
@@ -937,6 +953,8 @@ el:
     login: Σύνδεση
     logout: Αποσύνδεση
     signed_in: Συνδεδεμένος
+    signed_out_title: Δεν έχετε συνδεθεί
+    signed_out_hint: Συνδεθείτε από τον παρακάτω σύνδεσμο
 
   search:
     placeholder: Αναζήτηση τώρα

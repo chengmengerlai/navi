@@ -1,0 +1,31 @@
+{%- include i18n.html -%}
+{%- comment -%}
+  The /account/ page: the same state the header shows, with the avatar and the
+  name in plain sight. assets/js/account.js fills it in and flips
+  data-account-state; without JavaScript it stays on the signed-out view.
+  See README "Sign-in".
+{%- endcomment -%}
+{%- assign accounts = site.data.accounts -%}
+{%- assign accounts_url = accounts.url | default: 'https://accounts.euarne.com' -%}
+{%- assign accounts_login = accounts.login_path | default: '/euarne-signin/navi' -%}
+{%- assign account_next = lang_prefix | append: page_path -%}
+<div class="ui vertical stripe segment">
+    <div class="ui text container">
+        <div class="account-panel account-entry" data-account-state="out">
+            <div class="account-user">
+                <span class="account-face"></span>
+                <h2 class="ui header"><span class="account-name"></span></h2>
+                <button type="button" class="ui basic button account-logout">
+                    <i class="sign out alternate icon"></i>{{ t.account.logout }}
+                </button>
+            </div>
+            <div class="account-out">
+                <h2 class="ui header"><i class="user circle outline icon"></i>{{ t.account.signed_out_title }}</h2>
+                <p>{{ t.account.signed_out_hint }}</p>
+                <a class="ui primary button account-login" href="{{ accounts_url }}{{ accounts_login }}?next={{ account_next | url_encode }}" rel="nofollow">
+                    <i class="sign in alternate icon"></i>{{ t.account.login }}
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

@@ -51,7 +51,7 @@ function element(extra) {
     return node;
 }
 
-function accountNode(nameEl, faceEl, loginEl, userEl, logoutEl) {
+function accountNode(nameEl, faceEl, loginEl, userEl, logoutEl, outEl) {
     return {
         attrs: {},
         setAttribute(key, value) {
@@ -66,6 +66,7 @@ function accountNode(nameEl, faceEl, loginEl, userEl, logoutEl) {
             if (selector === '.account-login') return loginEl;
             if (selector === '.account-user') return userEl;
             if (selector === '.account-logout') return logoutEl;
+            if (selector === '.account-out') return outEl || null;
             return null;
         }
     };
@@ -199,7 +200,8 @@ const faceEl = element();
 const loginEl = element();
 const userEl = element();
 const logoutEl = element();
-const entry = accountNode(nameEl, faceEl, loginEl, userEl, logoutEl);
+const outEl = element();
+const entry = accountNode(nameEl, faceEl, loginEl, userEl, logoutEl, outEl);
 fake.document.querySelectorAll = function (selector) {
     return selector === '.account-entry' ? [entry] : [];
 };
@@ -210,6 +212,7 @@ equal(nameEl.textContent, '<img src=x onerror=alert(1)>', 'name is written as te
 check(loginEl.hidden === true, 'hides the sign-in entry');
 check(userEl.hidden === false, 'shows the user block');
 check(logoutEl.hidden === false, 'shows the sign-out entry');
+check(outEl.hidden === true, 'hides the signed-out block');
 check(faceEl.firstChild && faceEl.firstChild.className === 'account-initial', 'falls back to an initial');
 equal(faceEl.firstChild.textContent, '<', 'initial comes from the first grapheme');
 
@@ -220,6 +223,7 @@ account.render(null);
 equal(entry.attrs['data-account-state'], 'out', 'switches back to the signed-out view');
 equal(nameEl.textContent, '', 'clears the name');
 check(loginEl.hidden === false, 'shows the sign-in entry again');
+check(outEl.hidden === false, 'shows the signed-out block again');
 
 account.render(state({ avatar: 'https://accounts.euarne.com/avatar/u/9' }));
 equal(faceEl.firstChild.className, 'account-avatar', 'uses the provider avatar when allowed');

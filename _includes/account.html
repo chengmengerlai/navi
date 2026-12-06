@@ -19,7 +19,7 @@
     </a>
     <span class="account-user">
         <span class="account-face"></span>
-        <span class="account-name"></span>
+        <a class="account-name" href="{{ lang_prefix | append: '/account/' | relative_url }}"></a>
     </span>
     <button type="button" class="account-logout" title="{{ t.account.logout | default: 'Sign out' }}" aria-label="{{ t.account.logout | default: 'Sign out' }}">
         <i class="sign out alternate icon"></i>

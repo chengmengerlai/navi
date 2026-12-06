@@ -381,6 +381,8 @@
         if (login) login.hidden = !!state;
         var user = node.querySelector('.account-user');
         if (user) user.hidden = !state;
+        var out = node.querySelector('.account-out');
+        if (out) out.hidden = !!state;
         var logout = node.querySelector('.account-logout');
         if (logout) logout.hidden = !state;
     }
