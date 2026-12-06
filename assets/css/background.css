@@ -14,7 +14,10 @@
         rgba(0, 0, 0, .12) 28%,
         rgba(0, 0, 0, .5) 100%),
         var(--navi-background-image, none);
-    opacity: .58;
+    opacity: .68;
+    /* the site's own backgrounds are blurred colour washes; a sharp photograph
+       behind a 24px-tall search box looked pasted on, so soften every picture */
+    filter: blur(22px) saturate(.85);
     transition: opacity .6s ease;
 }
 .ui.inverted.masthead.segment.navi-background-on {

@@ -401,11 +401,16 @@ the home page navigation links and search engines. Everything is stored client-s
   the local picture that [`common.js`](assets/js/common.js) has always picked
   (`images/backgrounds/N.jpg` via a `bgN` class); while the switch is on,
   [`background.css`](assets/css/background.css) overrides that layer &mdash; it must stay
-  linked *after* `masthead.css`, because both rules have the same specificity. The list of
-  URLs is baked at build time into `_data/backgrounds.yml` (SFW only, >=1920x1080, each
-  under 900 KB) by `python3 script/build-backgrounds.py`, and embedded as
-  `window.NAVI_BACKGROUNDS`; it is baked because Wallhaven's JSON API sends no CORS
-  header, so a browser can never read the search results itself. The picture, though, is
+  linked *after* `masthead.css`, because both rules have the same specificity. The pool is
+  baked at build time into `_data/backgrounds.yml` by
+  `python3 script/build-backgrounds.py`: SFW only, >=1920x1080, 16:9, each under 900 KB,
+  in four commented groups (100 landscape photographs, 40 anime girls, 40 anime "moe",
+  20 anime scenery) whose comments record the keyword and the query that produced them.
+  Candidates are kept only if their thumbnail is neither too bright (it would eat the
+  white masthead text) nor too saturated, and the whole layer gets
+  `filter: blur(22px) saturate(.85)` so a sharp photograph never looks pasted onto the
+  site's soft, blurred hero. The list is baked because Wallhaven's JSON API sends no CORS
+  header, so a browser can never read the search results itself. The picture itself is
   hotlinked straight from `w.wallhaven.cc` (the CDN allows it and caches for 30 days), so
   no visitor request ever touches this site or a serverless function. Nothing is requested
   at all until the switch is flipped. State lives in `localStorage` under
