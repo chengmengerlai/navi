@@ -17,3 +17,6 @@ ga4-*.json
 
 # Windows
 Thumbs.db
+
+# Local UI previews (screenshots used while reviewing a change)
+.preview/

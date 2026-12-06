@@ -332,10 +332,16 @@ state and never stores a credential.
   `search/index.html` use it, together with `lang_switch: false`). `?debug=1` prints the
   current state, with the name masked.
 - **`/account/`**: one page per language (`/en/account/` … `/el/account/`) plus a root
-  stub that negotiates the language like the other legacy paths. It shows the avatar
-  and the name when signed in, and "you are not signed in" plus the sign-in button when
-  not. The name in the header links to it. Copy lives in `account.signed_out_title` /
-  `account.signed_out_hint`.
+  stub that negotiates the language like the other legacy paths. The state goes inside a
+  bordered card (`assets/css/account.css`, `.account-card`) that sits in the page
+  `ui container` &mdash; the same width and left edge as every other page's content, so
+  the page does not read as a fragment floating in the middle. That stylesheet also
+  repeats the masthead metrics every non-home page carries (`min-height: 300px`, the
+  title's `margin-top: 1.5em`), which is what keeps the title at the same height as
+  `/customize/` and `/analytics/`. Signed in it shows the avatar, the name and the
+  `account.signed_in` status line; signed out it shows the guest icon, "you are not
+  signed in" and the sign-in button. The name in the header links to it. Copy lives in
+  `account.signed_out_title` / `account.signed_out_hint`.
 - Tests: `node script/test-account.js`.
 
 ## :gear: Customization

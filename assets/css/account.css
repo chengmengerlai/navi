@@ -1,0 +1,111 @@
+/* account.css */
+
+/* Masthead metrics. Every non-home page carries the same three rules
+   (customize.css, analytics.css, search.css, error.css) so that the title sits
+   at the same height under the menu everywhere; without them /account/ hangs
+   the title right below the navigation bar. */
+.ui.masthead.segment {
+    min-height: 300px;
+}
+
+.ui.masthead h1.ui.header {
+    margin-top: 1.5em;
+}
+
+.ui.masthead h2.ui.header {
+    margin-bottom: 1.5em;
+}
+
+/* The signed-in state, as a bordered card. The card lives in the page
+   container, so it shares the width and the left edge of every other page's
+   content instead of floating in the middle of the column.
+   `hidden` is set by assets/js/account.js and must beat the flex rules here. */
+.account-card {
+    display: block !important;
+    padding: 1.6em 1.8em;
+    border: 1px solid rgba(34, 36, 38, .15);
+    border-radius: .28571429rem;
+    background-color: #FFF;
+    white-space: normal;
+    text-align: left;
+}
+.account-card [hidden] {
+    display: none !important;
+}
+.account-card .account-user,
+.account-card .account-out {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.25em;
+}
+.account-card .account-body {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+.account-card .account-body > .ui.header {
+    margin: 0;
+}
+.account-card .account-body > p {
+    margin: .5em 0 1em;
+    color: rgba(0, 0, 0, .6);
+}
+.account-card .account-face,
+.account-card .account-guest {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+}
+.account-card .account-face .account-avatar,
+.account-card .account-face .account-initial {
+    width: 80px;
+    height: 80px;
+    font-size: 34px;
+    line-height: 80px;
+}
+.account-card .account-guest .icon {
+    margin: 0;
+    font-size: 4.4em;
+    color: rgba(0, 0, 0, .18);
+}
+.account-card .account-name {
+    display: block;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+.account-card .account-logout,
+.account-card .account-login {
+    flex: 0 0 auto;
+    margin: 0;
+}
+.account-card .account-logout {
+    opacity: 1;
+}
+@media only screen and (max-width: 767px) {
+    .ui.masthead.segment {
+        min-height: 160px;
+    }
+    .account-card {
+        padding: 1.25em;
+    }
+    .account-card .account-user,
+    .account-card .account-out {
+        gap: 1em;
+    }
+    .account-card .account-face .account-avatar,
+    .account-card .account-face .account-initial {
+        width: 60px;
+        height: 60px;
+        font-size: 26px;
+        line-height: 60px;
+    }
+    .account-card .account-guest .icon {
+        font-size: 3.6em;
+    }
+    /* the sign-out button drops below the avatar/name row */
+    .account-card .account-logout {
+        flex-basis: 100%;
+        justify-content: center;
+    }
+}
