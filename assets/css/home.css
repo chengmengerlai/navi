@@ -67,7 +67,7 @@
 /* link wall ---------------------------------------------------------------
    One section per entry in _data/links.yml, one bordered group per category.
    The group header keeps the old grey box (Fomantic's top attached label
-   look), the body holds the icon tiles. Icons come from images/favicons.png
+   look), the body holds the icon tiles. Icons come from images/favicons.webp
    (see assets/css/favicons.css); a host without an icon shows its first
    letter. Everything is scoped to #navi-links. */
 #navi-links {
@@ -78,6 +78,7 @@
 
 #navi-links .navi-link-section {
     display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.25em;
 }
 
@@ -157,6 +158,12 @@
     text-transform: uppercase;
 }
 
+/* favicons.css puts the sprite sheet on .navi-tile-icon and moves it per cell;
+   the letter fallback has no cell, so it must not paint cell 0. */
+#navi-links .navi-tile-icon--letter {
+    background-image: none;
+}
+
 #navi-links .navi-tile-name {
     max-width: 100%;
     font-size: 13px;
@@ -169,6 +176,9 @@
 @media only screen and (max-width: 767px) {
     #navi-links {
         padding: 2em .75em;
+    }
+    #navi-links .navi-link-section {
+        grid-template-columns: 1fr;
     }
     #navi-links .navi-link-tiles {
         grid-template-columns: repeat(auto-fill, minmax(6.2em, 1fr));

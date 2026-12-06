@@ -44,7 +44,7 @@
     - name: Amazon
       icon: amazon yellow
       style: basic
-      url: https://www.amazon.cn/
+      url: https://www.amazon.com/
 
     - name: Apple
       style: basic
@@ -79,11 +79,11 @@
 
     - name: IKEA
       style: yellow
-      url: https://www.ikea.cn/
+      url: https://www.ikea.com/
 
     - name: Decathlon
       style: blue
-      url: https://www.decathlon.com.cn/
+      url: https://www.decathlon.com/
 
     - name: 造作
       names:
@@ -408,7 +408,7 @@
         en: Udacity
         zh-TW: 優達學城
       style: basic
-      url: https://cn.udacity.com/
+      url: https://www.udacity.com/
 
     - name: 云英语
       names:
@@ -599,7 +599,7 @@
 
     - name: Firefox
       style: red
-      url: https://www.mozilla.org/zh-CN/firefox/
+      url: https://www.firefox.com/
 
     - name: VirtualBox
       style: basic

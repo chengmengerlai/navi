@@ -374,18 +374,26 @@ the home page navigation links and search engines. Everything is stored client-s
 - **Link wall**: `_includes/home_page.html` emits one `section.navi-link-section` per
   entry in `_data/links.yml`, one `.navi-link-group` per category (the old grey
   `ui top attached label` box, now a plain `h2` styled the same way) and one
-  `.navi-link-tile` per link (34px icon + name). `home.js` rebuilds exactly that markup
+  `.navi-link-tile` per link (34px icon + name). Categories sit two per row on wide
+  screens and one per row below 768px. `home.js` rebuilds exactly that markup
   from a stored config &mdash; change both together; `node script/test-home.js` guards
   the JS side.
-- **Favicons**: the tile icon comes from one sprite, `images/favicons.png`, mapped by
+- **Favicons**: the tile icon comes from one sprite, `images/favicons.webp`, mapped by
   host in `_data/favicons.yml` (`window.NAVI_FAVICONS` for the JS path) and positioned
   by the generated `assets/css/favicons.css`. Hosts without an icon render their first
-  letter instead (`navi-tile-icon--letter`), so nothing breaks when a site is down. All
-  three artifacts are generated and committed &mdash; rebuild them with
-  `python3 script/build-favicons.py` (needs Pillow, and network access) whenever links
-  are added or removed; the site build itself needs neither. `style:` and `icon:` are
-  still stored and normalised, but no longer affect links (they still drive the
-  search-engine shortcuts).
+  letter instead (`navi-tile-icon--letter`), so nothing breaks when a site is down.
+  Every icon is trimmed of its transparent / uniform-colour margins and scaled so its
+  long side nearly touches the cell &mdash; favicons arrive at 16-512px with random
+  padding, so without that the tiles look randomly sized. All three artifacts are
+  generated and committed &mdash; rebuild them with `python3 script/build-favicons.py`
+  (needs Pillow, and network access) whenever links are added or removed; the site
+  build itself needs neither. Downloads are cached in `script/.favicon-cache/`
+  (gitignored) so only new hosts hit the network; add `--refresh` to re-fetch all of
+  them. To pin a hand-made icon, drop it in `script/favicons-src/<host>.png` &mdash; it
+  always wins (`cn.resellerclub.com` and `www.tmall.com` are pinned that way, the first
+  from a supplied logo, the second because Google's cache hands out Taobao's icon for
+  it). `style:` and `icon:` are still stored and normalised, but no longer affect links
+  (they still drive the search-engine shortcuts).
 
 Adding a field: extend `normalize()` in `navi-config.js`, then use it in `home.js` /
 `customize.js`. Bump `VERSION` if the shape changes incompatibly.

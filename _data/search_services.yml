@@ -104,7 +104,7 @@
 
 - id: amazon
   name: 亚马逊
-  url: https://www.amazon.cn/s?k={query}
+  url: https://www.amazon.com/s?k={query}
   shortcut:
     icon: amazon yellow inverted
     style: black
@@ -173,6 +173,30 @@
     icon: magnet green inverted
     style: black
     show: true
+
+- id: rarbg
+  name: RARBG
+  url: https://www.rarbggo.to/search/?search={query}
+  shortcut:
+    icon: magnet blue inverted
+    style: black
+    show: false
+
+- id: btdig
+  name: BTDigg
+  url: https://en.btdig.com/search?q={query}
+  shortcut:
+    icon: magnet purple inverted
+    style: black
+    show: false
+
+- id: x1337
+  name: 1337X
+  url: https://1337x.to/search/{query}/1/
+  shortcut:
+    icon: magnet red inverted
+    style: black
+    show: false
 
 - id: lime
   name: Lime Torrents
