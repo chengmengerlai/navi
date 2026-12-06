@@ -236,3 +236,68 @@ code {
     background-color: #F8F8F8;
     border-radius: 3px;
 }
+/* sign-in entry (assets/js/account.js). The widget is rendered signed-out at
+   build time; JavaScript only flips data-account-state. */
+.account-entry {
+    display: flex !important;
+    align-items: center;
+    gap: .5em;
+    white-space: nowrap;
+}
+.account-entry .account-login,
+.account-entry .account-user,
+.account-entry .account-logout {
+    display: inline-flex;
+    align-items: center;
+    gap: .4em;
+}
+.account-entry[data-account-state="out"] .account-user,
+.account-entry[data-account-state="out"] .account-logout,
+.account-entry[data-account-state="in"] .account-login {
+    display: none !important;
+}
+.account-entry .account-login {
+    color: inherit;
+}
+.account-entry .account-name {
+    display: inline-block;
+    max-width: 9em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    vertical-align: middle;
+}
+.account-entry .account-face {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.account-entry .account-avatar,
+.account-entry .account-initial {
+    display: block;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+.account-entry .account-initial {
+    color: #fff;
+    font-size: 12px;
+    line-height: 22px;
+    text-align: center;
+    text-transform: uppercase;
+}
+.account-entry .account-logout {
+    background: none;
+    border: 0;
+    margin: 0;
+    padding: 0;
+    color: inherit;
+    font: inherit;
+    line-height: inherit;
+    cursor: pointer;
+    opacity: .65;
+}
+.account-entry .account-logout:hover,
+.account-entry .account-logout:focus {
+    opacity: 1;
+}

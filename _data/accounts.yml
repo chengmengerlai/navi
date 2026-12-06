@@ -1,0 +1,12 @@
+# Identity provider for the sign-in module (see README "Sign-in").
+#
+# navi keeps its own 24-hour signed-in state and never stores a credential.
+# It only asks this origin "who is this browser right now" through the
+# assertion endpoint below; see _includes/account.html and assets/js/account.js.
+url: https://accounts.euarne.com
+
+# Login entry: a top level navigation. `next` is a path on navi, never a URL.
+login_path: /euarne-signin/navi
+
+# Session assertion: simple GET, no custom headers, credentials: include.
+api_path: /api/session

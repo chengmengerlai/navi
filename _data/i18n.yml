@@ -16,6 +16,11 @@ zh:
     customize: 定制化
     analytics: 访客分析
 
+  account:
+    login: 登录
+    logout: 退出
+    signed_in: 已登录
+
   search:
     placeholder: 立即搜索
     empty: 请输入搜索内容
@@ -106,6 +111,11 @@ zh-TW:
     home: 首頁
     customize: 客製化
     analytics: 訪客分析
+
+  account:
+    login: 登入
+    logout: 登出
+    signed_in: 已登入
 
   search:
     placeholder: 立即搜尋
@@ -218,6 +228,11 @@ en:
     home: Home
     customize: Customize
     analytics: Analytics
+
+  account:
+    login: Sign in
+    logout: Sign out
+    signed_in: Signed in
 
   search:
     placeholder: Search now
@@ -333,6 +348,11 @@ ja:
     customize: カスタマイズ
     analytics: アクセス解析
 
+  account:
+    login: ログイン
+    logout: ログアウト
+    signed_in: ログイン中
+
   search:
     placeholder: 今すぐ検索
     empty: 検索語を入力してください
@@ -444,6 +464,11 @@ ko:
     home: 홈
     customize: 맞춤 설정
     analytics: 방문자 분석
+
+  account:
+    login: 로그인
+    logout: 로그아웃
+    signed_in: 로그인됨
 
   search:
     placeholder: 지금 검색
@@ -557,6 +582,11 @@ fr:
     customize: Personnalisation
     analytics: Statistiques
 
+  account:
+    login: Connexion
+    logout: Déconnexion
+    signed_in: Connecté
+
   search:
     placeholder: Rechercher
     empty: Veuillez saisir une recherche
@@ -668,6 +698,11 @@ de:
     home: Startseite
     customize: Anpassen
     analytics: Besucherstatistik
+
+  account:
+    login: Anmelden
+    logout: Abmelden
+    signed_in: Angemeldet
 
   search:
     placeholder: Jetzt suchen
@@ -781,6 +816,11 @@ ru:
     customize: Настройка
     analytics: Статистика
 
+  account:
+    login: Вход
+    logout: Выход
+    signed_in: Вы вошли
+
   search:
     placeholder: Искать
     empty: Введите поисковый запрос
@@ -892,6 +932,11 @@ el:
     home: Αρχική
     customize: Προσαρμογή
     analytics: Στατιστικά
+
+  account:
+    login: Σύνδεση
+    logout: Αποσύνδεση
+    signed_in: Συνδεδεμένος
 
   search:
     placeholder: Αναζήτηση τώρα

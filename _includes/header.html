@@ -10,6 +10,9 @@
             </a>
             {% include menu_items.html %}
             <div class="right menu">
+                {%- unless page.account_switch == false -%}
+                {% include account.html %}
+                {%- endunless -%}
                 {%- unless page.lang_switch == false -%}
                 <div class="ui dropdown item language-switch">
                     <i class="globe icon"></i><span class="text">{{ lang_meta.label }}</span><i class="dropdown icon"></i>

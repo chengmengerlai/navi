@@ -111,6 +111,7 @@
             'pick a language in the switcher to remember it; "/?lang=auto" forgets it'
         ];
         var panel = document.createElement('pre');
+        panel.setAttribute('data-navi-debug', '');
         panel.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:9999;margin:0;'
             + 'padding:.75em 1em;background:#111;color:#eee;font:12px/1.6 monospace;'
             + 'white-space:pre-wrap;text-align:left;';

@@ -6,6 +6,9 @@
         <div class="logo-text">{{ site.alias_en }}</div>
     </a>
     {% include menu_items.html %}
+    {%- unless page.account_switch == false -%}
+    {% include account.html %}
+    {%- endunless -%}
     {%- unless page.lang_switch == false -%}
     <div class="item">
         <div class="ui header"><i class="globe icon"></i>{{ lang_meta.label }}</div>

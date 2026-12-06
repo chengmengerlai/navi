@@ -1,0 +1,27 @@
+{%- comment -%}
+  Sign-in entry. navi owns the "signed in" state; accounts.euarne.com only
+  answers "who is this browser right now". See the README section "Sign-in".
+
+  The markup below is the signed-OUT view and needs no JavaScript: the entry
+  stays a plain <a href>. assets/js/account.js rewrites the href with the real
+  current URL, writes the return marker, and switches data-account-state to
+  "in" when navi's own cookie says otherwise.
+
+  `t`, `lang_prefix` and `page_path` come from _includes/i18n.html.
+{%- endcomment -%}
+{%- assign accounts = site.data.accounts -%}
+{%- assign accounts_url = accounts.url | default: 'https://accounts.euarne.com' -%}
+{%- assign accounts_login = accounts.login_path | default: '/euarne-signin/navi' -%}
+{%- assign account_next = lang_prefix | append: page_path -%}
+<div class="item account-entry" data-account-state="out">
+    <a class="account-login" href="{{ accounts_url }}{{ accounts_login }}?next={{ account_next | url_encode }}" rel="nofollow">
+        <i class="user circle outline icon"></i><span class="account-label">{{ t.account.login | default: 'Sign in' }}</span>
+    </a>
+    <span class="account-user">
+        <span class="account-face"></span>
+        <span class="account-name"></span>
+    </span>
+    <button type="button" class="account-logout" title="{{ t.account.logout | default: 'Sign out' }}" aria-label="{{ t.account.logout | default: 'Sign out' }}">
+        <i class="sign out alternate icon"></i>
+    </button>
+</div>

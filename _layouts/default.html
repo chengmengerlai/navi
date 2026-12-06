@@ -22,6 +22,11 @@
     <script>window.SITE_LANG = {{ lang_meta | jsonify }};</script>
     <script>window.SITE_BUILD = {{ build | jsonify }};</script>
     <script>window.NAVI_LANGS = { {%- for item in site.data.languages %}{{ item.code | downcase | jsonify }}: {{ item.prefix | jsonify }}{% unless forloop.last %},{% endunless %}{%- endfor %} };</script>
+    {%- unless page.account_switch == false %}
+    {%- assign accounts = site.data.accounts -%}
+    {%- assign accounts_url = accounts.url | default: 'https://accounts.euarne.com' -%}
+    <script>window.NAVI_ACCOUNT = {"login":{{ accounts_url | append: accounts.login_path | jsonify }},"api":{{ accounts_url | append: accounts.api_path | jsonify }},"avatar":{{ accounts_url | append: '/' | jsonify }}};</script>
+    {%- endunless %}
     {%- if page.active_key == 'home' or page.active_key == 'customize' -%}
     <script>window.NAVI_DEFAULTS = {"links":{{ site.data.links | jsonify }},"services":{{ site.data.search_services | jsonify }},"serviceNames":{{ site.data.i18n.en.services | jsonify }}};</script>
     {%- endif -%}
@@ -50,6 +55,7 @@
     <script type="text/javascript" src="//unpkg.com/jquery/dist/jquery.min.js"></script>
     <script type="text/javascript" src="//unpkg.com/fomantic-ui/dist/semantic.min.js"></script>
     <script type="text/javascript" src="{{ '/assets/js/common.js' | relative_url }}?v={{ build }}"></script>
+    {% if page.account_switch != false %}<script type="text/javascript" src="{{ '/assets/js/account.js' | relative_url }}?v={{ build }}"></script>{% endif %}
     {% if page.active_key == 'home' %}<script type="text/javascript" src="//unpkg.com/dayjs/dayjs.min.js"></script>
     <script type="text/javascript" src="//unpkg.com/dayjs/locale/{{ lang_meta.dayjs }}.js"></script>
     <script type="text/javascript" src="//unpkg.com/dayjs/plugin/relativeTime.js"></script>

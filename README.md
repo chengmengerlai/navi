@@ -213,7 +213,7 @@ the header (dropdown), in the fixed menu and in the mobile sidebar.
   prefix, `<html lang>` value and the label shown in the switcher. Its order is the
   switcher order.
 - [`_data/i18n.yml`](_data/i18n.yml) holds every UI string, keyed by language code
-  (`nav`, `search`, `analytics`, `customize`, `footer`, `services`). The layout assigns
+  (`nav`, `search`, `analytics`, `customize`, `account`, `footer`, `services`). The layout assigns
   `lang` from the page front matter and exposes the matching block as `t`
   (`{{ t.search.placeholder }}`). The same block is injected as `window.SITE_I18N`,
   and the `_data/languages.yml` entry as `window.SITE_LANG`, so JavaScript can read
@@ -285,6 +285,53 @@ copy the three page files into `/<prefix>/`, and optionally add `names:` entries
 > `customize_page.html` and `analytics_page.html` each re-run
 > `{% include i18n.html %}` on their first line &mdash; keep that line when adding a
 > page-level include that needs `t`.
+
+## :bust_in_silhouette: Sign-in
+
+A small sign-in module sits in the header, the fixed menu and the mobile sidebar.
+`https://accounts.euarne.com` is the identity provider; navi owns its own signed-in
+state and never stores a credential.
+
+- **navi is the relying party.** The provider only answers "who is this browser right
+  now" (`GET /api/session`, a cross-origin `fetch` with `credentials: "include"` and
+  **no** custom headers, so no preflight is triggered). Everything else &mdash; whether
+  the visitor counts as signed in, for how long, what is shown afterwards &mdash; is
+  decided here.
+- **State**: the `navi_account` cookie, host-only on `navi.euarne.com`
+  (`Path=/; SameSite=Lax; Secure`), holding a display cache
+  (`{id, name, avatar, authTime, mintedAt}`) and nothing else. It is **not** a
+  credential: any script on this origin could forge it, and no backend trusts it. Its
+  24-hour window is absolute and measured from `mintedAt` &mdash; refreshing the cached
+  name/avatar never extends it, only an explicit sign-in does.
+- **When it is written**: only after a round trip the visitor started here. The
+  sign-in link leaves a timestamp in `localStorage` (`navi.account.pending`, 60 minutes,
+  shared across tabs so middle-click still works); the assertion runs once per page
+  load and the cookie is written only when both agree.
+- **Silent check**: with a live cookie, one assertion runs per page load.
+  `signedIn:false` clears the cookie; network errors, timeouts (3 s), 5xx, CORS
+  failures and malformed payloads keep the current view, because a provider hiccup must
+  never sign everybody out. An expired cookie is deleted on sight and never checked.
+- **Provider contract** (endpoints in [`_data/accounts.yml`](_data/accounts.yml)): the
+  login entry is `GET /euarne-signin/navi?next=<encodeURIComponent(pathname + search)>`,
+  a top level navigation that the provider answers with a 303 back to this site. The
+  assertion returns `{signedIn:false}` or
+  `{signedIn:true, id, name, avatar, authTime}` with `Access-Control-Allow-Origin`
+  pinned to this origin, `Access-Control-Allow-Credentials: true`, `Vary: Origin` and
+  `Cache-Control: no-store`. `next` stays a path: the provider resolves the origin from
+  its own registry.
+- **The name is user-controlled text.** It is written with `textContent` only
+  ([`assets/js/account.js`](assets/js/account.js)), never `innerHTML`. Control
+  characters and bidi overrides are stripped, the string is capped at 64 graphemes, and
+  ZWNJ/ZWJ are kept so Persian/Hindi and emoji sequences survive. The avatar URL must
+  start with the provider origin; otherwise the entry shows the first letter instead.
+- **CSP**: [`vercel.json`](vercel.json) sends the policy for the whole site. It must keep
+  `connect-src https://accounts.euarne.com` (the assertion) **and**
+  `img-src https://accounts.euarne.com` (the avatar) &mdash; dropping either makes the
+  module fail in a way that looks like a broken image.
+- **Opting a page out**: `account_switch: false` in the front matter (`404.html` and
+  `search/index.html` use it, together with `lang_switch: false`). `?debug=1` prints the
+  current state, with the name masked.
+- Tests: `node script/test-account.js`.
 
 ## :gear: Customization
 
