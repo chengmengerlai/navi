@@ -112,6 +112,13 @@ zh:
     today: 今日
     yesterday: 昨日
 
+  background:
+    label: 随机背景
+    refresh: 换一张
+    wait: 请稍候
+    about: 说明
+    tooltip: 打开这个按钮可以获得第三方网站提供的随机背景，但你的某些信息可能会被第三方网站获取。
+
 zh-TW:
   site_title: Euarne導航 · Euarne-Navi
   updated: 更新於
@@ -233,6 +240,13 @@ zh-TW:
     dalipan: 大力盤
     cilimao: 磁力貓
     comicat: 漫貓
+
+  background:
+    label: 隨機背景
+    refresh: 換一張
+    wait: 請稍候
+    about: 說明
+    tooltip: 打開這個按鈕可以獲得第三方網站提供的隨機背景，但你的某些資訊可能會被第三方網站取得。
 
 en:
   site_title: Euarne-Navi
@@ -358,6 +372,13 @@ en:
     cilimao: Cilimao
     comicat: Comicat
 
+  background:
+    label: Random background
+    refresh: Another one
+    wait: Please wait
+    about: About
+    tooltip: This button loads a random background from a third-party site. Turning it on may let that site collect some of your information.
+
 ja:
   site_title: Euarne-Navi
   updated: 更新
@@ -479,6 +500,13 @@ ja:
     dalipan: 大力盤
     cilimao: 磁力猫
     comicat: 漫猫
+
+  background:
+    label: ランダム背景
+    refresh: 別の画像
+    wait: お待ちください
+    about: 説明
+    tooltip: このボタンをオンにすると、第三者サイトが提供するランダムな背景を読み込みます。その際、あなたの情報の一部がそのサイトに取得される可能性があります。
 
 ko:
   site_title: Euarne-Navi
@@ -602,6 +630,13 @@ ko:
     cilimao: Cilimao
     comicat: Comicat
 
+  background:
+    label: 무작위 배경
+    refresh: 다른 배경
+    wait: 잠시만 기다려 주세요
+    about: 설명
+    tooltip: 이 버튼을 켜면 제3자 사이트가 제공하는 무작위 배경을 불러옵니다. 이 과정에서 일부 정보가 해당 사이트에 수집될 수 있습니다.
+
 fr:
   site_title: Euarne-Navi
   updated: Mis à jour
@@ -723,6 +758,13 @@ fr:
     dalipan: Dalipan
     cilimao: Cilimao
     comicat: Comicat
+
+  background:
+    label: Fond aléatoire
+    refresh: Une autre
+    wait: Veuillez patienter
+    about: À propos
+    tooltip: Ce bouton charge un fond aléatoire fourni par un site tiers. En l'activant, certaines de vos informations peuvent être collectées par ce site.
 
 de:
   site_title: Euarne-Navi
@@ -846,6 +888,13 @@ de:
     cilimao: Cilimao
     comicat: Comicat
 
+  background:
+    label: Zufälliger Hintergrund
+    refresh: Ein anderes
+    wait: Bitte warten
+    about: Info
+    tooltip: Diese Schaltfläche lädt einen zufälligen Hintergrund von einer Website Dritter. Dabei können einige deiner Informationen von dieser Website erfasst werden.
+
 ru:
   site_title: Euarne-Navi
   updated: Обновлено
@@ -968,6 +1017,13 @@ ru:
     cilimao: Cilimao
     comicat: Comicat
 
+  background:
+    label: Случайный фон
+    refresh: Другой фон
+    wait: Подождите
+    about: Описание
+    tooltip: Эта кнопка загружает случайный фон со стороннего сайта. При этом часть ваших данных может быть получена этим сайтом.
+
 el:
   site_title: Euarne-Navi
   updated: Ενημερώθηκε
@@ -1089,3 +1145,11 @@ el:
     dalipan: Dalipan
     cilimao: Cilimao
     comicat: Comicat
+
+  background:
+    label: Τυχαίο φόντο
+    refresh: Άλλο φόντο
+    wait: Περιμένετε
+    about: Πληροφορίες
+    tooltip: Αυτό το κουμπί φορτώνει ένα τυχαίο φόντο από ιστότοπο τρίτου. Ορισμένες πληροφορίες σας ενδέχεται να συλλεχθούν από αυτόν τον ιστότοπο.
+

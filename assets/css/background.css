@@ -1,0 +1,154 @@
+/* background.css - the optional random background on the home page.
+   @see assets/js/background.js  (the picture itself is hotlinked from Wallhaven) */
+
+/* the picture layer -------------------------------------------------------
+   masthead.css paints .masthead:after with a bgN class; here the URL comes from
+   a custom property that background.js sets on the masthead element. Nothing is
+   painted until the visitor switches the feature on. */
+.ui.inverted.masthead.segment:after {
+    /* a scrim on top of the picture keeps the white masthead text readable */
+    background-image: linear-gradient(to bottom,
+        rgba(0, 0, 0, .45) 0%,
+        rgba(0, 0, 0, .12) 28%,
+        rgba(0, 0, 0, .5) 100%),
+        var(--navi-background-image, none);
+}
+.ui.inverted.masthead.segment.zoomed.navi-background-on:after {
+    opacity: .58;
+}
+.ui.inverted.masthead.segment.zoomed.navi-background-on {
+    background-color: var(--navi-background-color, #1B1C1D);
+}
+.ui.inverted.masthead.segment.navi-background-on,
+.ui.inverted.masthead.segment.navi-background-on:after {
+    transition: opacity .6s ease, background-color .6s ease;
+}
+
+/* the control, top right of the masthead ---------------------------------- */
+.navi-background {
+    position: absolute;
+    top: 5.2rem;
+    right: 1.5rem;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    gap: .4em;
+    font-size: 12.5px;
+}
+.navi-background[hidden] {
+    display: none;
+}
+
+.navi-background-toggle,
+.navi-background-help,
+.navi-background-refresh {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .35em;
+    margin: 0;
+    padding: .45em .8em;
+    border: 1px solid rgba(255, 255, 255, .22);
+    border-radius: 999px;
+    background-color: rgba(0, 0, 0, .3);
+    color: rgba(255, 255, 255, .82);
+    font-family: inherit;
+    font-size: 12.5px;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+}
+.navi-background-toggle:hover,
+.navi-background-toggle:focus-visible,
+.navi-background-help:hover,
+.navi-background-help:focus-visible,
+.navi-background-refresh:hover,
+.navi-background-refresh:focus-visible {
+    border-color: rgba(255, 255, 255, .45);
+    background-color: rgba(0, 0, 0, .55);
+    color: #fff;
+    outline: none;
+}
+.navi-background-toggle[aria-pressed="true"] {
+    border-color: transparent;
+    background-color: rgba(255, 255, 255, .92);
+    color: #1B1C1D;
+}
+.navi-background-toggle .icon,
+.navi-background-help .icon,
+.navi-background-refresh .icon {
+    margin: 0;
+}
+
+.navi-background-help {
+    padding: .45em;
+    width: 2em;
+    height: 2em;
+    border-radius: 50%;
+    font-weight: 700;
+}
+
+.navi-background-refresh[hidden] {
+    display: none;
+}
+.navi-background-refresh:disabled {
+    cursor: default;
+    opacity: .6;
+}
+.navi-background-refresh.is-loading .icon {
+    animation: navi-background-spin .9s linear infinite;
+}
+@keyframes navi-background-spin {
+    to { transform: rotate(360deg); }
+}
+.navi-background-refresh .navi-background-count:empty {
+    display: none;
+}
+
+/* the disclosure tooltip, opened by hovering / focusing / tapping the "?" */
+.navi-background-tooltip {
+    position: absolute;
+    top: calc(100% + .5em);
+    right: 0;
+    z-index: 6;
+    width: max-content;
+    max-width: min(19em, calc(100vw - 1.6em));
+    padding: .65em .8em;
+    border: 1px solid rgba(255, 255, 255, .14);
+    border-radius: 6px;
+    background-color: rgba(17, 18, 19, .97);
+    color: rgba(255, 255, 255, .85);
+    font-size: 12px;
+    line-height: 1.65;
+    text-align: left;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-.25em);
+    transition: opacity .15s ease, transform .15s ease, visibility .15s;
+    pointer-events: none;
+}
+.navi-background.is-open .navi-background-tooltip {
+    visibility: visible;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media only screen and (max-width: 767px) {
+    .navi-background {
+        top: 4.2rem;
+        right: .7rem;
+        gap: .3em;
+        font-size: 11.5px;
+    }
+    .navi-background-toggle,
+    .navi-background-refresh {
+        padding: .4em .65em;
+        font-size: 11.5px;
+    }
+    .navi-background-help {
+        padding: .4em;
+        width: 1.85em;
+        height: 1.85em;
+    }
+}

@@ -4,7 +4,7 @@
 
   The language is chosen in this order:
 
-    1. the "euarne_navi_lang" cookie — written only when the visitor picks a
+    1. the "euarne_navi_language" cookie — written only when the visitor picks a
        language in the switcher (or uses ?lang= below), never by an automatic
        redirect, so a wrong guess can not lock anyone in;
     2. the browser language (navigator.languages and friends, Intl locale);
@@ -29,7 +29,10 @@
     <meta name="robots" content="noindex, follow">
     <script>
         (function () {
-            var COOKIE = 'euarne_navi_lang';
+            var COOKIE = 'euarne_navi_language';
+            // The cookie used to be called euarne_navi_lang; keep reading that name
+            // until it expires so a rename does not throw anyone back to English.
+            var LEGACY_COOKIE = 'euarne_navi_lang';
             var routes = {
                 {%- for item in site.data.languages %}
                 {{ item.code | downcase | jsonify }}: {{ item.prefix | append: target_path | relative_url | jsonify }}{% unless forloop.last %},{% endunless %}
@@ -62,17 +65,48 @@
                 return value !== '' && value !== '0' && value.toLowerCase() !== 'false';
             }
 
-            function readPreference() {
+            function cookieByName(name) {
                 try {
                     var parts = document.cookie.split(';');
                     for (var i = 0; i < parts.length; i++) {
                         var entry = parts[i].replace(/^\s+/, '');
-                        if (entry.indexOf(COOKIE + '=') === 0) {
-                            return decodeURIComponent(entry.slice(COOKIE.length + 1));
+                        if (entry.indexOf(name + '=') === 0) {
+                            return decodeURIComponent(entry.slice(name.length + 1));
                         }
                     }
                 } catch (error) {
                     /* no cookie access: fall through to the browser language */
+                }
+                return '';
+            }
+
+            function clearByName(name) {
+                try {
+                    document.cookie = name + '=; Max-Age=0; path=/';
+                } catch (error) {
+                    /* ignore */
+                }
+            }
+
+            function writePreference(code) {
+                try {
+                    document.cookie = COOKIE + '=' + encodeURIComponent(code)
+                        + '; Max-Age=31536000; path=/; SameSite=Lax'
+                        + (location.protocol === 'https:' ? '; Secure' : '');
+                } catch (error) {
+                    /* the cookie is a convenience, never a requirement */
+                }
+            }
+
+            function readPreference() {
+                var current = cookieByName(COOKIE);
+                if (current) return current;
+                var legacy = cookieByName(LEGACY_COOKIE);
+                if (legacy) {
+                    // adopt the old value under the new name, then forget the old one
+                    writePreference(legacy);
+                    clearByName(LEGACY_COOKIE);
+                    return legacy;
                 }
                 return '';
             }
@@ -141,21 +175,12 @@
                     }
                 }
                 if (!code) return;
-                try {
-                    document.cookie = COOKIE + '=' + encodeURIComponent(code)
-                        + '; Max-Age=31536000; path=/; SameSite=Lax'
-                        + (location.protocol === 'https:' ? '; Secure' : '');
-                } catch (error) {
-                    /* the cookie is a convenience, never a requirement */
-                }
+                writePreference(code);
             }
 
             function clearPreference() {
-                try {
-                    document.cookie = COOKIE + '=; Max-Age=0; path=/';
-                } catch (error) {
-                    /* ignore */
-                }
+                clearByName(COOKIE);
+                clearByName(LEGACY_COOKIE);
             }
 
             function withoutParam(search, name) {

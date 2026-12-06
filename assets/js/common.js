@@ -5,7 +5,7 @@
 // write this cookie: otherwise one wrong guess would lock the visitor into that
 // language for a year.
 (function () {
-    var NAME = 'euarne_navi_lang';
+    var NAME = 'euarne_navi_language';
 
     function store(code) {
         try {
@@ -46,7 +46,12 @@
     try {
         function cookieValue() {
             try {
-                var match = (document.cookie || '').match(/(?:^|;\s*)euarne_navi_lang=([^;]*)/);
+                var jar = document.cookie || '';
+                var match = jar.match(/(?:^|;\s*)euarne_navi_language=([^;]*)/);
+                if (!match) {
+                    // the name before it was renamed; read it until it expires
+                    match = jar.match(/(?:^|;\s*)euarne_navi_lang=([^;]*)/);
+                }
                 return match ? decodeURIComponent(match[1]) : '(none)';
             } catch (error) {
                 return '(unreadable)';
@@ -103,7 +108,7 @@
             'navigator.languages : ' + JSON.stringify(navigator.languages || null),
             'navigator.language  : ' + (navigator.language || ''),
             'Intl locale         : ' + locale(),
-            'euarne_navi_lang    : ' + cookieValue(),
+            'euarne_navi_language: ' + cookieValue(),
             'current page lang   : ' + ((window.SITE_LANG && window.SITE_LANG.code) || '(unknown)'),
             'would go to         : ' + wouldGo() + '/  (what "/" picks)',
             'build               : ' + (window.SITE_BUILD || '(unknown)'),

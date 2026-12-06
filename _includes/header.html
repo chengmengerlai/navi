@@ -28,6 +28,18 @@
         </div>
     </div>
     {%- if page.active_key == 'home' -%}
+    <div id="navi-background" class="navi-background" hidden>
+        <button type="button" id="navi-background-toggle" class="navi-background-toggle" aria-pressed="false">
+            <i class="image outline icon"></i><span class="navi-background-label">{{ t.background.label | default: 'Random background' }}</span>
+        </button>
+        <button type="button" id="navi-background-help" class="navi-background-help" aria-expanded="false" aria-label="{{ t.background.about | default: 'About' }}"><i class="question circle outline icon"></i></button>
+        <button type="button" id="navi-background-refresh" class="navi-background-refresh" hidden aria-label="{{ t.background.refresh | default: 'Another one' }}">
+            <i class="redo icon"></i><span id="navi-background-count" class="navi-background-count"></span>
+        </button>
+        <span id="navi-background-tooltip" class="navi-background-tooltip" role="tooltip">{{ t.background.tooltip }}</span>
+    </div>
+    {%- endif -%}
+    {%- if page.active_key == 'home' -%}
         {% include search.html %}
     {%- else -%}
         <div class="ui text container">

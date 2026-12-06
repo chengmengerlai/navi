@@ -164,8 +164,29 @@ if (hasSearchServices) {
     $('#search-services').dropdown();
 }
 
+var SEARCH_COOKIE = 'euarne_navi_previous_used_search_service';
+// It used to be byr_navi_previous_used_search_service; keep reading that name
+// until it expires so the rename does not reset everybody's last engine.
+var LEGACY_SEARCH_COOKIE = 'byr_navi_previous_used_search_service';
+
+function readSearchCookie() {
+    var value = Cookies.get(SEARCH_COOKIE);
+    if (value) return value;
+    var legacy = Cookies.get(LEGACY_SEARCH_COOKIE);
+    if (legacy) {
+        setCookie(SEARCH_COOKIE, legacy);
+        // setCookie() may have stored the old name on the domain, so clear both
+        Cookies.remove(LEGACY_SEARCH_COOKIE, { path: '/' });
+        if (location.hostname === 'navi.euarne.com') {
+            Cookies.remove(LEGACY_SEARCH_COOKIE, { path: '/', domain: 'navi.euarne.com' });
+        }
+        return legacy;
+    }
+    return undefined;
+}
+
 function updateDropdown() {
-    $('#search-services').dropdown('set selected', Cookies.get('byr_navi_previous_used_search_service'));
+    $('#search-services').dropdown('set selected', readSearchCookie());
 };
 
 function setCookie(name, value) {
@@ -190,8 +211,9 @@ function redirect(service, query) {
 
 // initialize previous used search service
 if (hasSearchServices) {
-    if (Cookies.get('byr_navi_previous_used_search_service') === undefined || Cookies.get('byr_navi_previous_used_search_service') === '' || $(`#${Cookies.get('byr_navi_previous_used_search_service')}`).length === 0) {
-        setCookie('byr_navi_previous_used_search_service', $('#search-services').val());
+    var previousService = readSearchCookie();
+    if (previousService === undefined || previousService === '' || $(`#${previousService}`).length === 0) {
+        setCookie(SEARCH_COOKIE, $('#search-services').val());
     } else {
         updateDropdown();
     };
@@ -204,7 +226,7 @@ $('#search-button').click(function () {
     let query = $('#search-query').val();
     query = encodeURIComponent(query);
     if (query) {
-        setCookie('byr_navi_previous_used_search_service', service.val());
+        setCookie(SEARCH_COOKIE, service.val());
         redirect(service, query);
     } else {
         $('#search-div').addClass('error');
@@ -237,7 +259,7 @@ $(window).keyup(function (event) {
         query = encodeURIComponent(query);
         if (query) {
             if ($('#search-query:focus').length > 0) {
-                setCookie('byr_navi_previous_used_search_service', service.val());
+                setCookie(SEARCH_COOKIE, service.val());
                 redirect(service, query);
             } else {
                 $('#search-query').focus().select();
@@ -267,7 +289,7 @@ $('#search-shortcuts .ui.label').each(function () {
         let query = $('#search-query').val();
         query = encodeURIComponent(query);
         if (query) {
-            setCookie('byr_navi_previous_used_search_service', service.val());
+            setCookie(SEARCH_COOKIE, service.val());
             updateDropdown();
             redirect(service, query);
         } else {

@@ -223,10 +223,12 @@ the header (dropdown), in the fixed menu and in the mobile sidebar.
   `analytics_page.html`).
 - Every language has a prefix, including the default one, so `/` is not a page. The
   three legacy paths (`/`, `/customize/`, `/analytics/`) are negotiated in this order:
-  1. the `euarne_navi_lang` cookie — written **only when the visitor picks a language**
+  1. the `euarne_navi_language` cookie — written **only when the visitor picks a language**
      (a click on the switcher, or `?lang=`), never by an automatic redirect, so one
-     wrong guess cannot lock anybody into that language for a year. A stored code that
-     no longer exists in `_data/languages.yml` is ignored and replaced;
+     wrong guess cannot lock anybody into that language for a year. It used to be called
+     `euarne_navi_lang`; that name is still read (and rewritten under the new one) until
+     it expires. A stored code that no longer exists in `_data/languages.yml` is ignored
+     and replaced;
   2. the browser language — `zh*` maps to `/zh-CN/` (any tag with `Hant`, `TW`, `HK`
      or `MO` counts as Traditional), `en`/`ja`/`ko`/`fr`/`de`/`ru`/`el` with any region
      map to that language;
@@ -246,7 +248,7 @@ the header (dropdown), in the fixed menu and in the mobile sidebar.
   Testing helpers: `?lang=zh-CN` forces a language and remembers it (legacy paths
   only), `?lang=auto` forgets the stored choice and detects from the browser (legacy
   paths only), and `?debug=1` — on **any** page, including every `/<prefix>/` one —
-  prints `navigator.languages`, the `euarne_navi_lang` cookie, the current page
+  prints `navigator.languages`, the `euarne_navi_language` cookie, the current page
   language, where `/` would send this visitor and the build stamp (on a legacy path it
   prints the actual target). A value is required: a bare `?debug` and `?debug=0` are
   ignored and the page behaves normally. The click handler lives in
@@ -394,6 +396,22 @@ the home page navigation links and search engines. Everything is stored client-s
   from a supplied logo, the second because Google's cache hands out Taobao's icon for
   it). `style:` and `icon:` are still stored and normalised, but no longer affect links
   (they still drive the search-engine shortcuts).
+- **Random background**: the switch in the top-right corner of the masthead (with the
+  `?` disclosure) puts a Wallhaven wallpaper behind the hero. The list of URLs is baked
+  at build time into `_data/backgrounds.yml` (SFW only, >=1920x1080, each under 900 KB)
+  by `python3 script/build-backgrounds.py`, and embedded as `window.NAVI_BACKGROUNDS`;
+  it is baked because Wallhaven's JSON API sends no CORS header, so a browser can never
+  read the search results itself. The picture, though, is hotlinked straight from
+  `w.wallhaven.cc` (the CDN allows it and caches for 30 days), so no visitor request ever
+  touches this site or a serverless function. Nothing is requested at all until the
+  switch is flipped. State lives in `localStorage` under `euarne_navi_background` &mdash;
+  deliberately *not* in the exported config, which must not freeze a random picture: a
+  wallpaper stays for a day and the refresh button is allowed once a minute. The markup
+  is in [`_includes/header.html`](_includes/header.html), the behaviour in
+  [`assets/js/background.js`](assets/js/background.js) (guarded by
+  `node script/test-background.js`) and the styling in
+  [`assets/css/background.css`](assets/css/background.css). `vercel.json` must keep
+  `https://w.wallhaven.cc` in `img-src`.
 
 Adding a field: extend `normalize()` in `navi-config.js`, then use it in `home.js` /
 `customize.js`. Bump `VERSION` if the shape changes incompatibly.
