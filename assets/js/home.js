@@ -32,6 +32,22 @@ function makeElement(tag, className, text) {
     return node;
 }
 
+// Sprite cell for a link's host, or null when the host has no icon (the tile
+// then shows its first letter). The map is generated with the sprite by
+// script/build-favicons.py and injected as window.NAVI_FAVICONS.
+function faviconCell(url) {
+    var map = window.NAVI_FAVICONS || {};
+    var match = /^https?:\/\/([^/?#]+)/i.exec(url || '');
+    if (!match) return null;
+    var host = match[1].toLowerCase();
+    return Object.prototype.hasOwnProperty.call(map, host) ? map[host] : null;
+}
+
+function firstLetter(text) {
+    var characters = Array.from ? Array.from(text || '') : [];
+    return characters.length ? characters[0] : '';
+}
+
 function renderLinksFromConfig(config) {
     var container = document.getElementById('navi-links');
     if (!container) return;
@@ -42,27 +58,31 @@ function renderLinksFromConfig(config) {
         });
         if (!categories.length) return;
         var sectionNode = makeElement('section', 'navi-link-section');
-        var grid = makeElement('div', 'navi-link-grid');
         categories.forEach(function (category) {
             var group = makeElement('div', 'navi-link-group');
             group.appendChild(makeElement('h2', 'navi-link-group-title', displayName(category)));
-            var chips = makeElement('div', 'navi-link-chips');
+            var tiles = makeElement('div', 'navi-link-tiles');
             category.links.forEach(function (link) {
                 if (link.show === false) return;
-                // No colour classes: every chip looks the same, only the icon
-                // can carry a brand colour. Matches _includes/home_page.html.
-                var chip = makeElement('a', 'navi-link-chip');
-                chip.href = link.url;
-                chip.target = '_blank';
-                chip.rel = 'noopener noreferrer';
-                if (link.icon) chip.appendChild(makeElement('i', link.icon + ' icon'));
-                chip.appendChild(document.createTextNode(displayName(link)));
-                chips.appendChild(chip);
+                var name = displayName(link);
+                // Same markup as _includes/home_page.html: sprite icon when the
+                // host is in the map, first letter otherwise. No colour classes.
+                var tile = makeElement('a', 'navi-link-tile');
+                tile.href = link.url;
+                tile.target = '_blank';
+                tile.rel = 'noopener noreferrer';
+                var cell = faviconCell(link.url);
+                if (cell === null) {
+                    tile.appendChild(makeElement('span', 'navi-tile-icon navi-tile-icon--letter', firstLetter(name)));
+                } else {
+                    tile.appendChild(makeElement('span', 'navi-tile-icon fav-' + cell));
+                }
+                tile.appendChild(makeElement('span', 'navi-tile-name', name));
+                tiles.appendChild(tile);
             });
-            group.appendChild(chips);
-            grid.appendChild(group);
+            group.appendChild(tiles);
+            sectionNode.appendChild(group);
         });
-        sectionNode.appendChild(grid);
         container.appendChild(sectionNode);
     });
 }

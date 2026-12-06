@@ -65,104 +65,120 @@
 }
 
 /* link wall ---------------------------------------------------------------
-   One section per entry in _data/links.yml, one column per category, one
-   uniform chip per link. Colours were dropped on purpose: only the optional
-   Fomantic icon carries brand colour. Everything is scoped to #navi-links so
-   the search shortcuts (which still use Fomantic labels) keep their styling. */
+   One section per entry in _data/links.yml, one bordered group per category.
+   The group header keeps the old grey box (Fomantic's top attached label
+   look), the body holds the icon tiles. Icons come from images/favicons.png
+   (see assets/css/favicons.css); a host without an icon shows its first
+   letter. Everything is scoped to #navi-links. */
+#navi-links {
+    max-width: 1127px;
+    margin: 0 auto;
+    padding: 2.5em 1em;
+}
+
 #navi-links .navi-link-section {
-    padding: 0;
+    display: grid;
+    gap: 1.25em;
 }
 
 #navi-links .navi-link-section + .navi-link-section {
+    margin-top: 1.25em;
+    padding-top: 1.25em;
     border-top: 1px solid rgba(34, 36, 38, .1);
 }
 
-#navi-links .navi-link-grid {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 2.5em;
-    max-width: 1127px;
-    margin: 0 auto;
-    padding: 3em 1em;
-}
-
 #navi-links .navi-link-group {
-    flex: 1 1 0;
-    min-width: 12em;
+    border: 1px solid rgba(34, 36, 38, .15);
+    border-radius: .28571429rem;
+    background-color: #FFF;
+    overflow: hidden;
 }
 
+/* the old grey category box */
 #navi-links .navi-link-group-title {
-    margin: 0 0 1em;
-    padding-bottom: .75em;
-    border-bottom: 1px solid rgba(34, 36, 38, .1);
-    font-size: 14px;
-    font-weight: 600;
+    margin: 0;
+    padding: .7em 1em;
+    background-color: #E8E8E8;
+    color: rgba(0, 0, 0, .6);
+    font-size: 12px;
+    font-weight: 700;
     line-height: 1.2;
-    color: rgba(0, 0, 0, .62);
+    text-align: center;
     letter-spacing: .02em;
 }
 
-#navi-links .navi-link-chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
+#navi-links .navi-link-tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(6.6em, 1fr));
+    gap: .6em;
+    padding: 1em;
 }
 
-#navi-links .navi-link-chip {
-    display: inline-flex;
+#navi-links .navi-link-tile {
+    display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 8px;
-    height: 36px;
-    padding: 0 13px;
-    border: 1px solid rgba(34, 36, 38, .15);
+    justify-content: flex-start;
+    gap: .45em;
+    min-height: 84px;
+    padding: .8em .4em .65em;
+    border: 1px solid rgba(34, 36, 38, .1);
     border-radius: 6px;
     background-color: #FFF;
-    color: rgba(0, 0, 0, .78);
-    font-size: 14px;
-    line-height: 1;
-    white-space: nowrap;
     text-decoration: none;
     transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease;
 }
 
-#navi-links .navi-link-chip:hover,
-#navi-links .navi-link-chip:focus-visible {
-    border-color: rgba(34, 36, 38, .32);
-    box-shadow: 0 2px 6px rgba(0, 0, 0, .07);
-    color: rgba(0, 0, 0, .9);
+#navi-links .navi-link-tile:hover,
+#navi-links .navi-link-tile:focus-visible {
+    border-color: rgba(34, 36, 38, .3);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .07);
     transform: translateY(-1px);
 }
 
-#navi-links .navi-link-chip:focus-visible {
+#navi-links .navi-link-tile:focus-visible {
     outline: 2px solid rgba(33, 133, 208, .5);
     outline-offset: 1px;
 }
 
-#navi-links .navi-link-chip i.icon {
-    width: 17px;
-    margin: 0;
-    font-size: 17px;
-    text-align: center;
-    opacity: .9;
+#navi-links .navi-tile-icon {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background-color: #F2F3F5;
+    color: #5B6570;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1;
+    text-transform: uppercase;
 }
 
-@media only screen and (max-width: 991px) {
-    #navi-links .navi-link-grid {
-        gap: 2em;
-        padding: 2.5em 1em;
-    }
+#navi-links .navi-tile-name {
+    max-width: 100%;
+    font-size: 13px;
+    line-height: 1.3;
+    color: rgba(0, 0, 0, .76);
+    text-align: center;
+    overflow-wrap: anywhere;
 }
 
 @media only screen and (max-width: 767px) {
-    #navi-links .navi-link-grid {
-        gap: 1.75em;
-        padding: 2em 1em;
+    #navi-links {
+        padding: 2em .75em;
     }
-    #navi-links .navi-link-group {
-        flex-basis: 100%;
+    #navi-links .navi-link-tiles {
+        grid-template-columns: repeat(auto-fill, minmax(6.2em, 1fr));
+        gap: .5em;
+        padding: .8em;
     }
-    #navi-links .navi-link-chip {
-        height: 40px;
-        font-size: 15px;
+    #navi-links .navi-link-tile {
+        min-height: 88px;
+    }
+    #navi-links .navi-tile-name {
+        font-size: 12.5px;
     }
 }

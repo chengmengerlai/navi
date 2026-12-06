@@ -372,14 +372,20 @@ the home page navigation links and search engines. Everything is stored client-s
   no-JS fallback; when a stored config exists, [`home.js`](assets/js/home.js)
   re-renders the links and the search engines from it before binding any handlers.
 - **Link wall**: `_includes/home_page.html` emits one `section.navi-link-section` per
-  entry in `_data/links.yml`, one `.navi-link-group` per category (an `h2` title plus a
-  chip list) and one `.navi-link-chip` per link. `home.js` rebuilds exactly that markup
+  entry in `_data/links.yml`, one `.navi-link-group` per category (the old grey
+  `ui top attached label` box, now a plain `h2` styled the same way) and one
+  `.navi-link-tile` per link (34px icon + name). `home.js` rebuilds exactly that markup
   from a stored config &mdash; change both together; `node script/test-home.js` guards
-  the JS side. Chips share one height and are colourless on purpose, so the only
-  per-link styling left is the optional `icon:` field (a Fomantic icon name); `style:`
-  is still stored and normalised but no longer colours links (it still colours the
-  search-engine shortcuts). The rules live in [`assets/css/home.css`](assets/css/home.css)
-  and are scoped to `#navi-links` so the search widget keeps its Fomantic labels.
+  the JS side.
+- **Favicons**: the tile icon comes from one sprite, `images/favicons.png`, mapped by
+  host in `_data/favicons.yml` (`window.NAVI_FAVICONS` for the JS path) and positioned
+  by the generated `assets/css/favicons.css`. Hosts without an icon render their first
+  letter instead (`navi-tile-icon--letter`), so nothing breaks when a site is down. All
+  three artifacts are generated and committed &mdash; rebuild them with
+  `python3 script/build-favicons.py` (needs Pillow, and network access) whenever links
+  are added or removed; the site build itself needs neither. `style:` and `icon:` are
+  still stored and normalised, but no longer affect links (they still drive the
+  search-engine shortcuts).
 
 Adding a field: extend `normalize()` in `navi-config.js`, then use it in `home.js` /
 `customize.js`. Bump `VERSION` if the shape changes incompatibly.

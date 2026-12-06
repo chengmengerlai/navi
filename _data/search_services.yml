@@ -72,7 +72,7 @@
 
 - id: ieeexplore
   name: IEEE Xplore
-  url: http://ieeexplore.ieee.org/search/searchresult.jsp?queryText={query}
+  url: https://ieeexplore.ieee.org/search/searchresult.jsp?queryText={query}
   shortcut:
     icon: atom blue inverted
     style: black
@@ -142,38 +142,11 @@
     style: black
     show: true
 
-- id: newzmz
-  name: NEW字幕组
-  url: https://newzmz.com/tvslist.html?keyword={query}
-  shortcut:
-    icon: closed captioning inverted
-    style: black
-    show: false
-
 - id: fkdy
   name: 影视
   url: https://ifkdy.com/?q={query}
   shortcut:
     icon: film orange inverted
-    style: black
-    show: false
-
-- id: painku
-  name: 片库
-  url: https://pianku.tv/s/{query}.html
-  transcode:
-    from: '%'
-    to: '_'
-  shortcut:
-    icon: film blue inverted
-    style: black
-    show: false
-
-- id: yyetss
-  name: 人人影视
-  url: https://www.yyets.com/?s={query}
-  shortcut:
-    icon: film blue inverted
     style: black
     show: false
 
@@ -185,17 +158,9 @@
     style: black
     show: false
 
-- id: wangpan
-  name: 58网盘
-  url: https://www.58wangpan.com/search/kw{query}
-  shortcut:
-    icon: cloud download alternate green inverted
-    style: black
-    show: false
-
 - id: cilimao
   name: 磁力猫
-  url: https://cilimao.space/search?word={query}
+  url: https://cilimao.blog/search?word={query}
   shortcut:
     icon: magnet yellow inverted
     style: black

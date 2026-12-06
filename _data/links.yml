@@ -224,7 +224,7 @@
         zh-TW: 彩雲天氣
       icon: cloud olive
       style: basic
-      url: http://caiyunapp.com/map
+      url: https://caiyunapp.com/map
 
     - name: 天眼查
       names:
@@ -514,31 +514,6 @@
       style: basic
       url: https://movie.douban.com/
 
-    - name: 人人影视
-      names:
-        en: YYeTs
-        zh-TW: 人人影視
-      style: blue
-      url: https://www.yyets.com/
-
-    - name: NEW
-      style: basic
-      url: https://newzmz.com/tvslist.html
-
-    - name: 弯弯
-      names:
-        en: Wanwan Subs
-        zh-TW: 彎彎
-      style: blue
-      url: http://wanwansub.com/node/139
-
-    - name: 樱花动漫
-      names:
-        en: Sakura Anime
-        zh-TW: 櫻花動漫
-      style: red
-      url: https://www.yhdmp.net/
-
     # - name: 电波
     #   style: basic
     #   url: http://dbfansub.com/
@@ -548,18 +523,7 @@
         en: Zhuzhu
         zh-TW: 豬豬
       style: purple
-      url: http://www.zzrbl.com/
-
-    - name: TNH
-      style: basic
-      url: https://www.tokyonothot.com/
-
-    - name: 追新番
-      names:
-        en: ZhuiXinFan
-        zh-TW: 追新番
-      style: yellow
-      url: http://www.zhuixinfan.com/
+      url: https://www.zzrbl.com/
 
     # - name: 幻樱
     #   style: pink
@@ -574,6 +538,31 @@
         ru: Douyu
       style: orange
       url: https://douyu.com/
+
+    - name: 琉璃神社
+      names:
+        en: Hacg
+        zh-TW: 琉璃神社
+      url: https://www.hacg.me/
+
+    - name: 动漫花园
+      names:
+        en: DMHY
+        zh-TW: 動漫花園
+      url: https://dmhy.org/
+
+    - name: 樱花动漫
+      names:
+        en: Sakura Anime
+        zh-TW: 櫻花動漫
+      url: https://yinghuadongman.me/
+
+    - name: 番组百科
+      names:
+        en: AniBK
+        zh-TW: 番組百科
+      url: https://www.anibk.com/
+
 
 - categories:
   - name: 实用软件
@@ -666,13 +655,6 @@
       style: basic
       url: https://news.google.com/
 
-    - name: 小鸡词典 
-      names:
-        en: Jikipedia
-        zh-TW: 小雞詞典
-      style: basic
-      url: https://jikipedia.com/
-    
     - name: 萌娘百科
       names:
         en: Moegirlpedia

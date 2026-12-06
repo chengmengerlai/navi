@@ -1,27 +1,32 @@
 {%- include i18n.html -%}
 {%- comment -%}
-  The link wall. One <section> per entry in _data/links.yml, one group per
-  category, one chip per link. Chips are deliberately colourless and share one
-  height; the only per-link styling left is the optional Fomantic icon
-  (`icon:` in the data file). See README "Home links".
+  The link wall. One <section> per entry in _data/links.yml, one group (grey
+  header + tiles) per category, one tile per link. The tile icon comes from the
+  generated sprite (images/favicons.png, mapped by host in _data/favicons.yml);
+  hosts without an icon fall back to their first letter. Rebuild the sprite with
+  script/build-favicons.py, see README "Home links".
 {%- endcomment -%}
 <div id="navi-links">
 {%- for section in site.data.links -%}
     <section class="navi-link-section">
-        <div class="navi-link-grid">
-            {%- for category in section.categories -%}
-                {%- comment -%} Localized names live in the "names:" map; the base
-                "name" is Simplified Chinese, so zh always uses it. {%- endcomment -%}
-                {%- assign category_name = category.name -%}
-                {%- if lang != 'zh' -%}{%- assign category_name = category.names[lang] | default: category.names.en | default: category.name -%}{%- endif -%}
-                <div class="navi-link-group">
-                    <h2 class="navi-link-group-title">{{ category_name }}</h2>
-                    <div class="navi-link-chips">
-                        {%- for link in category.links -%}{%- assign link_name = link.name -%}{%- if lang != 'zh' -%}{%- assign link_name = link.names[lang] | default: link.names.en | default: link.name -%}{%- endif -%}<a class="navi-link-chip" href="{{ link.url }}" target="_blank" rel="noopener noreferrer">{% if link.icon %}<i class="{{ link.icon }} icon"></i>{% endif %}{{ link_name }}</a>{%- endfor -%}
-                    </div>
+        {%- for category in section.categories -%}
+            {%- comment -%} Localized names live in the "names:" map; the base
+            "name" is Simplified Chinese, so zh always uses it. {%- endcomment -%}
+            {%- assign category_name = category.name -%}
+            {%- if lang != 'zh' -%}{%- assign category_name = category.names[lang] | default: category.names.en | default: category.name -%}{%- endif -%}
+            <div class="navi-link-group">
+                <h2 class="navi-link-group-title">{{ category_name }}</h2>
+                <div class="navi-link-tiles">
+                    {%- for link in category.links -%}
+                        {%- assign link_name = link.name -%}
+                        {%- if lang != 'zh' -%}{%- assign link_name = link.names[lang] | default: link.names.en | default: link.name -%}{%- endif -%}
+                        {%- assign host = link.url | split: '//' | last | split: '/' | first | downcase -%}
+                        {%- assign cell = site.data.favicons[host] -%}
+                        <a class="navi-link-tile" href="{{ link.url }}" target="_blank" rel="noopener noreferrer">{%- if cell == nil -%}<span class="navi-tile-icon navi-tile-icon--letter">{{ link_name | slice: 0 }}</span>{%- else -%}<span class="navi-tile-icon fav-{{ cell }}"></span>{%- endif -%}<span class="navi-tile-name">{{ link_name }}</span></a>
+                    {%- endfor -%}
                 </div>
-            {%- endfor -%}
-        </div>
+            </div>
+        {%- endfor -%}
     </section>
 {%- endfor -%}
 </div>
