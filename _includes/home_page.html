@@ -1,23 +1,27 @@
 {%- include i18n.html -%}
+{%- comment -%}
+  The link wall. One <section> per entry in _data/links.yml, one group per
+  category, one chip per link. Chips are deliberately colourless and share one
+  height; the only per-link styling left is the optional Fomantic icon
+  (`icon:` in the data file). See README "Home links".
+{%- endcomment -%}
 <div id="navi-links">
 {%- for section in site.data.links -%}
-    <div class="ui vertical stripe links segment">
-        <div class="ui equal width stackable internally celled grid">
-            <div class="center aligned row">
-                {%- for category in section.categories -%}
-                    {%- comment -%} Localized names live in the "names:" map; the base
-                    "name" is Simplified Chinese, so zh always uses it. {%- endcomment -%}
-                    {%- assign category_name = category.name -%}
-                    {%- if lang != 'zh' -%}{%- assign category_name = category.names[lang] | default: category.names.en | default: category.name -%}{%- endif -%}
-                    <div class="links column">
-                        <div class="ui mini top attached label">{{ category_name }}</div>
-                        <div class="ui mini labels">
-                            {% for link in category.links %}{% assign link_name = link.name %}{% if lang != 'zh' %}{% assign link_name = link.names[lang] | default: link.names.en | default: link.name %}{% endif %}<a class="ui mini {{ link.style }} label" href="{{ link.url }}" target="_blank">{% if link.icon %}<i class="{{ link.icon }} icon"></i>{% endif %}{{ link_name }}</a>{% endfor %}
-                        </div>
+    <section class="navi-link-section">
+        <div class="navi-link-grid">
+            {%- for category in section.categories -%}
+                {%- comment -%} Localized names live in the "names:" map; the base
+                "name" is Simplified Chinese, so zh always uses it. {%- endcomment -%}
+                {%- assign category_name = category.name -%}
+                {%- if lang != 'zh' -%}{%- assign category_name = category.names[lang] | default: category.names.en | default: category.name -%}{%- endif -%}
+                <div class="navi-link-group">
+                    <h2 class="navi-link-group-title">{{ category_name }}</h2>
+                    <div class="navi-link-chips">
+                        {%- for link in category.links -%}{%- assign link_name = link.name -%}{%- if lang != 'zh' -%}{%- assign link_name = link.names[lang] | default: link.names.en | default: link.name -%}{%- endif -%}<a class="navi-link-chip" href="{{ link.url }}" target="_blank" rel="noopener noreferrer">{% if link.icon %}<i class="{{ link.icon }} icon"></i>{% endif %}{{ link_name }}</a>{%- endfor -%}
                     </div>
-                {%- endfor -%}
-            </div>
+                </div>
+            {%- endfor -%}
         </div>
-    </div>
+    </section>
 {%- endfor -%}
 </div>

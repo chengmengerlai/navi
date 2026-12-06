@@ -41,29 +41,29 @@ function renderLinksFromConfig(config) {
             return category.links.some(function (link) { return link.show !== false; });
         });
         if (!categories.length) return;
-        var segment = makeElement('div', 'ui vertical stripe links segment');
-        var grid = makeElement('div', 'ui equal width stackable internally celled grid');
-        var row = makeElement('div', 'center aligned row');
+        var sectionNode = makeElement('section', 'navi-link-section');
+        var grid = makeElement('div', 'navi-link-grid');
         categories.forEach(function (category) {
-            var column = makeElement('div', 'links column');
-            column.appendChild(makeElement('div', 'ui mini top attached label', displayName(category)));
-            var labels = makeElement('div', 'ui mini labels');
+            var group = makeElement('div', 'navi-link-group');
+            group.appendChild(makeElement('h2', 'navi-link-group-title', displayName(category)));
+            var chips = makeElement('div', 'navi-link-chips');
             category.links.forEach(function (link) {
                 if (link.show === false) return;
-                var anchor = makeElement('a', 'ui mini ' + (link.style || 'basic') + ' label');
-                anchor.href = link.url;
-                anchor.target = '_blank';
-                anchor.rel = 'noopener noreferrer';
-                if (link.icon) anchor.appendChild(makeElement('i', link.icon + ' icon'));
-                anchor.appendChild(document.createTextNode(displayName(link)));
-                labels.appendChild(anchor);
+                // No colour classes: every chip looks the same, only the icon
+                // can carry a brand colour. Matches _includes/home_page.html.
+                var chip = makeElement('a', 'navi-link-chip');
+                chip.href = link.url;
+                chip.target = '_blank';
+                chip.rel = 'noopener noreferrer';
+                if (link.icon) chip.appendChild(makeElement('i', link.icon + ' icon'));
+                chip.appendChild(document.createTextNode(displayName(link)));
+                chips.appendChild(chip);
             });
-            column.appendChild(labels);
-            row.appendChild(column);
+            group.appendChild(chips);
+            grid.appendChild(group);
         });
-        grid.appendChild(row);
-        segment.appendChild(grid);
-        container.appendChild(segment);
+        sectionNode.appendChild(grid);
+        container.appendChild(sectionNode);
     });
 }
 

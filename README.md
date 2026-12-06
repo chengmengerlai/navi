@@ -371,6 +371,15 @@ the home page navigation links and search engines. Everything is stored client-s
 - **Rendering**: the home page is rendered server-side from the data files as a
   no-JS fallback; when a stored config exists, [`home.js`](assets/js/home.js)
   re-renders the links and the search engines from it before binding any handlers.
+- **Link wall**: `_includes/home_page.html` emits one `section.navi-link-section` per
+  entry in `_data/links.yml`, one `.navi-link-group` per category (an `h2` title plus a
+  chip list) and one `.navi-link-chip` per link. `home.js` rebuilds exactly that markup
+  from a stored config &mdash; change both together; `node script/test-home.js` guards
+  the JS side. Chips share one height and are colourless on purpose, so the only
+  per-link styling left is the optional `icon:` field (a Fomantic icon name); `style:`
+  is still stored and normalised but no longer colours links (it still colours the
+  search-engine shortcuts). The rules live in [`assets/css/home.css`](assets/css/home.css)
+  and are scoped to `#navi-links` so the search widget keeps its Fomantic labels.
 
 Adding a field: extend `normalize()` in `navi-config.js`, then use it in `home.js` /
 `customize.js`. Bump `VERSION` if the shape changes incompatibly.

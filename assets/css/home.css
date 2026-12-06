@@ -63,3 +63,106 @@
         font-size: 1.5em;
     }
 }
+
+/* link wall ---------------------------------------------------------------
+   One section per entry in _data/links.yml, one column per category, one
+   uniform chip per link. Colours were dropped on purpose: only the optional
+   Fomantic icon carries brand colour. Everything is scoped to #navi-links so
+   the search shortcuts (which still use Fomantic labels) keep their styling. */
+#navi-links .navi-link-section {
+    padding: 0;
+}
+
+#navi-links .navi-link-section + .navi-link-section {
+    border-top: 1px solid rgba(34, 36, 38, .1);
+}
+
+#navi-links .navi-link-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2.5em;
+    max-width: 1127px;
+    margin: 0 auto;
+    padding: 3em 1em;
+}
+
+#navi-links .navi-link-group {
+    flex: 1 1 0;
+    min-width: 12em;
+}
+
+#navi-links .navi-link-group-title {
+    margin: 0 0 1em;
+    padding-bottom: .75em;
+    border-bottom: 1px solid rgba(34, 36, 38, .1);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: rgba(0, 0, 0, .62);
+    letter-spacing: .02em;
+}
+
+#navi-links .navi-link-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+#navi-links .navi-link-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 36px;
+    padding: 0 13px;
+    border: 1px solid rgba(34, 36, 38, .15);
+    border-radius: 6px;
+    background-color: #FFF;
+    color: rgba(0, 0, 0, .78);
+    font-size: 14px;
+    line-height: 1;
+    white-space: nowrap;
+    text-decoration: none;
+    transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease;
+}
+
+#navi-links .navi-link-chip:hover,
+#navi-links .navi-link-chip:focus-visible {
+    border-color: rgba(34, 36, 38, .32);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .07);
+    color: rgba(0, 0, 0, .9);
+    transform: translateY(-1px);
+}
+
+#navi-links .navi-link-chip:focus-visible {
+    outline: 2px solid rgba(33, 133, 208, .5);
+    outline-offset: 1px;
+}
+
+#navi-links .navi-link-chip i.icon {
+    width: 17px;
+    margin: 0;
+    font-size: 17px;
+    text-align: center;
+    opacity: .9;
+}
+
+@media only screen and (max-width: 991px) {
+    #navi-links .navi-link-grid {
+        gap: 2em;
+        padding: 2.5em 1em;
+    }
+}
+
+@media only screen and (max-width: 767px) {
+    #navi-links .navi-link-grid {
+        gap: 1.75em;
+        padding: 2em 1em;
+    }
+    #navi-links .navi-link-group {
+        flex-basis: 100%;
+    }
+    #navi-links .navi-link-chip {
+        height: 40px;
+        font-size: 15px;
+    }
+}
