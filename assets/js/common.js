@@ -152,8 +152,8 @@ $(document).ready(function () {
     $('.language-switch').dropdown({ on: 'click' });
 });
 
-// masthead background
-$('.ui.inverted.masthead.segment').addClass(`bg${Math.ceil(Math.random() * 14)}`).removeClass('zoomed');
+// masthead background: images/backgrounds/1-16.jpg, styled by masthead.css
+$('.ui.inverted.masthead.segment').addClass(`bg${Math.floor(Math.random() * 16) + 1}`).removeClass('zoomed');
 
 // footer counters (data comes from /api/analytics, see api/analytics.js)
 var analyticsAPI = $('meta[name=analytics_api]').attr('content') || '/api/analytics';

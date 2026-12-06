@@ -396,12 +396,23 @@ the home page navigation links and search engines. Everything is stored client-s
   from a supplied logo, the second because Google's cache hands out Taobao's icon for
   it). `style:` and `icon:` are still stored and normalised, but no longer affect links
   (they still drive the search-engine shortcuts).
+- **Brand images**: `images/logo-white.svg` is the mark for dark surfaces (the masthead,
+  the mobile sidebar, the big logo above the search box); `images/logo-dark.svg` is a
+  darkened variant of the same artwork for the white `ui top fixed menu` that drops in
+  once the masthead scrolls away &mdash; the two are deliberately different files, so
+  replace both together. `logo.png` is referenced only by `logo:` in `_config.yml`, which
+  `jekyll-seo-tag` turns into the JSON-LD publisher logo; the `image:` key next to it does
+  nothing (the plugin only reads a page-level `image`), so the site has no `og:image`.
+  There are no JPEG copies of the mark &mdash; the build serves the SVG and the PNG as they
+  are. `node script/test-assets.js` guards the three marks and the masthead picture pool.
 - **Random background**: the switch in the top-right corner of the masthead (with the
   `?` disclosure) puts a Wallhaven wallpaper behind the hero. Without it the hero keeps
   the local picture that [`common.js`](assets/js/common.js) has always picked
   (`images/backgrounds/N.jpg` via a `bgN` class); while the switch is on,
   [`background.css`](assets/css/background.css) overrides that layer &mdash; it must stay
-  linked *after* `masthead.css`, because both rules have the same specificity. The pool is
+  linked *after* `masthead.css`, because both rules have the same specificity. The local
+  pool is `images/backgrounds/1-16.jpg`: one `bgN` rule per file in `masthead.css` and a
+  matching range in `common.js`, so add a picture to both places or neither. The pool is
   baked at build time into `_data/backgrounds.yml` by
   `python3 script/build-backgrounds.py`: SFW only, >=1920x1080, 16:9, each under 900 KB,
   in four commented groups (100 landscape photographs, 40 anime girls, 40 anime "moe",
