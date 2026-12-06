@@ -22,6 +22,13 @@ zh:
     signed_in: 已登录
     signed_out_title: 你还未登录
     signed_out_hint: 请通过以下链接登录
+    beta: Beta 功能
+    notice: 温馨提示
+    warnings:
+      - 登录功能仍处于测试与迭代研发阶段。
+      - 目前登录没有实际作用：不登录也能使用本站的全部功能。
+      - 后续会逐步加入面向登录用户的功能，届时会在此页面说明。
+      - 登录只用于显示头像和昵称，本站不会获取你的邮箱、密码或其他账户信息。
 
   search:
     placeholder: 立即搜索
@@ -120,6 +127,13 @@ zh-TW:
     signed_in: 已登入
     signed_out_title: 你還未登入
     signed_out_hint: 請透過以下連結登入
+    beta: Beta 功能
+    notice: 溫馨提示
+    warnings:
+      - 登入功能仍處於測試與迭代研發階段。
+      - 目前登入沒有實際作用：不登入也能使用本站的全部功能。
+      - 後續會逐步加入面向登入使用者的功能，屆時會在此頁面說明。
+      - 登入只用於顯示頭像和暱稱，本站不會取得你的電子郵件、密碼或其他帳戶資訊。
 
   search:
     placeholder: 立即搜尋
@@ -239,6 +253,13 @@ en:
     signed_in: Signed in
     signed_out_title: You are not signed in
     signed_out_hint: Sign in with the link below
+    beta: Beta Feature
+    notice: Notice
+    warnings:
+      - Signing in is still in beta and under active development.
+      - It has no effect yet — every feature works whether you are signed in or not.
+      - Features for signed-in visitors will be added gradually and announced on this page.
+      - Sign-in only shows your avatar and name here; the site never reads your email, password or other account data.
 
   search:
     placeholder: Search now
@@ -360,6 +381,13 @@ ja:
     signed_in: ログイン中
     signed_out_title: ログインしていません
     signed_out_hint: 以下のリンクからログインしてください
+    beta: ベータ版
+    notice: ご注意
+    warnings:
+      - ログイン機能はテストと改善を重ねている段階です。
+      - 現時点でログインに実用的な意味はありません。ログインしていなくてもすべての機能を利用できます。
+      - 今後、ログイン利用者向けの機能を順次追加し、このページでお知らせします。
+      - ログインはアイコンと名前の表示にのみ使われます。メールアドレスやパスワードなどのアカウント情報を取得することはありません。
 
   search:
     placeholder: 今すぐ検索
@@ -479,6 +507,13 @@ ko:
     signed_in: 로그인됨
     signed_out_title: 로그인하지 않았습니다
     signed_out_hint: 아래 링크에서 로그인하세요
+    beta: 베타 기능
+    notice: 안내
+    warnings:
+      - 로그인 기능은 아직 테스트와 개선을 거치는 단계입니다.
+      - 현재 로그인은 실질적인 기능이 없습니다. 로그인하지 않아도 모든 기능을 사용할 수 있습니다.
+      - 로그인 사용자를 위한 기능은 앞으로 차례로 추가되며, 이 페이지에서 안내합니다.
+      - 로그인은 프로필 사진과 이름을 표시하는 데에만 사용되며, 이메일이나 비밀번호 등 계정 정보를 가져오지 않습니다.
 
   search:
     placeholder: 지금 검색
@@ -598,6 +633,13 @@ fr:
     signed_in: Connecté
     signed_out_title: Vous n'êtes pas connecté
     signed_out_hint: Connectez-vous via le lien ci-dessous
+    beta: Fonctionnalité bêta
+    notice: Remarque
+    warnings:
+      - La connexion est encore en phase de test et d'amélioration.
+      - Se connecter n'a pour l'instant aucun effet ; toutes les fonctions restent accessibles sans compte.
+      - Des fonctions réservées aux visiteurs connectés seront ajoutées progressivement et annoncées sur cette page.
+      - La connexion ne sert qu'à afficher votre avatar et votre nom ; le site ne lit ni votre adresse e-mail, ni votre mot de passe, ni aucune autre donnée de compte.
 
   search:
     placeholder: Rechercher
@@ -717,6 +759,13 @@ de:
     signed_in: Angemeldet
     signed_out_title: Sie sind nicht angemeldet
     signed_out_hint: Melden Sie sich über den folgenden Link an
+    beta: Beta-Funktion
+    notice: Hinweis
+    warnings:
+      - Die Anmeldung befindet sich noch in der Test- und Entwicklungsphase.
+      - Die Anmeldung hat derzeit keine praktische Wirkung — alle Funktionen stehen auch ohne Anmeldung zur Verfügung.
+      - Funktionen für angemeldete Besucher werden nach und nach ergänzt und auf dieser Seite angekündigt.
+      - Die Anmeldung dient nur der Anzeige von Avatar und Namen; die Website liest weder E-Mail-Adresse noch Passwort oder andere Kontodaten.
 
   search:
     placeholder: Jetzt suchen
@@ -836,6 +885,13 @@ ru:
     signed_in: Вы вошли
     signed_out_title: Вы не вошли в систему
     signed_out_hint: Войдите по ссылке ниже
+    beta: Бета-функция
+    notice: Внимание
+    warnings:
+      - Вход пока находится в стадии тестирования и доработки.
+      - Сейчас вход ничего не меняет — все функции доступны и без него.
+      - Функции для вошедших пользователей будут появляться постепенно, о них сообщим на этой странице.
+      - Вход используется только для показа аватара и имени; сайт не читает вашу почту, пароль и другие данные аккаунта.
 
   search:
     placeholder: Искать
@@ -955,6 +1011,13 @@ el:
     signed_in: Συνδεδεμένος
     signed_out_title: Δεν έχετε συνδεθεί
     signed_out_hint: Συνδεθείτε από τον παρακάτω σύνδεσμο
+    beta: Λειτουργία beta
+    notice: Σημείωση
+    warnings:
+      - Η σύνδεση βρίσκεται ακόμη σε δοκιμαστικό στάδιο και εξελίσσεται.
+      - Προς το παρόν η σύνδεση δεν έχει πρακτική χρήση — όλες οι λειτουργίες είναι διαθέσιμες και χωρίς αυτήν.
+      - Λειτουργίες για συνδεδεμένους χρήστες θα προστίθενται σταδιακά και θα ανακοινώνονται σε αυτή τη σελίδα.
+      - Η σύνδεση χρησιμοποιείται μόνο για την εμφάνιση avatar και ονόματος· ο ιστότοπος δεν διαβάζει email, κωδικό ή άλλα στοιχεία λογαριασμού.
 
   search:
     placeholder: Αναζήτηση τώρα

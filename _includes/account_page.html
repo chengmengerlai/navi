@@ -11,6 +11,12 @@
 {%- assign account_next = lang_prefix | append: page_path -%}
 <div class="ui vertical stripe segment">
     <div class="ui container">
+        <div class="ui warning message">
+            <div class="header">{{ t.account.notice }}</div>
+            <ul>
+                {% for warning in t.account.warnings %}<li>{{ warning }}</li>{% endfor %}
+            </ul>
+        </div>
         <div class="account-card account-entry" data-account-state="out">
             <div class="account-user">
                 <span class="account-face"></span>

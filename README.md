@@ -342,6 +342,12 @@ state and never stores a credential.
   `account.signed_in` status line; signed out it shows the guest icon, "you are not
   signed in" and the sign-in button. The name in the header links to it. Copy lives in
   `account.signed_out_title` / `account.signed_out_hint`.
+- **Beta label and notice**: the masthead carries the same orange `account.beta` label
+  `/customize/` uses, and the page opens with a `ui warning message` built from
+  `account.notice` + `account.warnings` (an array, like `customize.warnings`). The copy
+  says sign-in has no effect yet &mdash; every feature works signed out &mdash; and that
+  linked-only features will be announced here, so the module never promises something it
+  does not do. Remove the message and the label once the feature earns them.
 - Tests: `node script/test-account.js`.
 
 ## :gear: Customization
