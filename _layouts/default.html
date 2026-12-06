@@ -34,7 +34,16 @@
     <script>window.NAVI_FAVICONS = {{ site.data.favicons | jsonify }};</script>
     <script>window.NAVI_BACKGROUNDS = {{ site.data.backgrounds | jsonify }};</script>
     {%- endif -%}
-    {% seo %}
+    {%- comment -%}
+      jekyll-seo-tag always appends `site.title` to a page title, which reads
+      "Euarne导航 | Euarne Navigation". Keep it for og:title / twitter:title /
+      JSON-LD, but write the <title> ourselves: the home page carries the tagline
+      ("Euarne导航 | A Navigation Website of Euarne"), every other page carries the
+      site name ("定制化 | Euarne Navigation").
+    {%- endcomment -%}
+    {% seo title=false %}
+    {% if page.active_key == 'home' %}<title>{{ page.title | default: t.site_title | escape }} | {{ site.description | escape }}</title>
+    {% else %}<title>{{ page.title | default: t.site_title | escape }} | {{ site.title | escape }}</title>{% endif %}
     <link rel="stylesheet" type="text/css" href="//unpkg.com/fomantic-ui/dist/semantic.min.css">
     <link rel="stylesheet" type="text/css" href="{{ '/assets/css/common.css' | relative_url }}?v={{ build }}">
     {% if page.active_key == 'home' %}<link rel="stylesheet" type="text/css" href="{{ '/assets/css/home.css' | relative_url }}?v={{ build }}">

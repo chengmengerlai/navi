@@ -63,6 +63,18 @@ bundle exec jekyll serve
 
 7. Now browse to [http://localhost:4000][localhost-4000].
 
+> **Windows notes.** Use RubyInstaller's Ruby 3.3 *with MSYS2/DevKit* and install it into a
+> path that has **no spaces** (`D:\Ruby33`, not `C:\Users\...\Local\Programs\Ruby33`):
+> Bundler exports `RUBYOPT` without quoting, so a space in the prefix makes every
+> `bundle exec` die with `ruby: invalid option -D`. `ridk install 3` adds the MINGW
+> toolchain that `eventmachine`, `http_parser.rb`, `io-event`, `json`, `bigdecimal` and
+> `racc` need to compile. The `tzinfo` / `tzinfo-data` lines in the [`Gemfile`](Gemfile) are
+> there for the same platform: Windows has no IANA zoneinfo database, so Jekyll cannot
+> resolve `timezone: Asia/Shanghai` without them (Linux, and therefore Vercel, ignores both).
+> `html-proofer` 5 is the one thing that does not run here: its `ffi` dependency loads
+> `libcurl`, which Windows does not ship. Build locally with `bundle exec jekyll build`
+> and leave the link check to CI.
+
 ## :construction: Deployment
 
 ### GitHub Pages (Recommended)
@@ -266,12 +278,17 @@ the header (dropdown), in the fixed menu and in the mobile sidebar.
 ### Site names
 
 - Three separate strings, on purpose: `site.title` in [`_config.yml`](_config.yml) is the
-  canonical latin name and the fallback for every page without its own `title:` &mdash;
-  it is what `{% seo %}` turns into the browser tab, `og:title` and the JSON-LD headline,
-  so `zh-CN/` and `zh-TW/` override it with `Euarne导航` / `Euarne導航`. `t.site_title`
-  in `_data/i18n.yml` is the same name per language, shown in the hero and the footer
-  heading. `site.alias_en` is the short label printed next to the logo in the masthead,
-  the sidebar and the fixed menu.
+  canonical latin name, `t.site_title` in `_data/i18n.yml` is the same name per language
+  (shown in the hero and the footer heading), and `site.alias_en` is the short label
+  printed next to the logo in the masthead, the sidebar and the fixed menu.
+- The browser tab is composed in [`_layouts/default.html`](_layouts/default.html), not by
+  the plugin: the home page gets the tagline (`Euarne导航 | A Navigation Website of
+  Euarne`), every other page gets the site name (`定制化 | Euarne Navigation`).
+  `{% seo %}` runs with `title=false` because it would always append `site.title`
+  (`Euarne导航 | Euarne Navigation`); it still emits `og:title`, `twitter:title`, the
+  description and the JSON-LD block, and those keep using `page.title`. Home pages carry
+  their own `title:` (`Euarne导航`, `Euarne導航`, `Euarne Navigation`) so neither the tab
+  nor the language variants fall back to the wrong language.
 - Menu labels: `t.nav` (fallback `_data/menu_items.yml`).
 - Navigation links and categories carry a `names:` map in
   [`_data/links.yml`](_data/links.yml), keyed by language code; the base `name` is
