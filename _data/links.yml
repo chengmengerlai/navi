@@ -75,7 +75,7 @@
 
     - name: MUJI
       style: basic
-      url: https://www.muji.com.cn/
+      url: https://www.muji.com/
 
     - name: IKEA
       style: yellow

@@ -397,21 +397,24 @@ the home page navigation links and search engines. Everything is stored client-s
   it). `style:` and `icon:` are still stored and normalised, but no longer affect links
   (they still drive the search-engine shortcuts).
 - **Random background**: the switch in the top-right corner of the masthead (with the
-  `?` disclosure) puts a Wallhaven wallpaper behind the hero. The list of URLs is baked
-  at build time into `_data/backgrounds.yml` (SFW only, >=1920x1080, each under 900 KB)
-  by `python3 script/build-backgrounds.py`, and embedded as `window.NAVI_BACKGROUNDS`;
-  it is baked because Wallhaven's JSON API sends no CORS header, so a browser can never
-  read the search results itself. The picture, though, is hotlinked straight from
-  `w.wallhaven.cc` (the CDN allows it and caches for 30 days), so no visitor request ever
-  touches this site or a serverless function. Nothing is requested at all until the
-  switch is flipped. State lives in `localStorage` under `euarne_navi_background` &mdash;
-  deliberately *not* in the exported config, which must not freeze a random picture: a
-  wallpaper stays for a day and the refresh button is allowed once a minute. The markup
-  is in [`_includes/header.html`](_includes/header.html), the behaviour in
-  [`assets/js/background.js`](assets/js/background.js) (guarded by
-  `node script/test-background.js`) and the styling in
-  [`assets/css/background.css`](assets/css/background.css). `vercel.json` must keep
-  `https://w.wallhaven.cc` in `img-src`.
+  `?` disclosure) puts a Wallhaven wallpaper behind the hero. Without it the hero keeps
+  the local picture that [`common.js`](assets/js/common.js) has always picked
+  (`images/backgrounds/N.jpg` via a `bgN` class); while the switch is on,
+  [`background.css`](assets/css/background.css) overrides that layer &mdash; it must stay
+  linked *after* `masthead.css`, because both rules have the same specificity. The list of
+  URLs is baked at build time into `_data/backgrounds.yml` (SFW only, >=1920x1080, each
+  under 900 KB) by `python3 script/build-backgrounds.py`, and embedded as
+  `window.NAVI_BACKGROUNDS`; it is baked because Wallhaven's JSON API sends no CORS
+  header, so a browser can never read the search results itself. The picture, though, is
+  hotlinked straight from `w.wallhaven.cc` (the CDN allows it and caches for 30 days), so
+  no visitor request ever touches this site or a serverless function. Nothing is requested
+  at all until the switch is flipped. State lives in `localStorage` under
+  `euarne_navi_background` &mdash; deliberately *not* in the exported config, which must
+  not freeze a random picture: a wallpaper stays for a day and the refresh button is
+  allowed once a minute. The markup is in [`_includes/header.html`](_includes/header.html),
+  the behaviour in [`assets/js/background.js`](assets/js/background.js) (guarded by
+  `node script/test-background.js`). `vercel.json` must keep `https://w.wallhaven.cc` in
+  `img-src`.
 
 Adding a field: extend `normalize()` in `navi-config.js`, then use it in `home.js` /
 `customize.js`. Bump `VERSION` if the shape changes incompatibly.

@@ -2,26 +2,24 @@
    @see assets/js/background.js  (the picture itself is hotlinked from Wallhaven) */
 
 /* the picture layer -------------------------------------------------------
-   masthead.css paints .masthead:after with a bgN class; here the URL comes from
-   a custom property that background.js sets on the masthead element. Nothing is
-   painted until the visitor switches the feature on. */
-.ui.inverted.masthead.segment:after {
+   masthead.css already paints .masthead:after with one of the local pictures
+   (`bgN`, picked by common.js). While the switch is on, the Wallhaven picture
+   replaces it: this rule has the same specificity as `.…segment.bgN:after` and
+   background.css is linked after masthead.css, so it wins. The custom property
+   is set by background.js. */
+.ui.inverted.masthead.segment.navi-background-on:after {
     /* a scrim on top of the picture keeps the white masthead text readable */
     background-image: linear-gradient(to bottom,
         rgba(0, 0, 0, .45) 0%,
         rgba(0, 0, 0, .12) 28%,
         rgba(0, 0, 0, .5) 100%),
         var(--navi-background-image, none);
-}
-.ui.inverted.masthead.segment.zoomed.navi-background-on:after {
     opacity: .58;
+    transition: opacity .6s ease;
 }
-.ui.inverted.masthead.segment.zoomed.navi-background-on {
+.ui.inverted.masthead.segment.navi-background-on {
     background-color: var(--navi-background-color, #1B1C1D);
-}
-.ui.inverted.masthead.segment.navi-background-on,
-.ui.inverted.masthead.segment.navi-background-on:after {
-    transition: opacity .6s ease, background-color .6s ease;
+    transition: background-color .6s ease;
 }
 
 /* the control, top right of the masthead ---------------------------------- */
