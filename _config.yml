@@ -4,17 +4,17 @@ repository_url: https://github.com/chengmengerlai/navi
 timezone: Asia/Shanghai
 lang: zh_CN
 
-title: Euarne导航 · Euarne-Navi
-alias_en: Euarne-Navi
+title: Euarne Navigation
+alias_en: Navigation
 alias_cn: Euarne导航
-description: A Navigation Website for Euarne
-keywords: Euarne导航, Euarne-Navi, Euarne, Navi, Navigation
+description: A Navigation Website of Euarne
+keywords: Euarne导航, Euarne Navigation, Euarne, Navi, Navigation
 url: https://navi.euarne.com
 established_at: "2020-10-01T00:00+08:00"
 
 author: Euarne
 author_url: https://me.euarne.com
-organization: Euarne Navi
+organization: Euarne Navigation
 organization_url: https://github.euarne.com
 contact: contact[at]euarne[dot]com
 

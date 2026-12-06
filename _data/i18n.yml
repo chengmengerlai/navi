@@ -8,7 +8,7 @@
 # a folder of pages under /<prefix>/. Site names are localized in _data/links.yml
 # ("names:" maps) and here under "services:".
 zh:
-  site_title: Euarne导航 · Euarne-Navi
+  site_title: Euarne导航
   updated: 更新于
 
   nav:
@@ -120,7 +120,7 @@ zh:
     tooltip: 打开这个按钮可以获得第三方网站提供的随机背景，但你的某些信息可能会被第三方网站获取。
 
 zh-TW:
-  site_title: Euarne導航 · Euarne-Navi
+  site_title: Euarne導航
   updated: 更新於
 
   nav:
@@ -249,7 +249,7 @@ zh-TW:
     tooltip: 打開這個按鈕可以獲得第三方網站提供的隨機背景，但你的某些資訊可能會被第三方網站取得。
 
 en:
-  site_title: Euarne-Navi
+  site_title: Euarne Navigation
   updated: Updated
 
   nav:
@@ -380,7 +380,7 @@ en:
     tooltip: This button loads a random background from a third-party site. Turning it on may let that site collect some of your information.
 
 ja:
-  site_title: Euarne-Navi
+  site_title: Euarne Navigation
   updated: 更新
 
   nav:
@@ -509,7 +509,7 @@ ja:
     tooltip: このボタンをオンにすると、第三者サイトが提供するランダムな背景を読み込みます。その際、あなたの情報の一部がそのサイトに取得される可能性があります。
 
 ko:
-  site_title: Euarne-Navi
+  site_title: Euarne Navigation
   updated: 업데이트
 
   nav:
@@ -638,7 +638,7 @@ ko:
     tooltip: 이 버튼을 켜면 제3자 사이트가 제공하는 무작위 배경을 불러옵니다. 이 과정에서 일부 정보가 해당 사이트에 수집될 수 있습니다.
 
 fr:
-  site_title: Euarne-Navi
+  site_title: Euarne Navigation
   updated: Mis à jour
 
   nav:
@@ -767,7 +767,7 @@ fr:
     tooltip: Ce bouton charge un fond aléatoire fourni par un site tiers. En l'activant, certaines de vos informations peuvent être collectées par ce site.
 
 de:
-  site_title: Euarne-Navi
+  site_title: Euarne Navigation
   updated: Aktualisiert
 
   nav:
@@ -896,7 +896,7 @@ de:
     tooltip: Diese Schaltfläche lädt einen zufälligen Hintergrund von einer Website Dritter. Dabei können einige deiner Informationen von dieser Website erfasst werden.
 
 ru:
-  site_title: Euarne-Navi
+  site_title: Euarne Navigation
   updated: Обновлено
 
   nav:
@@ -1025,7 +1025,7 @@ ru:
     tooltip: Эта кнопка загружает случайный фон со стороннего сайта. При этом часть ваших данных может быть получена этим сайтом.
 
 el:
-  site_title: Euarne-Navi
+  site_title: Euarne Navigation
   updated: Ενημερώθηκε
 
   nav:

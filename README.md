@@ -3,7 +3,7 @@
 [![License](https://img.shields.io/github/license/chengmengerlai/navi.svg)][license]
 [![Last Commit](https://img.shields.io/github/last-commit/chengmengerlai/navi.svg)][commit]
 
-# Euarne-Navi
+# Euarne Navigation
 A Light-Weight and Configurable Navigation [Website][website] Framework
 
 ## :triangular_ruler: Design Philosophy
@@ -265,6 +265,13 @@ the header (dropdown), in the fixed menu and in the mobile sidebar.
 
 ### Site names
 
+- Three separate strings, on purpose: `site.title` in [`_config.yml`](_config.yml) is the
+  canonical latin name and the fallback for every page without its own `title:` &mdash;
+  it is what `{% seo %}` turns into the browser tab, `og:title` and the JSON-LD headline,
+  so `zh-CN/` and `zh-TW/` override it with `Euarne导航` / `Euarne導航`. `t.site_title`
+  in `_data/i18n.yml` is the same name per language, shown in the hero and the footer
+  heading. `site.alias_en` is the short label printed next to the logo in the masthead,
+  the sidebar and the fixed menu.
 - Menu labels: `t.nav` (fallback `_data/menu_items.yml`).
 - Navigation links and categories carry a `names:` map in
   [`_data/links.yml`](_data/links.yml), keyed by language code; the base `name` is
@@ -437,7 +444,7 @@ Adding a field: extend `normalize()` in `navi-config.js`, then use it in `home.j
 `customize.js`. Bump `VERSION` if the shape changes incompatibly.
 
 ## :hearts: Share the Love
-I&rsquo;ve put a lot of time and effort into making **Euarne-Navi** awesome.
+I&rsquo;ve put a lot of time and effort into making **Euarne Navigation** awesome.
 If you love it, feel free to give it a star on GitHub.
 
 ## :rocket: Powered by
