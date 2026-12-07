@@ -62,7 +62,54 @@
     font-weight: bold;
 }
 
-/* the sidebar carries the full language list, so it must scroll on short screens */
+/* On phones the switcher lives in the sidebar and behaves like the dropdown in
+   the masthead: one row with the current language, which expands to the list on
+   click, instead of nine extra rows between the menu and GitHub. */
+.language-switch-mobile > summary {
+    display: flex;
+    align-items: center;
+    gap: .5em;
+    padding: .92857143em 1.14285714em;
+    line-height: 1em;
+    /* .ui.menu itself is near-black text; the sidebar items are white */
+    color: rgba(255, 255, 255, .9);
+    cursor: pointer;
+    list-style: none;
+}
+.language-switch-mobile > summary::-webkit-details-marker {
+    display: none;
+}
+.language-switch-mobile > summary:hover,
+.language-switch-mobile > summary:focus-visible {
+    background: rgba(255, 255, 255, .08);
+}
+.language-switch-mobile > summary .dropdown.icon {
+    margin-left: auto;
+    transition: transform .2s ease;
+}
+.language-switch-mobile[open] > summary .dropdown.icon {
+    transform: rotate(180deg);
+}
+.language-switch-mobile .language-switch-menu {
+    padding-bottom: .5em;
+}
+.language-switch-mobile .language-switch-option {
+    display: block;
+    /* 3.0714em puts the language names under the label in the summary above */
+    padding: .5em 1.14285714em .5em 3.07142857em;
+    line-height: 1.4;
+    color: rgba(255, 255, 255, .9);
+    text-decoration: none;
+}
+.language-switch-mobile .language-switch-option:hover,
+.language-switch-mobile .language-switch-option:focus-visible {
+    background: rgba(255, 255, 255, .08);
+}
+.language-switch-mobile .language-switch-option.active {
+    font-weight: bold;
+}
+
+/* the sidebar can be taller than the screen once the language list is open */
 .ui.vertical.sidebar.menu {
     max-height: 100vh;
     overflow-y: auto;

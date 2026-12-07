@@ -207,7 +207,9 @@ stubbed, no credentials needed).
 ## :globe_with_meridians: Languages
 
 The site is built in nine languages, each under its own URL prefix, with a switcher in
-the header (dropdown), in the fixed menu and in the mobile sidebar.
+the header (dropdown), in the fixed menu and in the mobile sidebar. All three show one
+row &mdash; globe, current language, caret &mdash; and only list the languages once they are
+opened.
 
 | Language | URL | `lang` |
 | --- | --- | --- |
@@ -271,6 +273,12 @@ the header (dropdown), in the fixed menu and in the mobile sidebar.
   deploy is picked up on the next page load instead of a stale cached script.
 - The switcher strips the current prefix from `page.url` and appends the target one, so
   new pages translate themselves as long as they follow the folder convention.
+- The sidebar copy ([`sidebar.html`](_includes/sidebar.html)) is collapsed: a `<details>`
+  whose `<summary>` is the globe + current language + caret, with the same nine links
+  inside. Native `<details>` keeps it working without JavaScript, `[open]` drives the
+  caret flip and the list, and closing the sidebar resets it (`onHidden` in
+  [`common.js`](assets/js/common.js)) so it never greets the next visit expanded. Its
+  styles sit next to the dropdown's in [`common.css`](assets/css/common.css).
 - The layout emits one `hreflang` alternate per language plus `x-default` (the English
   page, i.e. the fallback used by the redirect), unless the page sets
   `lang_switch: false` (`404.html`, `search/index.html`).

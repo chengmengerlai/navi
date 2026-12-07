@@ -10,12 +10,21 @@
     {% include account.html %}
     {%- endunless -%}
     {%- unless page.lang_switch == false -%}
-    <div class="item">
-        <div class="ui header"><i class="globe icon"></i>{{ lang_meta.label }}</div>
-    </div>
-    {%- for item in site.data.languages %}
-    <a class="item language-link{% if item.code == lang %} active{% endif %}" href="{{ item.prefix | append: page_path | relative_url }}" data-lang="{{ item.code }}">{{ item.label }}</a>
-    {%- endfor %}
+    {%- comment -%}
+      Same shape as the dropdown in the masthead: one row with the current
+      language, the list only opens when the visitor asks for it. A plain
+      <details> keeps this working without JavaScript.
+    {%- endcomment -%}
+    <details class="language-switch-mobile">
+        <summary>
+            <i class="globe icon"></i><span class="text">{{ lang_meta.label }}</span><i class="dropdown icon"></i>
+        </summary>
+        <div class="language-switch-menu">
+            {%- for item in site.data.languages %}
+            <a class="language-switch-option language-link{% if item.code == lang %} active{% endif %}" href="{{ item.prefix | append: page_path | relative_url }}" data-lang="{{ item.code }}">{{ item.label }}</a>
+            {%- endfor %}
+        </div>
+    </details>
     {%- endunless -%}
     <a class="item" href="{{ site.repository_url }}" target="_blank"><i class="github icon"></i>GitHub</a>
 </div>

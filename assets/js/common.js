@@ -147,7 +147,15 @@ $(document).ready(function () {
         }
     });
     // create sidebar and attach to menu open
-    $('.ui.sidebar').sidebar('attach events', '.toc.item');
+    $('.ui.sidebar').sidebar({
+        // the mobile language list is collapsed by default; closing the sidebar
+        // puts it back, so reopening it looks the same as the first time
+        onHidden: function () {
+            $('.language-switch-mobile').each(function () {
+                this.open = false;
+            });
+        }
+    }).sidebar('attach events', '.toc.item');
     // language switcher
     $('.language-switch').dropdown({ on: 'click' });
 });
