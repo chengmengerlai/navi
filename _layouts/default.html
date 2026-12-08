@@ -41,7 +41,7 @@
       ("Euarne导航 | A Navigation Website of Euarne"), every other page carries the
       site name ("定制化 | Euarne Navigation").
     {%- endcomment -%}
-    {% seo title=false %}
+    {% seo title=true %}
     {% if page.active_key == 'home' %}<title>{{ page.title | default: t.site_title | escape }} | {{ site.description | escape }}</title>
     {% else %}<title>{{ page.title | default: t.site_title | escape }} | {{ site.title | escape }}</title>{% endif %}
     <link rel="stylesheet" type="text/css" href="//unpkg.com/fomantic-ui/dist/semantic.min.css">
