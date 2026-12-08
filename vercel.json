@@ -7,6 +7,31 @@
       "permanent": true
     },
     {
+      "source": "/zh-CN/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/zh-CN/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/zh-CN/customize/",
+      "destination": "/customize/",
+      "permanent": true
+    },
+    {
+      "source": "/zh-CN/analytics/",
+      "destination": "/analytics/",
+      "permanent": true
+    },
+    {
+      "source": "/zh-CN/account/",
+      "destination": "/account/",
+      "permanent": true
+    },
+    {
       "source": "/zh-CN/:path*",
       "destination": "/:path*",
       "permanent": true
