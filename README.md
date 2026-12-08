@@ -414,11 +414,13 @@ the home page navigation links and search engines. Everything is stored client-s
   from a supplied logo, the second because Google's cache hands out Taobao's icon for
   it). `style:` and `icon:` are still stored and normalised, but no longer affect links
   (they still drive the search-engine shortcuts).
-- **Brand images**: `images/logo-white.svg` is the mark for dark surfaces (the masthead,
-  the mobile sidebar, the big logo above the search box); `images/logo-dark.svg` is a
-  darkened variant of the same artwork for the white `ui top fixed menu` that drops in
-  once the masthead scrolls away &mdash; the two are deliberately different files, so
-  replace both together. `logo.png` is referenced only by `logo:` in `_config.yml`, which
+- **Brand images**: `images/logo-white.svg` is the mark on every surface &mdash; the
+  masthead, the mobile sidebar, the big logo above the search box, and the white
+  `ui top fixed menu` that drops in once the masthead scrolls away. `images/logo-dark.svg`
+  is the same artwork with darker fills: still declared as `logo_dark` in `_config.yml`
+  and still copied by the build, but no template renders it, so it is a spare for a
+  future light bar or theme rather than part of the design. The two are deliberately
+  different files, so replace them together. `logo.png` is referenced only by `logo:` in `_config.yml`, which
   `jekyll-seo-tag` turns into the JSON-LD publisher logo; the `image:` key next to it does
   nothing (the plugin only reads a page-level `image`), so the site has no `og:image`.
   There are no JPEG copies of the mark &mdash; the build serves the SVG and the PNG as they

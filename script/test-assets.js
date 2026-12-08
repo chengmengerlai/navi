@@ -72,7 +72,7 @@ const logoPng = configValue('logo');
 
 check(logoWhite.endsWith('.svg') && logoDark.endsWith('.svg'), 'both mark variants are vectors');
 equal(logoWhite, '/images/logo-white.svg', 'the mark for dark surfaces is logo-white.svg');
-equal(logoDark, '/images/logo-dark.svg', 'the mark for the white fixed menu is logo-dark.svg');
+equal(logoDark, '/images/logo-dark.svg', 'the spare variant is logo-dark.svg; nothing renders it today');
 
 function digest(rel) {
     return crypto.createHash('md5').update(fs.readFileSync(path.join(ROOT, rel))).digest('hex');

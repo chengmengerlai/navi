@@ -20,6 +20,8 @@ contact: contact[at]euarne[dot]com
 
 image: /images/logo.png
 logo: /images/logo.png
+# white is the mark on every surface, including the white fixed menu; dark is the
+# same artwork with darker fills, kept as a spare and rendered nowhere for now
 logo_dark: /images/logo-dark.svg
 logo_white: /images/logo-white.svg
 
