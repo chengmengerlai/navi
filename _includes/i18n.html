@@ -15,6 +15,6 @@
 {%- else -%}
   {%- assign page_path = page.url | remove_first: lang_prefix -%}
 {%- endif -%}
-{%- comment -%} Fallback language: unmatched browsers and x-default use it. {%- endcomment -%}
-{%- assign fallback_lang = site.data.languages | where: 'code', 'en' | first -%}
-{%- assign fallback_prefix = fallback_lang.prefix | default: '' -%}
+{%- comment -%} x-default: the default language, which lives at the site root. {%- endcomment -%}
+{%- assign default_lang = site.data.languages | where: 'code', 'zh' | first -%}
+{%- assign x_default_prefix = default_lang.prefix | default: '' -%}

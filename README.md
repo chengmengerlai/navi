@@ -206,22 +206,24 @@ stubbed, no credentials needed).
 
 ## :globe_with_meridians: Languages
 
-The site is built in nine languages, each under its own URL prefix, with a switcher in
-the header (dropdown), in the fixed menu and in the mobile sidebar. All three show one
-row &mdash; globe, current language, caret &mdash; and only list the languages once they are
-opened.
+The site is built in nine languages, with a switcher in the header (dropdown), in the
+fixed menu and in the mobile sidebar. All three show one row &mdash; globe, current
+language, caret &mdash; and only list the languages once they are opened.
+
+The default language owns the site root and every other language lives under its own
+prefix, so `navi.euarne.com` **is** the Simplified Chinese site.
 
 | Language | URL | `lang` |
 | --- | --- | --- |
-| 简体中文 | `/zh-CN/` | `zh` |
-| 繁體中文 | `/zh-TW/` | `zh-TW` |
-| English | `/en/` | `en` |
-| 日本語 | `/ja/` | `ja` |
-| 한국어 | `/ko/` | `ko` |
-| Français | `/fr/` | `fr` |
-| Deutsch | `/de/` | `de` |
-| Русский | `/ru/` | `ru` |
-| Ελληνικά | `/el/` | `el` |
+| 简体中文 | `/`, `/customize/`, `/analytics/`, `/account/` | `zh` |
+| 繁體中文 | `/zh-TW/…` | `zh-TW` |
+| English | `/en/…` | `en` |
+| 日本語 | `/ja/…` | `ja` |
+| 한국어 | `/ko/…` | `ko` |
+| Français | `/fr/…` | `fr` |
+| Deutsch | `/de/…` | `de` |
+| Русский | `/ru/…` | `ru` |
+| Ελληνικά | `/el/…` | `el` |
 
 - [`_data/languages.yml`](_data/languages.yml) is the single source of truth: URL
   prefix, `<html lang>` value and the label shown in the switcher. Its order is the
@@ -232,44 +234,28 @@ opened.
   (`{{ t.search.placeholder }}`). The same block is injected as `window.SITE_I18N`,
   and the `_data/languages.yml` entry as `window.SITE_LANG`, so JavaScript can read
   both.
-- Pages live under `/<prefix>/` and only differ in front matter (`lang`, `title`); the
-  body comes from a shared include (`home_page.html`, `customize_page.html`,
-  `analytics_page.html`).
-- Every language has a prefix, including the default one, so `/` is not a page. The
-  three legacy paths (`/`, `/customize/`, `/analytics/`) are negotiated in this order:
-  1. the `euarne_navi_language` cookie — written **only when the visitor picks a language**
-     (a click on the switcher, or `?lang=`), never by an automatic redirect, so one
-     wrong guess cannot lock anybody into that language for a year. It used to be called
-     `euarne_navi_lang`; that name is still read (and rewritten under the new one) until
-     it expires. A stored code that no longer exists in `_data/languages.yml` is ignored
-     and replaced;
-  2. the browser language — `zh*` maps to `/zh-CN/` (any tag with `Hant`, `TW`, `HK`
-     or `MO` counts as Traditional), `en`/`ja`/`ko`/`fr`/`de`/`ru`/`el` with any region
-     map to that language;
-  3. English, when nothing matches.
-
-  The negotiation runs in the browser, in
-  [`_includes/language_redirect.html`](_includes/language_redirect.html), which renders
-  the static pages `index.html`, `customize/index.html` and `analytics/index.html`
-  (`layout: null`, `sitemap: false`). A server-side redirect is **not** possible here:
-  Vercel builds this site with the Ruby runtime, and Edge Middleware would have to run
-  on the Node runtime, which the platform rejects with `proxy_runtime_mismatch`.
-
-  The page deliberately avoids `<meta http-equiv="refresh">`: some browsers fire it
-  before the script runs, which pinned every visitor to the fallback. If the script does
-  not run at all, the page lists every language instead of forcing one.
-
-  Testing helpers: `?lang=zh-CN` forces a language and remembers it (legacy paths
-  only), `?lang=auto` forgets the stored choice and detects from the browser (legacy
-  paths only), and `?debug=1` — on **any** page, including every `/<prefix>/` one —
-  prints `navigator.languages`, the `euarne_navi_language` cookie, the current page
-  language, where `/` would send this visitor and the build stamp (on a legacy path it
-  prints the actual target). A value is required: a bare `?debug` and `?debug=0` are
-  ignored and the page behaves normally. The click handler lives in
-  [`common.js`](assets/js/common.js) (`.language-link[data-lang]`); the code→prefix map
-  it uses is injected by the layout as `window.NAVI_LANGS`.
-
-  Local CSS/JS URLs carry `?v=<build>` ([`default.html`](_layouts/default.html)), so a
+- The default language sits at the root (`index.html`, `customize/index.html`,
+  `analytics/index.html`, `account/index.html`); every other language repeats those four
+  pages under `/<prefix>/`. They only differ in front matter (`lang`, `title`); the body
+  comes from a shared include (`home_page.html`, `customize_page.html`,
+  `analytics_page.html`, `account_page.html`).
+- The old `/zh-CN/…` URLs are permanent redirects to the root, declared in
+  [`vercel.json`](vercel.json): `/zh-CN` &rarr; `/` and `/zh-CN/:path*` &rarr; `/:path*`,
+  answered with a 308 by the edge before any file is served. There is no redirect page
+  any more &mdash; `/` is the real Chinese home, so a crawler gets a 200 with content
+  instead of a JavaScript bounce (Google follows a JS redirect only after rendering, and
+  Baidu barely renders at all). Vercel's `redirects` need no runtime, which is why this
+  works although the site builds with the Ruby runtime; only *dynamic*, per-request
+  routing (routing on `Accept-Language`, for instance) would need Edge Middleware, and
+  that is rejected with `proxy_runtime_mismatch`.
+- The language is **not** negotiated any more: `/` is Chinese for everybody, and the
+  visitor picks another language in the switcher. `?debug=1` on any page prints
+  `navigator.languages`, the `euarne_navi_language` cookie, the current page language and
+  the build stamp; a value is required, a bare `?debug` and `?debug=0` do nothing. The
+  cookie is still written by the switcher ([`common.js`](assets/js/common.js),
+  `.language-link[data-lang]`) when a visitor picks a language, but nothing reads it to
+  redirect.
+- Local CSS/JS URLs carry `?v=<build>` ([`default.html`](_layouts/default.html)), so a
   deploy is picked up on the next page load instead of a stale cached script.
 - The switcher strips the current prefix from `page.url` and appends the target one, so
   new pages translate themselves as long as they follow the folder convention.
@@ -279,8 +265,8 @@ opened.
   caret flip and the list, and closing the sidebar resets it (`onHidden` in
   [`common.js`](assets/js/common.js)) so it never greets the next visit expanded. Its
   styles sit next to the dropdown's in [`common.css`](assets/css/common.css).
-- The layout emits one `hreflang` alternate per language plus `x-default` (the English
-  page, i.e. the fallback used by the redirect), unless the page sets
+- The layout emits one `hreflang` alternate per language plus `x-default` &mdash; the
+  Chinese home at `/`, the default language &mdash; unless the page sets
   `lang_switch: false` (`404.html`, `search/index.html`).
 
 ### Site names
