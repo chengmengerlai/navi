@@ -11,7 +11,7 @@
     <meta name="repository" content="{{ site.repository }}">
     <meta name="updated_at" content="{{ site.time | date_to_xmlschema }}">
     <meta name="established_at" content="{{ site.established_at }}">
-    <meta name="analytics_api" content="{{ site.analytics_api | default: '/api/analytics' }}">
+    {% if site.analytics_dashboard != false %}<meta name="analytics_api" content="{{ site.analytics_api | default: '/api/analytics' }}">{% endif %}
     {%- unless page.lang_switch == false %}
     {%- for item in site.data.languages %}
     <link rel="alternate" hreflang="{{ item.html_lang }}" href="{{ item.prefix | append: page_path | absolute_url }}">

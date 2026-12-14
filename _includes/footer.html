@@ -25,12 +25,12 @@
                 <div class="ui inverted link list">
                     <div class="item">&copy; {{ site.time | date: "%Y" }} {{ site.organization }}</div>
                     <div class="item">{{ t.footer.designed }}</div>
-                    <a class="item" href="{{ lang_prefix | append: '/analytics/' | relative_url }}">
+                    {% if site.analytics_dashboard != false %}<a class="item" href="{{ lang_prefix | append: '/analytics/' | relative_url }}">
                         {{ t.footer.visits }}
                         <span id="today-visits">0</span> / <span id="today-actions">0</span> ({{ t.footer.today }})
                         &middot;
                         <span id="yesterday-visits">0</span> / <span id="yesterday-actions">0</span> ({{ t.footer.yesterday }})
-                    </a>
+                    </a>{% endif %}
                 </div>
             </div>
         </div>

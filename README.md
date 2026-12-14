@@ -87,10 +87,14 @@ by [`.github/workflows/pages.yml`](.github/workflows/pages.yml), which builds wi
 bundle exec jekyll build --config _config.yml,_config.github.yml
 ```
 
-The overlay keeps absolute URLs (canonical, hreflang, sitemap, search badges) on the
-primary Vercel deployment and points the analytics API at
-`https://navi.euarne.com/api/analytics`, because `/api/*` exists only on Vercel. The
-workflow runs on every push to `master` and can be started manually from the Actions tab.
+The overlay keeps absolute URLs (canonical, hreflang, sitemap) on the primary Vercel
+deployment and sets `analytics_dashboard: false`. GitHub Pages has no `/api/*`
+serverless functions, so the mirror omits the `/analytics/` pages (root plus eight
+languages), the menu and footer entries, the visitor badges and the footer counters;
+[`_plugins/analytics_dashboard.rb`](_plugins/analytics_dashboard.rb) drops those pages
+before the sitemap is generated. GA4 collection from [`_data/analytics.yml`](_data/analytics.yml)
+still runs on both sites. The workflow runs on every push to `master` and can be started
+manually from the Actions tab.
 
 One-time setup:
 
@@ -107,9 +111,9 @@ site ever goes back to branch-based publishing.
 
 What the mirror does not have, because those are Vercel features: the `/zh-CN/*` 308
 redirects in [`vercel.json`](vercel.json), the CSP response header, and the `/api/*`
-functions (already redirected by the overlay). Sign-in also needs the new origin added
-to the accounts provider: `https://accounts.euarne.com` resolves the `next` origin from
-its own registry, which currently knows only `navi.euarne.com`.
+functions with the in-site analytics dashboard that reads them. Sign-in also needs the
+new origin added to the accounts provider: `https://accounts.euarne.com` resolves the
+`next` origin from its own registry, which currently knows only `navi.euarne.com`.
 
 ### Manual Deployment
 Jekyll generates your static site to the `_site` directory by default. You can transfer the contents of this directory to almost any hosting provider to get your site live.
@@ -207,6 +211,9 @@ analytics_api: https://stats.example.com/api/analytics
 It is emitted as `<meta name="analytics_api">` and used by both the dashboard and the
 footer counters. The handlers answer with `Access-Control-Allow-Origin: *`, so
 cross-origin reads work.
+
+Setting `analytics_dashboard: false` (as the GitHub Pages overlay does) omits that meta
+tag and the dashboard, visitor badges and footer counters; GA4 collection still runs.
 
 ### 4. Endpoints
 

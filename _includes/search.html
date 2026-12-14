@@ -1,7 +1,9 @@
+{%- if site.analytics_dashboard != false -%}
 {%- assign badge_today = '/api/badge?metric=today-visitors&lang=' | append: lang -%}
 {%- assign badge_online = '/api/badge?metric=online&lang=' | append: lang -%}
 {%- assign badge_today = badge_today | absolute_url | url_encode -%}
 {%- assign badge_online = badge_online | absolute_url | url_encode -%}
+{%- endif -%}
 <div class="ui text container">
     {% include banner.html %}
     <h1 class="ui inverted logo header">
@@ -23,8 +25,8 @@
         <a id="github-star" href="{{ site.repository_url }}/stargazers" target="_blank"><img src="https://img.shields.io/github/stars/{{ site.repository }}.svg?style=social&label=Star" alt="GitHub Stargazers"></a>
         <a id="github-fork" href="{{ site.repository_url }}/network/members" target="_blank"><img src="https://img.shields.io/github/forks/{{ site.repository }}.svg?style=social&label=Fork" alt="GitHub Forks"></a>
         <a id="version" href="{{ site.repository_url }}/commits" target="_blank"><img src="https://img.shields.io/badge/{{ t.updated | url_encode }}-loading-orange.svg" alt="Update Time"></a>
-        <a id="today-visitors" href="{{ lang_prefix | append: '/analytics/' | relative_url }}"><img src="https://img.shields.io/endpoint?url={{ badge_today }}" alt="Today Visitors"></a>
-        <a id="live-visitors" href="{{ lang_prefix | append: '/analytics/' | relative_url }}"><img src="https://img.shields.io/endpoint?url={{ badge_online }}" alt="Live Visitors"></a>
+        {% if site.analytics_dashboard != false %}<a id="today-visitors" href="{{ lang_prefix | append: '/analytics/' | relative_url }}"><img src="https://img.shields.io/endpoint?url={{ badge_today }}" alt="Today Visitors"></a>
+        <a id="live-visitors" href="{{ lang_prefix | append: '/analytics/' | relative_url }}"><img src="https://img.shields.io/endpoint?url={{ badge_online }}" alt="Live Visitors"></a>{% endif %}
     </div>
     <div class="ui mini black label"><i class="globe icon"></i>{{ t.search.ipv6 }}</div>
 </div>

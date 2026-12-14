@@ -12,6 +12,11 @@ keywords: Euarne导航, Euarne Navigation, Euarne, Navi, Navigation
 url: https://navi.euarne.com
 established_at: "2020-10-01T00:00+08:00"
 
+# In-site analytics dashboard: /analytics/, its menu/footer entries, visitor
+# badges and footer counters. Off on the GitHub Pages build (see
+# _config.github.yml); GA4 collection itself is separate and stays on.
+analytics_dashboard: true
+
 author: Euarne
 author_url: https://me.euarne.com
 organization: Euarne Navigation
