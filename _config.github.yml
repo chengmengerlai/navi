@@ -1,0 +1,16 @@
+# Overlay for the GitHub Pages build (navigation.euarne.com):
+#   bundle exec jekyll build --config _config.yml,_config.github.yml
+#
+# The canonical address stays the primary Vercel deployment. Every absolute URL
+# this build emits (canonical, hreflang, sitemap, search-page visitor badges)
+# names navi.euarne.com, so search engines and the badge images treat this as a
+# copy, not as a second site.
+url: https://navi.euarne.com
+
+# GitHub Pages serves this build at the root of the custom domain, so no baseurl.
+baseurl: ""
+
+# /api/* runs only in Vercel's serverless functions, so the analytics dashboard
+# and footer counters need the absolute endpoint here. Both handlers send
+# Access-Control-Allow-Origin: * (lib/http.js), so cross-origin reads work.
+analytics_api: https://navi.euarne.com/api/analytics

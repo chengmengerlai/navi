@@ -7,7 +7,7 @@
 A Light-Weight and Configurable Navigation [Website][website] Framework
 
 ## :triangular_ruler: Design Philosophy
-This project is a [Jekyll][jekyll]-powered website, which is built based on [Fomantic UI][fomantic] web framework, and deployed **previously** using [GitHub Pages][github-pages] (while currently running on a [Vercel][vercel]).
+This project is a [Jekyll][jekyll]-powered website, which is built based on [Fomantic UI][fomantic] web framework, and deployed **previously** using [GitHub Pages][github-pages] (while currently running on a [Vercel][vercel], with a static [GitHub Pages][github-pages] mirror at [navigation.euarne.com](https://navigation.euarne.com)).
 
 The whole project is designed and built with high flexibility of configuration and customization.
 You can either configure it by modifying the `_config.yml` file or customize it by replacing the content of the `*.yml` files in the `_data` folder with your own data.
@@ -70,15 +70,46 @@ bundle exec jekyll serve
 > toolchain that `eventmachine`, `http_parser.rb`, `io-event`, `json`, `bigdecimal` and
 > `racc` need to compile. The `tzinfo` / `tzinfo-data` lines in the [`Gemfile`](Gemfile) are
 > there for the same platform: Windows has no IANA zoneinfo database, so Jekyll cannot
-> resolve `timezone: Asia/Shanghai` without them (Linux, and therefore Vercel, ignores both).
+> resolve `timezone: Asia/Shanghai` without them (Linux, and therefore Vercel and GitHub
+> Actions, ignores both).
 > `html-proofer` 5 is the one thing that does not run here: its `ffi` dependency loads
 > `libcurl`, which Windows does not ship. Build locally with `bundle exec jekyll build`
 > and leave the link check to CI.
 
 ## :construction: Deployment
 
-### GitHub Pages (Recommended)
-Sites on GitHub Pages are powered by Jekyll behind the scenes, so if you&rsquo;re looking for a zero-hassle, zero-cost solution, GitHub Pages are a great way to [host your Jekyll-powered website for free][jekyll-gihub-pages].
+### GitHub Pages
+The same site is also published at [navigation.euarne.com](https://navigation.euarne.com)
+by [`.github/workflows/pages.yml`](.github/workflows/pages.yml), which builds with the
+[`_config.github.yml`](_config.github.yml) overlay:
+
+```sh
+bundle exec jekyll build --config _config.yml,_config.github.yml
+```
+
+The overlay keeps absolute URLs (canonical, hreflang, sitemap, search badges) on the
+primary Vercel deployment and points the analytics API at
+`https://navi.euarne.com/api/analytics`, because `/api/*` exists only on Vercel. The
+workflow runs on every push to `master` and can be started manually from the Actions tab.
+
+One-time setup:
+
+1. Repository **Settings &rarr; Pages &rarr; Build and deployment &rarr; Source**:
+   choose **GitHub Actions**.
+2. On the same page, under **Custom domain**, enter `navigation.euarne.com`. Add a DNS
+   `CNAME` record for `navigation` pointing to `chengmengerlai.github.io` (the user site
+   domain, **not** `chengmengerlai.github.io/navi`).
+3. After the DNS check passes, enable **Enforce HTTPS**.
+
+The root `CNAME` file still says `navi.euarne.com`; Actions-based publishing ignores it
+and takes the custom domain from the repository setting. Keep it in sync only if the
+site ever goes back to branch-based publishing.
+
+What the mirror does not have, because those are Vercel features: the `/zh-CN/*` 308
+redirects in [`vercel.json`](vercel.json), the CSP response header, and the `/api/*`
+functions (already redirected by the overlay). Sign-in also needs the new origin added
+to the accounts provider: `https://accounts.euarne.com` resolves the `next` origin from
+its own registry, which currently knows only `navi.euarne.com`.
 
 ### Manual Deployment
 Jekyll generates your static site to the `_site` directory by default. You can transfer the contents of this directory to almost any hosting provider to get your site live.
