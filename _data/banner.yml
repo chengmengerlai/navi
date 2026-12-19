@@ -4,7 +4,7 @@ message:
   content: hitokoto无句子
   detail: 请等待修复
   color: black
-  icon: swimmer
+  icon: bullhorn
   image: false
   link: 
 
